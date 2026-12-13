@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 128" width="272" height="128" role="img" aria-label="DriveMate Modbus: Simulated factory devices over Modbus TCP.">
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+    .pulse { animation: pulse 1.8s ease-in-out infinite; }
+    .slowblink { animation: blink 1.3s step-end infinite; }
+    @keyframes tick { from { opacity: 0.01; } to { opacity: 0.02; } }
+    .tick { animation: tick 1s linear infinite alternate; }
+    @keyframes y1t { 0%, 1.3076% { transform: translateX(0); animation-timing-function: steps(13, end); } 1.3109%, 100% { transform: translateX(88.1px); visibility: hidden; } } .y1c { animation: y1t 3600s linear 0s 1 both; }
+    @keyframes y2t { 0%, 1.3117% { transform: translateX(0); animation-timing-function: steps(16, end); } 1.3251%, 100% { transform: translateX(146.5px); visibility: hidden; } } .y2c { animation: y2t 3600s linear 0s 1 both; }
+    @keyframes y2v { 0%, 1.3117% { visibility: hidden; } 1.3118%, 1.3263% { visibility: visible; } 1.3264%, 100% { visibility: hidden; } } .y2v { animation: y2v 3600s linear 0s 1 both; }
+    @keyframes y3t { 0%, 1.3259% { transform: translateX(0); animation-timing-function: steps(25, end); } 1.3314%, 100% { transform: translateX(182.6px); visibility: hidden; } } .y3c { animation: y3t 3600s linear 0s 1 both; }
+    @keyframes y3v { 0%, 1.3259% { visibility: hidden; } 1.3260%, 1.3327% { visibility: visible; } 1.3328%, 100% { visibility: hidden; } } .y3v { animation: y3v 3600s linear 0s 1 both; }
+    @keyframes y4t { 0%, 1.3323% { transform: translateX(0); animation-timing-function: steps(16, end); } 1.3358%, 100% { transform: translateX(117.6px); visibility: hidden; } } .y4c { animation: y4t 3600s linear 0s 1 both; }
+    @keyframes y4v { 0%, 1.3323% { visibility: hidden; } 1.3324%, 1.3371% { visibility: visible; } 1.3372%, 100% { visibility: hidden; } } .y4v { animation: y4v 3600s linear 0s 1 both; }
+    @media (prefers-reduced-motion: reduce) { .scan, .sweep { animation: none !important; opacity: 0; } }
+  </style>
+  <defs></defs>
+  <rect x="1" y="1" width="270" height="126" rx="6" fill="#0d1117" stroke="#7d8590" stroke-dasharray="4 4" stroke-opacity="0.6"/><text x="254" y="28" text-anchor="end" fill="#9fb4c7" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700">↗</text><text x="18" y="28" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" textLength="86.1" lengthAdjust="spacingAndGlyphs" xml:space="preserve">windows · WPF</text><g class="y1c"><rect x="17" y="17.0" width="91.1" height="14.5" fill="#0d1117"/></g><text x="18" y="60" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="15" font-weight="800" textLength="144.5" lengthAdjust="spacingAndGlyphs" xml:space="preserve">DriveMate Modbus</text><g class="y2c"><rect x="17" y="45.0" width="149.5" height="19.8" fill="#0d1117"/><g class="y2v"><rect x="19" y="46.0" width="2" height="16.5" fill="#9fb4c7"/></g></g><text x="18" y="86" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" textLength="180.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Simulated factory devices</text><g class="y3c"><rect x="17" y="74.0" width="185.6" height="15.8" fill="#0d1117"/><g class="y3v"><rect x="19" y="75.0" width="2" height="13.2" fill="#c9d1d9"/></g></g><text x="18" y="105" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" textLength="115.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">over Modbus TCP.</text><g class="y4c"><rect x="17" y="93.0" width="120.6" height="15.8" fill="#0d1117"/><g class="y4v"><rect x="19" y="94.0" width="2" height="13.2" fill="#c9d1d9"/></g></g>
+  <rect class="tick" x="0" y="0" width="1" height="1" fill="#808080"/>
+</svg>
