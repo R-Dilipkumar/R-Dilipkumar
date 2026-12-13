@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from html import escape
 
 USERNAME = "R-Dilipkumar"
-OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "shell")
+OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "cli")
 
 
 def gh_get(url: str, token: str | None) -> dict | list:

@@ -1,4 +1,4 @@
-"""Builds every SVG on the profile README (dark + light) into assets/shell/.
+"""Builds every SVG on the profile README (dark + light) into assets/cli/.
 
     python .github/scripts/build_assets.py
 
@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "shell")
+OUT = os.path.join(ROOT, "assets", "cli")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -216,6 +216,7 @@ def fetch_live():
     return data
 
 
+HOLD = 3600       # seconds a one-shot animation stays in its active interval
 CLK = {"t": 0.3}   # one clock for the whole page: each panel types after the one above it
 PAUSE = 0.25
 
@@ -279,9 +280,13 @@ class Typer:
                 f" {b:.3f}%, 99.4% {{ transform: translateX({w + 2:.1f}px); visibility: hidden; }} 100% {{ transform: translateX(0); visibility: visible; }} }}"
                 f" .{i}c {{ animation: {i}t {self.loop:.1f}s linear {self.delay:.2f}s infinite both; }}")
         else:
+            # One long animation that holds its end state inside the active
+            # interval: Chrome's <img> SVGs don't reliably paint fill-forwards.
+            a, b = st / HOLD * 100, end / HOLD * 100
             self.css.append(
-                f"@keyframes {i}t {{ from {{ transform: translateX(0); }} to {{ transform: translateX({w + 2:.1f}px); visibility: hidden; }} }}"
-                f" .{i}c {{ animation: {i}t {dur:.2f}s steps({len(s)}, end) {st:.2f}s both; }}")
+                f"@keyframes {i}t {{ 0%, {a:.4f}% {{ transform: translateX(0); animation-timing-function: steps({len(s)}, end); }}"
+                f" {b:.4f}%, 100% {{ transform: translateX({w + 2:.1f}px); visibility: hidden; }} }}"
+                f" .{i}c {{ animation: {i}t {HOLD}s linear 0s 1 both; }}")
         cur = ""
         if cursor and self.loop:
             a, b = self._pct(st), self._pct(end + 0.05)
@@ -292,9 +297,10 @@ class Typer:
                    f'fill="{cursor_color or fill}"/></g>')
         elif cursor:
             after = "visible" if cursor == "stay" else "hidden"
+            a, b = st / HOLD * 100, (end + 0.05) / HOLD * 100
             self.css.append(
-                f"@keyframes {i}v {{ 0% {{ visibility: hidden; }} 0.1% {{ visibility: visible; }} 99.9% {{ visibility: visible; }} 100% {{ visibility: {after}; }} }}"
-                f" .{i}v {{ animation: {i}v {dur + 0.05:.2f}s linear {st:.2f}s both; }}")
+                f"@keyframes {i}v {{ 0%, {a:.4f}% {{ visibility: hidden; }} {a + 0.0001:.4f}%, {b - 0.0001:.4f}% {{ visibility: visible; }}"
+                f" {b:.4f}%, 100% {{ visibility: {after}; }} }} .{i}v {{ animation: {i}v {HOLD}s linear 0s 1 both; }}")
             inner = ' class="slowblink"' if cursor == "stay" else ""
             if cursor == "stay":
                 self.css.append(f".{i}v .slowblink {{ animation-delay: {end + 0.3:.2f}s; }}")
