@@ -1,348 +1,506 @@
-"""Builds the terminal-style profile banner, section headers and project cards
-(dark + light) into assets/.
+"""Builds every SVG on the profile README (dark + light) into assets/live/.
 
-Edit the data below, then run:
     python .github/scripts/build_assets.py
 
-Motion is plain CSS inside each SVG, which GitHub plays in <img> tags.
-Visitors whose system asks for reduced motion lose only the sweeping scanlines.
+With GITHUB_TOKEN set (the daily workflow), it first asks GitHub for each
+project's latest release and last push, so the banner's project showcase
+stays current. Without a token it uses the FALLBACK values below.
+
+All text types itself out. A thin cursor rides each line while it types and
+then disappears; only three cursors keep blinking (about, banner, the neofetch screen).
+Motion is CSS inside each SVG, which GitHub plays in <img> tags. For visitors
+who ask for reduced motion only the sweeping light lines stop.
 """
 
+import json
 import os
+import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "assets", "live")
+USER = "R-Dilipkumar"
 
-SANS = "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
-CW = 0.602  # monospace character width, in em
+CW = 0.602  # monospace advance in em; textLength pins every font to this width
 
 THEMES = {
     "dark": {
-        "bg": "#0b0f17", "panel": "#0d1117", "raise": "#111722", "border": "#1f2937",
-        "grid": "#141b26", "text": "#e6edf3", "body": "#c9d1d9", "muted": "#7d8590",
-        "cyan": "#22d3ee", "pink": "#f472b6", "amber": "#fbbf24", "green": "#4ade80",
+        "panel": "#0d1117", "raise": "#111722", "border": "#1f2937", "grid": "#141b26",
+        "text": "#e6edf3", "body": "#c9d1d9", "muted": "#7d8590",
+        "cyan": "#22d3ee", "pink": "#f472b6", "amber": "#fbbf24", "green": "#4ade80", "violet": "#a78bfa",
     },
     "light": {
-        "bg": "#f6f8fa", "panel": "#ffffff", "raise": "#f6f8fa", "border": "#d1d9e0",
-        "grid": "#e8ecf0", "text": "#1f2328", "body": "#30363d", "muted": "#59636e",
-        "cyan": "#0e7490", "pink": "#be185d", "amber": "#b45309", "green": "#15803d",
+        "panel": "#ffffff", "raise": "#f6f8fa", "border": "#d1d9e0", "grid": "#e8ecf0",
+        "text": "#1f2328", "body": "#30363d", "muted": "#59636e",
+        "cyan": "#0e7490", "pink": "#be185d", "amber": "#b45309", "green": "#15803d", "violet": "#6d28d9",
     },
 }
 
-FLAGSHIP = {
-    "slug": "rodeai", "num": "01", "label": "FLAGSHIP // ON-DEVICE AGENT",
-    "title": "Rodeai", "repo": "offline-android-harness", "accent": "cyan",
-    "lines": [
-        "An offline AI agent for Android that makes its own tools. Ask for something",
-        "none of its 10 building blocks covers and it works the steps out on your phone,",
-        "then saves what worked as a new tool.",
-    ],
-    "kicker": "No cloud, no API keys, no root.",
-    "tags": ["Kotlin", "Jetpack Compose", "llama.cpp", "Gemma 4", "any GGUF", "Shizuku"],
-}
+REDUCED = "@media (prefers-reduced-motion: reduce) { .scan, .sweep { animation: none !important; opacity: 0; } }"
+BASE_CSS = """@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+    .pulse { animation: pulse 1.8s ease-in-out infinite; }
+    .slowblink { animation: blink 1.3s step-end infinite; }"""
 
+ABOUT = [
+    "Software engineer and orchestrator. I started in mechatronics, programming robots and PLCs,",
+    "and now I build whatever I want to exist: on-device AI, agent tooling, desktop tools, apps.",
+    "Before this: Associate Developer at Zenardy (NetSuite, Coupa). Most of what I ship runs offline.",
+]
+
+# The showcase on the banner cycles through all of these.
 PROJECTS = [
-    {
-        "slug": "livesub", "num": "02", "label": "LIVE SUBTITLES", "title": "LiveSub",
-        "repo": "LiveSub-Offline-Translator", "accent": "pink",
-        "lines": ["Live subtitles and translation over any", "Android app, in a floating overlay.",
-                  "Speech and translation stay on the phone."],
-        "tags": ["Sherpa-ONNX", "ML Kit", "Compose"],
-    },
-    {
-        "slug": "reel-captions", "num": "03", "label": "AUTO CAPTIONS", "title": "Offline Reel Captions",
-        "repo": "offline-reel-captions", "accent": "amber",
-        "lines": ["Burns captions into Reels and Shorts.", "Tamil, Tanglish, Telugu, Kannada, Malayalam,",
-                  "Hindi and English. No upload, no account."],
-        "tags": ["Whisper", "IndicTrans2", "Sherpa-ONNX"],
-    },
-    {
-        "slug": "artisan", "num": "04", "label": "PHOTO EDITOR", "title": "Artisan NPR Studio",
-        "repo": "photo-art-filters-android", "accent": "green",
-        "lines": ["1,011 film and digicam looks plus 134", "art styles (sketch, oil, watercolor, comic)",
-                  "written as OpenGL shaders. Fully offline."],
-        "tags": ["OpenGL ES 3.0", "GLSL", "Kotlin"],
-    },
-    {
-        "slug": "wallpaper", "num": "05", "label": "LIVE WALLPAPER", "title": "Live Wallpaper Maker",
-        "repo": "live-wallpaper-maker-android", "accent": "cyan",
-        "lines": ["Layer videos, GIFs, photos, particles", "and text, add tilt and swipe parallax",
-                  "and 3D scene transitions."],
-        "tags": ["OpenGL ES", "MediaCodec", "Compose"],
-    },
+    dict(repo="offline-android-harness", name="Rodeai", accent="cyan",
+         desc=["Offline AI agent for Android that", "makes and saves its own tools."], stack="llama.cpp · Gemma 4 · Kotlin"),
+    dict(repo="LiveSub-Offline-Translator", name="LiveSub", accent="pink",
+         desc=["Live subtitles and translation over", "any Android app, fully offline."], stack="Sherpa-ONNX · ML Kit"),
+    dict(repo="offline-reel-captions", name="Offline Reel Captions", accent="amber",
+         desc=["Burns captions into Reels and Shorts:", "Tamil, Tanglish, Hindi and 4 more."], stack="Whisper · IndicTrans2"),
+    dict(repo="photo-art-filters-android", name="Artisan NPR Studio", accent="green",
+         desc=["1,011 film looks and 134 shader art", "styles. No AI, no internet."], stack="OpenGL ES 3.0 · GLSL"),
+    dict(repo="live-wallpaper-maker-android", name="Live Wallpaper Maker", accent="violet",
+         desc=["Layered live wallpapers with tilt", "parallax and 3D scene transitions."], stack="OpenGL ES · MediaCodec"),
+    dict(repo="shizuku-app-control", name="App Control", accent="cyan",
+         desc=["Shows which app uses your RAM and", "keeps self-restarting apps closed."], stack="Shizuku · Compose"),
+    dict(repo="one-tap-network-reset", name="Net One Tap", accent="pink",
+         desc=["Fixes stuck mobile data in one tap,", "no airplane mode. 5G status per SIM."], stack="Shizuku · root · Kotlin"),
+    dict(repo="universal-mouse-config", name="Mouse Config", accent="amber",
+         desc=["Tests buttons and report rate, sets", "DPI and lighting stored on the mouse."], stack="C# · .NET 10 · USB HID"),
+    dict(repo="job-form-autofill", name="Job Form Autofill", accent="green",
+         desc=["Fills job forms from answers saved", "on your computer. Never submits."], stack="JavaScript · Chrome MV3"),
+    dict(repo="drivemate-modbus", name="DriveMate Modbus", accent="violet",
+         desc=["Simulated factory devices over", "Modbus TCP. A learning project."], stack="C# · WPF · Modbus TCP"),
+    dict(repo="insta-search", name="Insta Search", accent="cyan",
+         desc=["Lets Claude read Instagram reels and", "write cited research notes."], stack="Python · MCP · Whisper"),
+    dict(repo="preflight-agent-skill", name="Preflight", accent="pink",
+         desc=["Agent skill: read the docs first,", "save a lesson after every bug."], stack="SKILL.md"),
+    dict(repo="agent-house-rules", name="Agent House Rules", accent="amber",
+         desc=["Lean, portable rules and a session.md", "handoff for AI coding agents."], stack="Markdown · AGENTS.md"),
+    dict(repo="code-unslop", name="Code Unslop", accent="green",
+         desc=["Cleans up an AI-written codebase", "without changing what it does."], stack="SKILL.md"),
+]
+
+FALLBACK = {
+    "offline-android-harness": ("v0.2.2", "2026-12-13"),
+    "LiveSub-Offline-Translator": ("v1.3.3", "2026-12-13"),
+    "offline-reel-captions": ("v0.3.0", "2026-10-20"),
+    "photo-art-filters-android": ("v2.0.0", "2026-12-06"),
+    "live-wallpaper-maker-android": ("v1.3.0", "2026-11-28"),
+    "shizuku-app-control": ("v0.1.0", "2026-11-29"),
+    "one-tap-network-reset": ("v0.1.0", "2026-10-15"),
+    "universal-mouse-config": ("v0.1.0", "2026-11-28"),
+    "job-form-autofill": ("v0.1.0", "2026-12-13"),
+    "drivemate-modbus": ("v0.1.0", "2026-11-04"),
+    "insta-search": ("v0.3.0", "2026-12-13"),
+    "preflight-agent-skill": ("v1.2.0", "2026-12-09"),
+    "agent-house-rules": (None, "2026-12-09"),
+    "code-unslop": (None, "2026-12-09"),
+}
+
+FLAGSHIP = dict(
+    slug="rodeai", repo="offline-android-harness", num="01", label="FLAGSHIP // ON-DEVICE AGENT",
+    title="Rodeai", accent="cyan",
+    lines=["An offline AI agent for Android that makes its own tools. Ask for",
+           "something none of its 10 building blocks covers and it works the",
+           "steps out on your phone, then saves what worked as a new tool."],
+    kicker="No cloud, no API keys, no root.",
+    tags=["Kotlin", "Jetpack Compose", "llama.cpp", "Gemma 4", "any GGUF", "Shizuku"],
+)
+
+APP_CARDS = [
+    dict(slug="livesub", repo="LiveSub-Offline-Translator", num="02", label="LIVE SUBTITLES", title="LiveSub", accent="pink",
+         lines=["Live subtitles and translation over", "any Android app, in a floating", "overlay. Nothing leaves the phone."],
+         tags=["Sherpa-ONNX", "ML Kit", "Compose"]),
+    dict(slug="reel-captions", repo="offline-reel-captions", num="03", label="AUTO CAPTIONS", title="Offline Reel Captions",
+         accent="amber", lines=["Burns captions into Reels and Shorts", "in Tamil, Tanglish, Telugu, Kannada,", "Malayalam, Hindi and English."],
+         tags=["Whisper", "IndicTrans2", "Sherpa-ONNX"]),
+    dict(slug="artisan", repo="photo-art-filters-android", num="04", label="PHOTO EDITOR", title="Artisan NPR Studio",
+         accent="green", lines=["1,011 film and digicam looks plus", "134 art styles written as OpenGL", "shaders. Fully offline."],
+         tags=["OpenGL ES 3.0", "GLSL", "Kotlin"]),
+    dict(slug="wallpaper", repo="live-wallpaper-maker-android", num="05", label="LIVE WALLPAPER", title="Live Wallpaper Maker",
+         accent="violet", lines=["Layer videos, GIFs, photos and", "particles, add tilt parallax and", "3D scene transitions."],
+         tags=["OpenGL ES", "MediaCodec", "Compose"]),
+    dict(slug="app-control", repo="shizuku-app-control", num="06", label="RAM MONITOR", title="App Control", accent="cyan",
+         lines=["See which app is using your RAM,", "close paused apps and keep self-", "restarting apps closed. No root."],
+         tags=["Shizuku", "Compose", "Kotlin"]),
+    dict(slug="net-one-tap", repo="one-tap-network-reset", num="07", label="MOBILE NETWORK", title="Net One Tap", accent="pink",
+         lines=["Fixes stuck mobile data by restarting", "only the radio, no airplane mode.", "Shows a 5G status per SIM."],
+         tags=["Shizuku", "Root", "Kotlin"]),
+]
+
+SKILL_CARDS = [
+    dict(slug="preflight", repo="preflight-agent-skill", num="S1", label="AGENT SKILL", title="Preflight", accent="green",
+         lines=["Reads the official docs before it", "builds; saves a lesson per bug."], tags=["SKILL.md"]),
+    dict(slug="house-rules", repo="agent-house-rules", num="S2", label="AGENT SETUP", title="Agent House Rules", accent="green",
+         lines=["One short rules file, one AGENTS.md", "and a session.md handoff."], tags=["Markdown"]),
+    dict(slug="code-unslop", repo="code-unslop", num="S3", label="AGENT SKILL", title="Code Unslop", accent="green",
+         lines=["Cleans an AI-written codebase", "without changing what it does."], tags=["SKILL.md"]),
+    dict(slug="insta-search", repo="insta-search", num="S4", label="MCP SERVER", title="Insta Search", accent="green",
+         lines=["Lets Claude read Instagram reels", "and write cited research notes."], tags=["Python", "MCP"]),
+]
+
+TOOL_CARDS = [
+    dict(slug="mouse-config", repo="universal-mouse-config", num="T1", label="WINDOWS", title="Mouse Config", accent="amber",
+         lines=["Buttons, report rate, DPI", "and lighting for any mouse."], tags=[".NET 10"]),
+    dict(slug="job-autofill", repo="job-form-autofill", num="T2", label="CHROME", title="Job Form Autofill", accent="amber",
+         lines=["Fills job forms from your", "saved answers. Never submits."], tags=["MV3"]),
+    dict(slug="drivemate", repo="drivemate-modbus", num="T3", label="WINDOWS", title="DriveMate Modbus", accent="amber",
+         lines=["Simulated factory devices", "over Modbus TCP."], tags=["WPF"]),
 ]
 
 HEADERS = [
-    ("apps", "ls -la ./offline-android-apps", "01 – 05", "cyan"),
+    ("apps", "ls -la ./projects", "01 – 07", "cyan"),
     ("skills", "cat ./agent-skills/INDEX.md", "CLAUDE / CODEX / OPENCODE", "green"),
-    ("tools", "ls -la ./small-tools", "ANDROID / WINDOWS / CHROME", "amber"),
-    ("stack", "neofetch --stack", "SYSTEM STATUS", "pink"),
+    ("tools", "ls ./more-tools", "WINDOWS / CHROME", "amber"),
+    ("stack", "neofetch", "SYSTEM INFO", "pink"),
 ]
 
-# Reduced motion stops only things that travel across the screen (scanline,
-# sweeps). Blinking cursors, pulsing LEDs and typing stay on for everyone.
-REDUCED = "@media (prefers-reduced-motion: reduce) { .scan, .sweep { animation: none !important; opacity: 0; } }"
+NEOFETCH = [
+    ("Role", "software engineer · orchestrator"),
+    ("Focus", "on-device AI, AI agents, offline-first tools"),
+    ("Languages", "Kotlin · Python · C# · JavaScript · TypeScript · C · SQL"),
+    ("On-device", "llama.cpp · Sherpa-ONNX · Whisper · ONNX Runtime · ML Kit"),
+    ("Robotics", "FANUC · Allen-Bradley PLCs · ESP32 · Arduino · LabVIEW"),
+    ("Mobile", "Kotlin · Jetpack Compose · Media3 · Shizuku · JNI / NDK"),
+    ("Graphics", "OpenGL ES 3.0 · GLSL · MediaCodec"),
+    ("Agents", "MCP servers · SKILL.md · Claude Code · Codex"),
+    ("Desktop", ".NET 10 · WPF · Raw Input / USB HID"),
+    ("ERP", "SuiteScript 2.1 · NetSuite · Coupa"),
+]
+
+ART = [
+    " .------------------. ",
+    " | >_               | ",
+    " |                  | ",
+    " |  dilip@devbox    | ",
+    " |  engineer        | ",
+    " |  orchestrator    | ",
+    " '------------------' ",
+    "        _|  |_        ",
+    "    [____________]    ",
+]
 
 
-def mono_w(text, size):
+# --------------------------------------------------------------------------
+def fetch_live():
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    data = dict(FALLBACK)
+    if not token:
+        return data
+
+    def get(url):
+        req = urllib.request.Request(url, headers={
+            "Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}",
+            "User-Agent": f"{USER}-profile-assets"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.loads(r.read().decode())
+
+    for p in PROJECTS:
+        repo = p["repo"]
+        try:
+            pushed = get(f"https://api.github.com/repos/{USER}/{repo}")["pushed_at"][:10]
+        except Exception:
+            continue
+        try:
+            tag = get(f"https://api.github.com/repos/{USER}/{repo}/releases/latest")["tag_name"]
+        except Exception:
+            tag = None
+        data[repo] = (tag, pushed)
+    return data
+
+
+def mw(text, size):
     return len(text) * size * CW
 
 
+def tl(text, size):
+    return f'textLength="{mw(text, size):.1f}" lengthAdjust="spacingAndGlyphs"'
+
+
 def corners(x, y, w, h, color, n=12, sw=2):
-    """HUD corner brackets."""
-    p = []
-    for cx, cy, dx, dy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)):
-        p.append(f"M{cx} {cy + dy * n}V{cy}H{cx + dx * n}")
-    return f'<path d="{" ".join(p)}" fill="none" stroke="{color}" stroke-width="{sw}"/>'
+    d = " ".join(f"M{cx} {cy + dy * n}V{cy}H{cx + dx * n}"
+                 for cx, cy, dx, dy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)))
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}"/>'
 
 
-def chips(tags, x, y, c, size=12, max_x=None):
-    out, cx = [], x
-    for t in tags:
-        w = mono_w(t, size) + 20
-        if max_x and cx + w > max_x:
-            break
-        out.append(
-            f'<rect x="{cx:.1f}" y="{y}" width="{w:.1f}" height="24" rx="3" fill="{c["raise"]}" stroke="{c["border"]}"/>'
-            f'<text x="{cx + w / 2:.1f}" y="{y + 16.5}" text-anchor="middle" fill="{c["muted"]}" '
-            f'font-family="{MONO}" font-size="{size}">{escape(t)}</text>'
-        )
-        cx += w + 8
-    return "\n  ".join(out)
+class Typer:
+    """Types text out one character at a time, one element after another."""
+
+    def __init__(self, start=0.2):
+        self.t = start
+        self.css = []
+        self.n = 0
+
+    def text(self, x, y, s, size, fill, bg, weight="400", speed=0.02, cursor="hide",
+             cursor_color=None, gap=0.06, extra=""):
+        if not s:
+            return ""
+        self.n += 1
+        i = f"y{self.n}"
+        w = mw(s, size)
+        st, dur = self.t, max(len(s) * speed, 0.12)
+        end = st + dur
+        top = y - size * 1.0
+        self.css.append(
+            f"@keyframes {i}t {{ from {{ transform: translateX(0); }} to {{ transform: translateX({w + 2:.1f}px); }} }}"
+            f" .{i}c {{ animation: {i}t {dur:.2f}s steps({len(s)}, end) {st:.2f}s both; }}")
+        cur = ""
+        if cursor:
+            after = "visible" if cursor == "stay" else "hidden"
+            self.css.append(
+                f"@keyframes {i}v {{ 0% {{ visibility: hidden; }} 0.1% {{ visibility: visible; }} 99.9% {{ visibility: visible; }} 100% {{ visibility: {after}; }} }}"
+                f" .{i}v {{ animation: {i}v {dur + 0.05:.2f}s linear {st:.2f}s both; }}")
+            inner = ' class="slowblink"' if cursor == "stay" else ""
+            if cursor == "stay":
+                self.css.append(f".{i}v .slowblink {{ animation-delay: {end + 0.3:.2f}s; }}")
+            cur = (f'<g class="{i}v"><rect{inner} x="{x + 1}" y="{top + 1:.1f}" width="2" height="{size * 1.1:.1f}" '
+                   f'fill="{cursor_color or fill}"/></g>')
+        self.t = end + gap
+        return (f'<text x="{x}" y="{y}" fill="{fill}" font-family="{MONO}" font-size="{size}" font-weight="{weight}" '
+                f'{tl(s, size)} xml:space="preserve"{extra}>{escape(s)}</text>'
+                f'<g class="{i}c"><rect x="{x - 1}" y="{top:.1f}" width="{w + 5:.1f}" height="{size * 1.32:.1f}" fill="{bg}"/>{cur}</g>')
+
+    def chips(self, tags, x, y, c, size=11.5, max_x=None):
+        out, cx = [], x
+        for t in tags:
+            w = mw(t, size) + 18
+            if max_x and cx + w > max_x:
+                break
+            out.append(f'<rect x="{cx:.1f}" y="{y}" width="{w:.1f}" height="23" rx="3" fill="{c["raise"]}" stroke="{c["border"]}"/>'
+                       + self.text(cx + 9, y + 15.5, t, size, c["muted"], c["raise"], speed=0.02, cursor=None, gap=0.02))
+            cx += w + 7
+        return "".join(out)
+
+    def style(self):
+        return "\n    ".join(self.css)
 
 
-def typed(cid, text, x, y, size, fill, start, dur, c, weight="400", cursor=False, cursor_color=None):
-    """Monospace text revealed character by character by a sliding cover."""
-    w = mono_w(text, size)
-    n = max(len(text), 1)
-    h = size * 1.35
-    top = y - size * 1.05
-    cur = ""
-    if cursor:
-        cur = (f'<g class="{cid}-blink"><rect x="{x + size * 0.12:.1f}" y="{top + 2:.1f}" width="{size * 0.5:.1f}" '
-               f'height="{size * 1.05:.1f}" fill="{cursor_color or c["cyan"]}"/></g>')
-    css = (
-        f"@keyframes {cid}-type {{ from {{ transform: translateX(0); }} to {{ transform: translateX({w:.1f}px); }} }}\n"
-        f"    .{cid}-cover {{ transform: translateX({w:.1f}px); animation: {cid}-type {dur}s steps({n}, end) {start}s both; }}\n"
-        f"    .{cid}-blink {{ animation: blink 1s step-end infinite; }}"
-    )
-    svg = (
-        f'<text x="{x}" y="{y}" fill="{fill}" font-family="{MONO}" font-size="{size}" font-weight="{weight}" '
-        f'textLength="{w:.1f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{escape(text)}</text>\n'
-        f'  <g class="{cid}-cover"><rect x="{x - 1}" y="{top:.1f}" width="{w + 4:.1f}" height="{h:.1f}" fill="{c["_cover"]}"/>{cur}</g>'
-    )
-    return svg, css
+def svg_doc(W, H, label, css, body, defs=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+            f'aria-label="{escape(label)}">\n  <style>\n    {BASE_CSS}\n    {css}\n    {REDUCED}\n  </style>\n'
+            f'  <defs>{defs}</defs>\n  {body}\n</svg>\n')
 
 
-def banner(c):
-    W, H = 840, 300
-    c = dict(c, _cover=c["panel"])
-    css = [
-        "@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }",
-        "@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }",
-        "@keyframes scan { from { transform: translateY(-60px); } to { transform: translateY(320px); } }",
-        "@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }",
-        ".pulse { animation: pulse 2s ease-in-out infinite; }",
-        ".scan { animation: scan 7s linear infinite; }",
+def sweep_defs(gid, color):
+    return (f'<linearGradient id="{gid}" x1="0" x2="1"><stop offset="0" stop-color="{color}" stop-opacity="0"/>'
+            f'<stop offset="0.5" stop-color="{color}"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient>')
+
+
+def sweep_css(W, length=160, dur=4.5):
+    return (f"@keyframes sweep {{ from {{ transform: translateX(-{length}px); }} to {{ transform: translateX({W + length}px); }} }}"
+            f" .sweep {{ animation: sweep {dur}s linear infinite; }}")
+
+
+# --------------------------------------------------------------------------
+def loop_cover(i, x, y, s, size, bg, start, loop, speed=0.02):
+    """Cover that types `s` at `start` seconds into a repeating loop."""
+    w = mw(s, size)
+    a = start / loop * 100
+    b = (start + max(len(s) * speed, 0.1)) / loop * 100
+    css = (f"@keyframes {i} {{ 0%, {a:.3f}% {{ transform: translateX(0); animation-timing-function: steps({len(s)}, end); }} "
+           f"{b:.3f}%, 100% {{ transform: translateX({w + 2:.1f}px); }} }} .{i} {{ animation: {i} {loop:.1f}s linear infinite; }}")
+    svg = f'<rect class="{i}" x="{x - 1}" y="{y - size:.1f}" width="{w + 5:.1f}" height="{size * 1.32:.1f}" fill="{bg}"/>'
+    return svg, css, start + max(len(s) * speed, 0.1)
+
+
+def showcase(c, live, x0, y0, PW, PH):
+    slot, n = 5.0, len(PROJECTS)
+    loop = slot * n
+    css, parts = [], []
+    bg = c["raise"]
+    for i, p in enumerate(PROJECTS):
+        a = c[p["accent"]]
+        tag, pushed = live.get(p["repo"], (None, None))
+        t0 = i * slot
+        s0, s1 = t0 / loop * 100, (t0 + slot) / loop * 100
+        css.append(f"@keyframes sv{i} {{ 0%, {s0:.3f}% {{ visibility: hidden; }} {s0 + 0.001:.3f}%, {s1:.3f}% {{ visibility: visible; }} "
+                   f"{s1 + 0.001:.3f}%, 100% {{ visibility: hidden; }} }} .sv{i} {{ animation: sv{i} {loop:.1f}s linear infinite; }}")
+        status = f"✓ {tag} released" if tag else "✓ shipped as Markdown"
+        cmd = f"open ./{p['repo']}"
+        if len(cmd) > 38:
+            cmd = cmd[:37] + "…"
+        rows = [
+            (28, 64, cmd, 12, c["body"], "400"),
+            (16, 94, p["name"], 16, a, "800"),
+            (16, 118, p["desc"][0], 12, c["body"], "400"),
+            (16, 136, p["desc"][1], 12, c["body"], "400"),
+            (70, 166, p["stack"], 11.5, c["body"], "400"),
+            (70, 184, status, 11.5, c["green"], "400"),
+            (70, 202, pushed or "", 11.5, c["body"], "400"),
+        ]
+        svg, t = [], t0 + 0.15
+        for j, (x, y, s, size, fill, wt) in enumerate(rows):
+            svg.append(f'<text x="{x}" y="{y}" fill="{fill}" font-family="{MONO}" font-size="{size}" font-weight="{wt}" '
+                       f'{tl(s, size)} xml:space="preserve">{escape(s)}</text>')
+            cov, k, t = loop_cover(f"s{i}r{j}", x, y, s, size, bg, t, loop, speed=0.022 if j == 0 else 0.012)
+            svg.append(cov)
+            css.append(k)
+            t += 0.05
+        # cursor that rides the command line while it types
+        cw_ = mw(cmd, 12)
+        ca, cb = (t0 + 0.15) / loop * 100, (t0 + 0.15 + len(cmd) * 0.022) / loop * 100
+        css.append(f"@keyframes s{i}k {{ 0%, {ca:.3f}% {{ transform: translateX(0); animation-timing-function: steps({len(cmd)}, end); }} "
+                   f"{cb:.3f}%, 100% {{ transform: translateX({cw_ + 2:.1f}px); }} }} .s{i}k {{ animation: s{i}k {loop:.1f}s linear infinite; }}"
+                   f" @keyframes s{i}h {{ 0%, {cb + 0.2:.3f}% {{ opacity: 1; }} {cb + 0.201:.3f}%, 100% {{ opacity: 0; }} }}"
+                   f" .s{i}h {{ animation: s{i}h {loop:.1f}s linear infinite; }}")
+        svg.append(f'<g class="s{i}k"><rect class="s{i}h" x="29" y="53" width="2" height="13" fill="{c["text"]}"/></g>')
+        labels = "".join(f'<text x="16" y="{y}" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">{k}</text>'
+                         for k, y in (("stack", 166), ("build", 184), ("push", 202)))
+        parts.append(f'<g class="sv{i}"><text x="16" y="64" fill="{c["muted"]}" font-family="{MONO}" font-size="12">$</text>'
+                     f'<text x="{PW - 14}" y="64" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11">[{i + 1:02d}/{n:02d}]</text>'
+                     f'{labels}{"".join(svg)}</g>')
+    css.append(f"@keyframes prog {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}"
+               f" .prog {{ transform-box: fill-box; transform-origin: left; animation: prog {slot}s linear infinite; }}")
+    bars = "".join(
+        f'<rect class="bar" x="{PW - 92 + i * 6}" y="11" width="4" height="15" fill="{c["green"]}" style="animation-duration:{d}s;animation-delay:-{dl}s"/>'
+        for i, (d, dl) in enumerate(((0.9, 0), (1.3, 0.2), (0.7, 0.1), (1.1, 0.35), (0.8, 0.15))))
+    css.append("@keyframes bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }"
+               " .bar { transform-box: fill-box; transform-origin: bottom; animation: bar 1s ease-in-out infinite; }")
+    css.append("@keyframes rec { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } } .rec { animation: rec 1.2s ease-in-out infinite; }")
+    panel = (f'<g transform="translate({x0}, {y0})">'
+             f'<rect width="{PW}" height="{PH}" rx="6" fill="{bg}" stroke="{c["border"]}"/><path d="M0 36H{PW}" stroke="{c["border"]}"/>'
+             f'<circle class="rec" cx="18" cy="18" r="4" fill="{c["pink"]}"/>'
+             f'<text x="30" y="22.5" fill="{c["cyan"]}" font-family="{MONO}" font-size="11.5" font-weight="700">TTY1 · ~/projects</text>'
+             f'{bars}<text x="{PW - 14}" y="22.5" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11">LIVE</text>'
+             f'{"".join(parts)}'
+             f'<rect x="16" y="{PH - 16}" width="{PW - 32}" height="3" rx="1.5" fill="{c["border"]}"/>'
+             f'<rect class="prog" x="16" y="{PH - 16}" width="{PW - 32}" height="3" rx="1.5" fill="{c["cyan"]}"/></g>')
+    return panel, "\n    ".join(css)
+
+
+def banner(c, live):
+    W, H = 840, 320
+    ty = Typer(0.3)
+    bg = c["panel"]
+    left = [
+        ty.text(40, 96, "$ whoami", 15, c["green"], bg, speed=0.07, gap=0.2),
+        ty.text(38, 150, "DILIPKUMAR R", 40, c["text"], bg, weight="800", speed=0.07, cursor_color=c["cyan"], gap=0.25),
+        ty.text(40, 194, "> software engineer · orchestrator", 14.5, c["body"], bg, speed=0.025),
+        ty.text(40, 218, "> robots → on-device AI → agents.", 14.5, c["body"], bg, speed=0.025, cursor="stay",
+                cursor_color=c["cyan"], gap=0.2),
     ]
-    parts = []
-
-    s, k = typed("who", "$ whoami", 40, 92, 15, c["green"], 0.3, 0.6, c)
-    parts.append(s); css.append(k)
-    s, k = typed("name", "DILIPKUMAR R", 38, 146, 42, c["text"], 1.1, 0.9, c, weight="800", cursor=True)
-    parts.append(s); css.append(k)
-
-    tag1 = f'<text class="t1" x="40" y="188" fill="{c["body"]}" font-family="{MONO}" font-size="15">&gt; Android apps &amp; AI tools that keep</text>'
-    tag2 = (f'<text class="t2" x="40" y="212" fill="{c["body"]}" font-family="{MONO}" font-size="15">&gt; working with the '
-            f'<tspan fill="{c["cyan"]}" font-weight="700">internet off</tspan>.</text>')
-    css.append(".t1 { animation: fadein 0.4s ease 2.2s both; } .t2 { animation: fadein 0.4s ease 2.5s both; }")
-
     flags, fx = [], 40
-    for i, (t, col) in enumerate((("--on-device-llm", "cyan"), ("--android", "pink"), ("--agent-tools", "amber"))):
-        w = mono_w(t, 12.5) + 24
-        flags.append(f'<g class="f{i}"><rect x="{fx:.1f}" y="236" width="{w:.1f}" height="28" rx="3" fill="{c["raise"]}" stroke="{c["border"]}"/>'
-                     f'<text x="{fx + 12:.1f}" y="254.5" fill="{c[col]}" font-family="{MONO}" font-size="12.5" font-weight="600">{t}</text></g>')
-        css.append(f".f{i} {{ animation: fadein 0.3s ease {2.9 + i * 0.15:.2f}s both; }}")
+    for t, col in (("--ai-agents", "cyan"), ("--on-device-ai", "pink"), ("--mechatronics", "amber")):
+        w = mw(t, 12.5) + 24
+        flags.append(f'<rect x="{fx:.1f}" y="244" width="{w:.1f}" height="28" rx="3" fill="{c["raise"]}" stroke="{c["border"]}"/>'
+                     + ty.text(fx + 12, 262.5, t, 12.5, c[col], c["raise"], weight="600", speed=0.03, cursor=None, gap=0.05))
         fx += w + 10
-
-    # Rodeai trace panel: each line types itself out, then the screen holds,
-    # clears and runs again.
-    trace = [
-        ("muted", '$ rodeai "text dad I\'m on my way"'),
-        ("body", "↳ read_data  contacts → number"),
-        ("body", "↳ do  sendto smsto:<number>"),
-        ("green", "✓ message open, text filled in"),
-        ("cyan", "+ save_tool  text_contact"),
-        ("muted", "# next time: 1 step · 0 B sent"),
-    ]
-    loop, first, size = 16.0, 3.2, 12.5
-    pct = lambda t: t / loop * 100
-    tl, t = [], first
-    for i, (col, line) in enumerate(trace):
-        w = mono_w(line, size)
-        y = 78 + i * 24
-        dur = 0.035 * len(line)
-        on, done = pct(t), pct(t + dur)
-        tl.append(
-            f'<text x="20" y="{y}" fill="{c[col]}" font-family="{MONO}" font-size="{size}" textLength="{w:.1f}" '
-            f'lengthAdjust="spacingAndGlyphs" xml:space="preserve">{escape(line)}</text>'
-            f'<g class="tc{i}"><rect x="19" y="{y - 14}" width="{w + 14:.1f}" height="19" fill="{c["raise"]}"/>'
-            f'<rect class="tk{i}" x="20" y="{y - 11}" width="7" height="14" fill="{c["text"]}"/></g>'
-        )
-        css.append(
-            f"@keyframes tk{i} {{ 0%, {on:.2f}% {{ visibility: hidden; }} {on + 0.01:.2f}%, {done + 1.2:.2f}% {{ visibility: visible; }} "
-            f"{done + 1.21:.2f}%, 100% {{ visibility: hidden; }} }}"
-        )
-        css.append(f".tk{i} {{ animation: tk{i} {loop}s linear infinite; }}")
-        css.append(
-            f"@keyframes tc{i} {{ 0%, {on:.2f}% {{ transform: translateX(0); animation-timing-function: steps({len(line)}, end); }} "
-            f"{done:.2f}%, 93% {{ transform: translateX({w + 2:.1f}px); }} 93.01%, 100% {{ transform: translateX(0); }} }}"
-        )
-        css.append(f".tc{i} {{ animation: tc{i} {loop}s linear infinite; }}")
-        t += dur + 0.35
-    end = pct(t)
-    tcur_y = 78 + len(trace) * 24
-    css.append(f"@keyframes tcur {{ 0%, {end:.2f}% {{ visibility: hidden; }} {end + 0.01:.2f}%, 93% {{ visibility: visible; }} 93.01%, 100% {{ visibility: hidden; }} }}")
-    css.append(f".tcur {{ animation: tcur {loop}s linear infinite; }} .tcur rect {{ animation: blink 1s step-end infinite; }}")
-
-    # Activity meter: five bars that bounce like a CPU graph.
-    bars = []
-    for i, (dur, delay) in enumerate(((0.9, 0), (1.3, 0.2), (0.7, 0.1), (1.1, 0.35), (0.8, 0.15))):
-        bars.append(f'<rect class="bar" x="{230 + i * 6}" y="9" width="4" height="16" fill="{c["green"]}" '
-                    f'style="animation-duration:{dur}s;animation-delay:-{delay}s"/>')
-    css.append("@keyframes bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }")
-    css.append(".bar { transform-box: fill-box; transform-origin: bottom; animation: bar 1s ease-in-out infinite; }")
-
-    panel = f"""<g transform="translate(486, 64)">
-    <rect width="320" height="208" rx="6" fill="{c["raise"]}" stroke="{c["border"]}"/>
-    <path d="M0 34H320" stroke="{c["border"]}"/>
-    <circle class="rec" cx="20" cy="17" r="4" fill="{c["pink"]}"/>
-    <text x="30" y="21.5" fill="{c["cyan"]}" font-family="{MONO}" font-size="11.5" font-weight="700">TTY1 · RODEAI TRACE</text>
-    {"".join(bars)}
-    <text x="304" y="21.5" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">LIVE</text>
-    {"".join(tl)}
-    <g class="tcur"><rect x="20" y="{tcur_y - 11}" width="7" height="14" fill="{c["text"]}"/></g>
-  </g>"""
-    css.append("@keyframes rec { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }")
-    css.append(".rec { animation: rec 1.2s ease-in-out infinite; }")
-
+    panel, pcss = showcase(c, live, 468, 60, 348, 236)
     leds = "".join(
         f'<circle class="led" cx="{W - 186 + i * 12}" cy="19" r="3" fill="{c[col]}" style="animation-duration:{d}s;animation-delay:-{dl}s"/>'
-        for i, (col, d, dl) in enumerate((("green", 0.7, 0), ("amber", 1.9, 0.4), ("cyan", 1.1, 0.8)))
-    )
-    css.append("@keyframes led { 0%, 100% { opacity: 1; } 45% { opacity: 1; } 50% { opacity: 0.12; } 70% { opacity: 0.12; } 75% { opacity: 1; } }")
-    css.append(".led { animation: led 1s step-end infinite; }")
-    css.append("@keyframes warn { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }")
-    css.append(".warn { animation: warn 2.4s ease-in-out infinite; }")
+        for i, (col, d, dl) in enumerate((("green", 0.7, 0), ("amber", 1.9, 0.4), ("cyan", 1.1, 0.8))))
+    css = "\n    ".join([
+        ty.style(), pcss,
+        "@keyframes led { 0%, 45% { opacity: 1; } 50%, 70% { opacity: 0.12; } 75%, 100% { opacity: 1; } } .led { animation: led 1s step-end infinite; }",
+        "@keyframes scan { from { transform: translateY(-60px); } to { transform: translateY(340px); } } .scan { animation: scan 7s linear infinite; }",
+        ".warn { animation: pulse 2.6s ease-in-out infinite; }",
+    ])
+    defs = (f'<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="{c["grid"]}"/></pattern>'
+            f'<linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{c["cyan"]}" stop-opacity="0"/>'
+            f'<stop offset="0.5" stop-color="{c["cyan"]}" stop-opacity="0.07"/><stop offset="1" stop-color="{c["cyan"]}" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="8"/></clipPath>')
+    body = (f'<g clip-path="url(#frame)"><rect width="{W}" height="{H}" fill="{bg}"/>'
+            f'<rect x="440" y="38" width="{W - 440}" height="{H - 38}" fill="url(#grid)"/>'
+            f'<rect x="1" y="1" width="{W - 2}" height="36" rx="7" fill="{c["raise"]}"/><path d="M1 37H{W - 1}" stroke="{c["border"]}"/>'
+            f'<circle class="pulse" cx="22" cy="19" r="4" fill="{c["green"]}"/>'
+            f'<text x="34" y="23.5" fill="{c["text"]}" font-family="{MONO}" font-size="12.5" font-weight="700">dilip@devbox:~</text>'
+            f'<text x="170" y="23.5" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">│  SESSION: LOCAL  │  ROLE: ENGINEER + ORCHESTRATOR</text>'
+            f'{leds}<text class="warn" x="{W - 20}" y="23.5" text-anchor="end" fill="{c["amber"]}" font-family="{MONO}" font-size="11.5" font-weight="700">[BUILD=RUNNING]</text>'
+            f'{"".join(left)}{"".join(flags)}{panel}'
+            f'<rect class="scan" x="0" y="0" width="{W}" height="60" fill="url(#beam)"/></g>'
+            f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="none" stroke="{c["border"]}"/>'
+            f'{corners(6, 6, W - 12, H - 12, c["cyan"], n=14)}')
+    return svg_doc(W, H, "Dilipkumar R. Software engineer and orchestrator: robots, on-device AI and agents.", css, body, defs)
 
-    titlebar = f"""<rect x="1" y="1" width="{W - 2}" height="36" rx="7" fill="{c["raise"]}"/>
-  <path d="M1 37H{W - 1}" stroke="{c["border"]}"/>
-  <circle class="pulse" cx="22" cy="19" r="4" fill="{c["green"]}"/>
-  <text x="34" y="23.5" fill="{c["text"]}" font-family="{MONO}" font-size="12.5" font-weight="700">dilip@android:~</text>
-  <text x="170" y="23.5" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">│  SESSION: LOCAL_OFFLINE  │  CLOUD: 0 B</text>
-  {leds}
-  <text class="warn" x="{W - 20}" y="23.5" text-anchor="end" fill="{c["amber"]}" font-family="{MONO}" font-size="11.5" font-weight="700">[AIRPLANE_MODE=ON]</text>"""
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Dilipkumar R. Android apps and AI tools that keep working with the internet off.">
-  <style>
-    {chr(10).join("    " + x for x in css).strip()}
-    {REDUCED}
-  </style>
-  <defs>
-    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M20 0H0V20" fill="none" stroke="{c["grid"]}" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="beam" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="{c["cyan"]}" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="{c["cyan"]}" stop-opacity="0.07"/>
-      <stop offset="1" stop-color="{c["cyan"]}" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="frame"><rect width="{W}" height="{H}" rx="8"/></clipPath>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="{W}" height="{H}" fill="{c["panel"]}"/>
-    <rect x="460" y="38" width="{W - 460}" height="{H - 38}" fill="url(#grid)"/>
-    {titlebar}
-    {chr(10).join("    " + p for p in parts)}
-    {tag1}
-    {tag2}
-    {"".join(flags)}
-    {panel}
-    <rect class="scan" x="0" y="0" width="{W}" height="60" fill="url(#beam)"/>
-  </g>
-  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="none" stroke="{c["border"]}"/>
-  {corners(6, 6, W - 12, H - 12, c["cyan"], n=14)}
-</svg>
-"""
+def about(c):
+    W = 840
+    H = 64 + len(ABOUT) * 22 + 10
+    ty = Typer(0.4)
+    bg = c["panel"]
+    lines = [ty.text(44, 30, "cat about.txt", 13, c["cyan"], bg, weight="700", speed=0.04, gap=0.15)]
+    for i, l in enumerate(ABOUT):
+        last = i == len(ABOUT) - 1
+        lines.append(ty.text(24, 62 + i * 22, l, 13, c["body"], bg, speed=0.012,
+                             cursor="stay" if last else "hide", cursor_color=c["cyan"], gap=0.05))
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
+            f'<rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{c["cyan"]}"/>'
+            f'<text x="24" y="30" fill="{c["cyan"]}" font-family="{MONO}" font-size="13" font-weight="700">$</text>'
+            f'<path d="M1 42H{W - 1}" stroke="{c["border"]}"/>{"".join(lines)}')
+    return svg_doc(W, H, " ".join(ABOUT), ty.style(), body)
 
 
 def header(c, cmd, meta, accent):
     W, H = 840, 44
-    c = dict(c, _cover=c["panel"])
-    s, k = typed("cmd", cmd, 40, 27.5, 14, c[accent], 0.2, 0.05 * len(cmd), c, weight="700", cursor=True, cursor_color=c[accent])
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="$ {escape(cmd)}">
-  <style>
-    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-    {k}
-    @keyframes sweep {{ from {{ transform: translateX(-140px); }} to {{ transform: translateX({W + 140}px); }} }}
-    .sweep {{ animation: sweep 5s linear infinite; }}
-    {REDUCED}
-  </style>
-  <defs><linearGradient id="hs" x1="0" x2="1"><stop offset="0" stop-color="{c[accent]}" stop-opacity="0"/><stop offset="0.5" stop-color="{c[accent]}"/><stop offset="1" stop-color="{c[accent]}" stop-opacity="0"/></linearGradient></defs>
-  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{c["panel"]}" stroke="{c["border"]}"/>
-  <rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{c[accent]}"/>
-  <rect class="sweep" x="0" y="{H - 2}" width="140" height="2" fill="url(#hs)"/>
-  <text x="18" y="27.5" fill="{c[accent]}" font-family="{MONO}" font-size="14" font-weight="700">$</text>
-  {s}
-  <text x="{W - 18}" y="26.5" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5" letter-spacing="0.5">{escape(meta)}</text>
-</svg>
-"""
+    a = c[accent]
+    ty = Typer(0.2)
+    s = ty.text(40, 27.5, cmd, 14, a, c["panel"], weight="700", speed=0.045)
+    m = ty.text(W - 30 - mw(meta, 11.5), 26.5, meta, 11.5, c["muted"], c["panel"], speed=0.02, cursor=None)
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{c["panel"]}" stroke="{c["border"]}"/>'
+            f'<rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{a}"/>'
+            f'<rect class="sweep" x="0" y="{H - 2}" width="140" height="2" fill="url(#hs)"/>'
+            f'<text x="18" y="27.5" fill="{a}" font-family="{MONO}" font-size="14" font-weight="700">$</text>{s}{m}'
+            f'<circle class="pulse" cx="{W - 18}" cy="22" r="3" fill="{a}"/>')
+    return svg_doc(W, H, f"$ {cmd}", ty.style() + "\n    " + sweep_css(W, 140, 5), body, sweep_defs("hs", a))
 
 
-def card(p, c, W, H, title_size):
+def card(p, c, live, W, H, title_size, body_size=13, body_y=116, line_h=21):
     a = c[p["accent"]]
-    body = [
-        f'<text x="28" y="{118 + i * 23}" fill="{c["body"]}" font-family="{SANS}" font-size="14.5">{escape(l)}</text>'
-        for i, l in enumerate(p["lines"])
-    ]
-    if p.get("kicker"):
-        body.append(f'<text x="28" y="{118 + len(p["lines"]) * 23}" fill="{a}" font-family="{SANS}" font-size="14.5" font-weight="700">{escape(p["kicker"])}</text>')
-    title_w = len(p["title"]) * title_size * 0.58
+    bg = c["panel"]
+    tag, _ = live.get(p["repo"], (None, None))
+    ty = Typer(0.3)
+    right = f"{tag} ↗" if tag else "OPEN ↗"
+    head = ty.text(32, 25, f"[{p['num']}] {p['label']}", 11, a, bg, weight="700", speed=0.02, cursor=None, gap=0.05)
+    title = ty.text(24, body_y - 33, p["title"], title_size, c["text"], bg, weight="800", speed=0.04, cursor_color=a, gap=0.05)
     path = f"~/{p['repo']}"
-    show_path = 28 + title_w + 16 + mono_w(path, 12) < W - 24
-    px = 28 + title_w + 16
-    pw = mono_w(path, 12)
-    path_svg = (f'<text x="{px:.1f}" y="83" fill="{a}" font-family="{MONO}" font-size="12" textLength="{pw:.1f}" '
-                f'lengthAdjust="spacingAndGlyphs">{escape(path)}</text>'
-                f'<rect class="blink" x="{px + pw + 3:.1f}" y="72" width="7" height="13" fill="{a}"/>'
-                if show_path else
-                f'<rect class="blink" x="{28 + title_w + 6:.1f}" y="66" width="10" height="21" fill="{a}"/>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{escape(p['title'])}: {escape(' '.join(p['lines']))}">
-  <style>
-    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    .pulse {{ animation: pulse 1.6s ease-in-out infinite; }}
-    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-    .blink {{ animation: blink 1s step-end infinite; }}
-    @keyframes sweep {{ from {{ transform: translateX(-160px); }} to {{ transform: translateX({W + 160}px); }} }}
-    .sweep {{ animation: sweep 4.5s linear infinite; }}
-    {REDUCED}
-  </style>
-  <defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset="0.5" stop-color="{a}"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></linearGradient></defs>
-  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{c["panel"]}" stroke="{c["border"]}"/>
-  <path d="M1 44H{W - 1}" stroke="{c["border"]}"/>
-  <rect class="sweep" x="0" y="43" width="160" height="2" fill="url(#sw)"/>
-  <circle class="pulse" cx="22" cy="23" r="3.5" fill="{a}"/>
-  <text x="34" y="27" fill="{a}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.6">[{p["num"]}] {escape(p["label"])}</text>
-  <text x="{W - 20}" y="27" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11">OPEN ↗</text>
-  <text x="28" y="85" fill="{c["text"]}" font-family="{MONO}" font-size="{title_size}" font-weight="800" textLength="{title_w:.1f}" lengthAdjust="spacingAndGlyphs">{escape(p["title"])}</text>
-  {path_svg}
-  {chr(10).join("  " + b for b in body).strip()}
-  {chips(p["tags"], 28, H - 44, c, max_x=W - 20)}
-  {corners(5, 5, W - 10, H - 10, a, n=10, sw=1.6)}
-</svg>
-"""
+    tw = mw(p["title"], title_size)
+    pth = ""
+    if 24 + tw + 14 + mw(path, 11) < W - 20:
+        pth = ty.text(24 + tw + 14, body_y - 35, path, 11, a, bg, speed=0.012, cursor=None, gap=0.05)
+    lines = [ty.text(24, body_y + i * line_h, l, body_size, c["body"], bg, speed=0.012, gap=0.03)
+             for i, l in enumerate(p["lines"])]
+    if p.get("kicker"):
+        lines.append(ty.text(24, body_y + len(p["lines"]) * line_h, p["kicker"], body_size, a, bg, weight="700", speed=0.015))
+    tags = ty.chips(p["tags"], 24, H - 38, c, max_x=W - 16)
+    rt = ty.text(W - 18 - mw(right, 11), 25, right, 11, c["muted"], bg, speed=0.03, cursor=None)
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
+            f'<path d="M1 40H{W - 1}" stroke="{c["border"]}"/>'
+            f'<rect class="sweep" x="0" y="39" width="160" height="2" fill="url(#sw)"/>'
+            f'<circle class="pulse" cx="20" cy="21" r="3.5" fill="{a}"/>'
+            f'{head}{rt}{title}{pth}{"".join(lines)}{tags}{corners(5, 5, W - 10, H - 10, a, n=10, sw=1.6)}')
+    return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style() + "\n    " + sweep_css(W), body, sweep_defs("sw", a))
+
+
+def neofetch(c):
+    W = 840
+    rows = len(NEOFETCH)
+    H = 92 + rows * 22 + 40
+    bg = c["panel"]
+    ty = Typer(0.3)
+    art = "".join(f'<text x="34" y="{70 + i * 20}" fill="{c["green"]}" font-family="{MONO}" font-size="15" font-weight="700" '
+                  f'{tl(l, 15)} xml:space="preserve">{escape(l)}</text>' for i, l in enumerate(ART))
+    prompt_x = 34 + mw(" | >_", 15) + 2
+    info = [ty.text(300, 62, "dilip@devbox", 15, c["cyan"], bg, weight="800", speed=0.035, cursor=None, gap=0.05),
+            ty.text(300, 80, "------------", 13, c["muted"], bg, speed=0.02, cursor=None, gap=0.05)]
+    for i, (k, v) in enumerate(NEOFETCH):
+        y = 106 + i * 22
+        last = i == rows - 1
+        info.append(ty.text(300, y, k, 13, c["pink"], bg, weight="700", speed=0.015, cursor=None, gap=0.02))
+        info.append(ty.text(400, y, v, 13, c["body"], bg, speed=0.012, cursor="hide", gap=0.05))
+    yb = 106 + rows * 22 + 2
+    cols = ["muted", "pink", "green", "amber", "cyan", "violet", "text"]
+    blocks = "".join(f'<rect class="blk" x="{300 + i * 26}" y="{yb}" width="22" height="14" fill="{c[k]}" style="animation-delay:{ty.t + i * 0.1:.2f}s"/>'
+                     for i, k in enumerate(cols))
+    eyes = f'<rect class="slowblink" x="{prompt_x:.1f}" y="{70 + 20 - 13}" width="9" height="15" fill="{c["green"]}"/>'
+    css = "\n    ".join([
+        ty.style(),
+        f"@keyframes blk {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: none; }} }} .blk {{ animation: blk 0.3s ease both; }}",
+    ])
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
+            f'{art}{eyes}{"".join(info)}{blocks}{corners(5, 5, W - 10, H - 10, c["pink"], n=10, sw=1.6)}')
+    return svg_doc(W, H, "Stack. " + "; ".join(f"{k}: {v}" for k, v in NEOFETCH), css, body)
 
 
 def write(name, svg):
@@ -353,18 +511,21 @@ def write(name, svg):
 
 
 def main():
+    live = fetch_live()
     for theme, c in THEMES.items():
-        write(f"banner-{theme}.svg", banner(c))
+        write(f"banner-{theme}.svg", banner(c, live))
+        write(f"about-{theme}.svg", about(c))
         for slug, cmd, meta, accent in HEADERS:
             write(f"headers/{slug}-{theme}.svg", header(c, cmd, meta, accent))
-        write(f"cards/{FLAGSHIP['slug']}-{theme}.svg", card(FLAGSHIP, c, 840, 248, 26))
-        for p in PROJECTS:
-            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, 414, 232, 19))
-    for t in THEMES:
-        f = os.path.join(ROOT, "assets", f"divider-{t}.svg")
-        if os.path.exists(f):
-            os.remove(f)
-    print("Built banner, headers and cards in", OUT)
+        write(f"cards/{FLAGSHIP['slug']}-{theme}.svg", card(FLAGSHIP, c, live, 840, 236, 26, body_size=13.5, body_y=118))
+        for p in APP_CARDS:
+            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 414, 216, 19))
+        for p in SKILL_CARDS:
+            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 414, 170, 18, body_y=104))
+        for p in TOOL_CARDS:
+            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 272, 170, 15, body_size=12, body_y=104))
+        write(f"neofetch-{theme}.svg", neofetch(c))
+    print("Built assets in", OUT)
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from html import escape
 
 USERNAME = "R-Dilipkumar"
-OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "assets")
+OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "live")
 
 
 def gh_get(url: str, token: str | None) -> dict | list:
@@ -46,44 +46,34 @@ def fetch_stats() -> dict:
 
 
 def render_stats_svg(stats: dict, theme: str) -> str:
-    if theme == "dark":
-        panel, raise_, border, label, value, cyan, green = "#0d1117", "#111722", "#1f2937", "#7d8590", "#e6edf3", "#22d3ee", "#4ade80"
-    else:
-        panel, raise_, border, label, value, cyan, green = "#ffffff", "#f6f8fa", "#d1d9e0", "#59636e", "#1f2328", "#0e7490", "#15803d"
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from build_assets import THEMES, Typer, corners, svg_doc, mw
 
-    mono = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
-    latest = escape(stats["latest_repo"])
+    c = THEMES[theme]
+    bg = c["panel"]
+    ty = Typer(0.3)
+    latest = stats["latest_repo"]
     if len(latest) > 24:
         latest = latest[:23] + "…"
-
-    def cell(x: int, name: str, val: str, size: int = 30) -> str:
-        return (
-            f'<text x="{x}" y="72" fill="{label}" font-family="{mono}" font-size="11.5">[{name}]</text>\n'
-            f'  <text x="{x}" y="110" fill="{value}" font-family="{mono}" font-size="{size}" font-weight="800">{escape(str(val))}</text>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 136" width="840" height="136" role="img" aria-label="{stats['public_repos']} public repos, {stats['stars']} stars, mostly {escape(stats['top_language'])}, latest project: {latest}">
-  <style>
-    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    .pulse {{ animation: pulse 2s ease-in-out infinite; }}
-    
-  </style>
-  <rect x="0.5" y="0.5" width="839" height="135" rx="4" fill="{panel}" stroke="{border}"/>
-  <rect x="1" y="1" width="838" height="36" rx="3" fill="{raise_}"/>
-  <path d="M1 37H839" stroke="{border}"/>
-  <circle class="pulse" cx="22" cy="19" r="4" fill="{green}"/>
-  <text x="34" y="23.5" fill="{green}" font-family="{mono}" font-size="11.5" font-weight="700">SYS.TELEMETRY // GITHUB_ACTIONS</text>
-  <text x="820" y="23.5" text-anchor="end" fill="{label}" font-family="{mono}" font-size="11.5">SYNC {escape(stats["updated"])} UTC</text>
-  <path d="M170 56V116M320 56V116M500 56V116" stroke="{border}"/>
-  {cell(28, "REPOS", stats["public_repos"])}
-  {cell(194, "STARS", stats["stars"])}
-  {cell(344, "PRIMARY", stats["top_language"])}
-  <text x="524" y="72" fill="{label}" font-family="{mono}" font-size="11.5">[LATEST_PROJECT]</text>
-  <circle class="pulse" cx="530" cy="98" r="4.5" fill="{cyan}"/>
-  <text x="544" y="104" fill="{value}" font-family="{mono}" font-size="17" font-weight="700">{latest}</text>
-  <path d="M6 18V6H18M822 6H834V18M6 118V130H18M822 130H834V118" fill="none" stroke="{cyan}" stroke-width="1.6"/>
-</svg>
-"""
+    head = ty.text(34, 23.5, "SYS.TELEMETRY // GITHUB_ACTIONS", 11.5, c["green"], c["raise"], weight="700", speed=0.02, cursor=None)
+    sync = f"SYNC {stats['updated']} UTC"
+    right = ty.text(820 - mw(sync, 11.5), 23.5, sync, 11.5, c["muted"], c["raise"], speed=0.02, cursor=None)
+    cells = []
+    for x, name, val, size in ((28, "[REPOS]", str(stats["public_repos"]), 30), (194, "[STARS]", str(stats["stars"]), 30),
+                               (344, "[PRIMARY]", stats["top_language"], 30), (524, "[LATEST_PROJECT]", "", 0)):
+        cells.append(ty.text(x, 72, name, 11.5, c["muted"], bg, speed=0.02, cursor=None, gap=0.03))
+        if val:
+            cells.append(ty.text(x, 110, val, size, c["text"], bg, weight="800", speed=0.06, gap=0.05))
+    cells.append(ty.text(544, 104, latest, 17, c["text"], bg, weight="700", speed=0.03))
+    body = (f'<rect x="0.5" y="0.5" width="839" height="135" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
+            f'<rect x="1" y="1" width="838" height="36" rx="3" fill="{c["raise"]}"/><path d="M1 37H839" stroke="{c["border"]}"/>'
+            f'<circle class="pulse" cx="22" cy="19" r="4" fill="{c["green"]}"/>{head}{right}'
+            f'<path d="M170 56V116M320 56V116M500 56V116" stroke="{c["border"]}"/>'
+            f'<circle class="pulse" cx="530" cy="98" r="4.5" fill="{c["cyan"]}"/>{"".join(cells)}'
+            f'{corners(6, 6, 828, 124, c["cyan"], n=12, sw=1.6)}')
+    label = f"{stats['public_repos']} public repos, {stats['stars']} stars, mostly {stats['top_language']}, latest project: {latest}"
+    return svg_doc(840, 136, label, ty.style(), body)
 
 
 def main() -> None:
