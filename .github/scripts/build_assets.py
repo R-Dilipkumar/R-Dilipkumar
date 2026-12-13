@@ -189,8 +189,13 @@ def banner(c):
             f'<text x="20" y="{y}" fill="{c[col]}" font-family="{MONO}" font-size="{size}" textLength="{w:.1f}" '
             f'lengthAdjust="spacingAndGlyphs" xml:space="preserve">{escape(line)}</text>'
             f'<g class="tc{i}"><rect x="19" y="{y - 14}" width="{w + 14:.1f}" height="19" fill="{c["raise"]}"/>'
-            f'<rect x="20" y="{y - 11}" width="7" height="14" fill="{c["text"]}"/></g>'
+            f'<rect class="tk{i}" x="20" y="{y - 11}" width="7" height="14" fill="{c["text"]}"/></g>'
         )
+        css.append(
+            f"@keyframes tk{i} {{ 0%, {on:.2f}% {{ visibility: hidden; }} {on + 0.01:.2f}%, {done + 1.2:.2f}% {{ visibility: visible; }} "
+            f"{done + 1.21:.2f}%, 100% {{ visibility: hidden; }} }}"
+        )
+        css.append(f".tk{i} {{ animation: tk{i} {loop}s linear infinite; }}")
         css.append(
             f"@keyframes tc{i} {{ 0%, {on:.2f}% {{ transform: translateX(0); animation-timing-function: steps({len(line)}, end); }} "
             f"{done:.2f}%, 93% {{ transform: translateX({w + 2:.1f}px); }} 93.01%, 100% {{ transform: translateX(0); }} }}"
