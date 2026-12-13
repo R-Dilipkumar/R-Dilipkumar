@@ -1,4 +1,4 @@
-"""Builds every SVG on the profile README (dark + light) into assets/cli/.
+"""Builds every SVG on the profile README (dark + light) into assets/term/.
 
     python .github/scripts/build_assets.py
 
@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "cli")
+OUT = os.path.join(ROOT, "assets", "term")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -28,12 +28,12 @@ THEMES = {
     "dark": {
         "panel": "#0d1117", "raise": "#111722", "border": "#1f2937", "grid": "#141b26",
         "text": "#e6edf3", "body": "#c9d1d9", "muted": "#7d8590",
-        "cyan": "#7ee787", "pink": "#f85149", "amber": "#d29922", "green": "#56d364", "violet": "#8b949e",
+        "cyan": "#9fb4c7", "pink": "#f85149", "amber": "#d29922", "green": "#56d364", "violet": "#8b949e",
     },
     "light": {
         "panel": "#ffffff", "raise": "#f6f8fa", "border": "#d1d9e0", "grid": "#e8ecf0",
         "text": "#1f2328", "body": "#30363d", "muted": "#59636e",
-        "cyan": "#1a7f37", "pink": "#cf222e", "amber": "#9a6700", "green": "#1a7f37", "violet": "#59636e",
+        "cyan": "#3b5a7a", "pink": "#cf222e", "amber": "#9a6700", "green": "#1a7f37", "violet": "#59636e",
     },
 }
 
@@ -355,7 +355,7 @@ def loop_cover(i, x, y, s, size, bg, start, loop, speed=0.02):
 
 
 def showcase(c, live, x0, y0, PW, PH):
-    slot, n = 5.0, len(PROJECTS)
+    slot, n = 9.0, len(PROJECTS)
     loop = slot * n
     css, parts = [], []
     bg = c["raise"]
@@ -383,13 +383,13 @@ def showcase(c, live, x0, y0, PW, PH):
         for j, (x, y, s, size, fill, wt) in enumerate(rows):
             svg.append(f'<text x="{x}" y="{y}" fill="{fill}" font-family="{MONO}" font-size="{size}" font-weight="{wt}" '
                        f'{tl(s, size)} xml:space="preserve">{escape(s)}</text>')
-            cov, k, t = loop_cover(f"s{i}r{j}", x, y, s, size, bg, t, loop, speed=0.022 if j == 0 else 0.012)
+            cov, k, t = loop_cover(f"s{i}r{j}", x, y, s, size, bg, t, loop, speed=0.03 if j == 0 else 0.016)
             svg.append(cov)
             css.append(k)
             t += 0.05
         # cursor that rides the command line while it types
         cw_ = mw(cmd, 12)
-        ca, cb = (t0 + 0.15) / loop * 100, (t0 + 0.15 + len(cmd) * 0.022) / loop * 100
+        ca, cb = (t0 + 0.15) / loop * 100, (t0 + 0.15 + len(cmd) * 0.03) / loop * 100
         css.append(f"@keyframes s{i}k {{ 0%, {ca:.3f}% {{ transform: translateX(0); animation-timing-function: steps({len(cmd)}, end); }} "
                    f"{cb:.3f}%, 100% {{ transform: translateX({cw_ + 2:.1f}px); }} }} .s{i}k {{ animation: s{i}k {loop:.1f}s linear infinite; }}"
                    f" @keyframes s{i}h {{ 0%, {cb + 0.2:.3f}% {{ opacity: 1; }} {cb + 0.201:.3f}%, 100% {{ opacity: 0; }} }}"

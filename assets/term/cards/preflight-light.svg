@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 64" width="840" height="64" role="img" aria-label="Preflight: Reads the official docs before it builds; saves a lesson per bug.">
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+    .pulse { animation: pulse 1.8s ease-in-out infinite; }
+    .slowblink { animation: blink 1.3s step-end infinite; }
+    @keyframes tick { from { opacity: 0.01; } to { opacity: 0.02; } }
+    .tick { animation: tick 1s linear infinite alternate; }
+    @keyframes y1t { 0%, 1.0180% { transform: translateX(0); animation-timing-function: steps(10, end); } 1.0213%, 100% { transform: translateX(77.2px); visibility: hidden; } } .y1c { animation: y1t 3600s linear 0s 1 both; }
+    @keyframes y2t { 0%, 1.0219% { transform: translateX(0); animation-timing-function: steps(9, end); } 1.0281%, 100% { transform: translateX(77.9px); visibility: hidden; } } .y2c { animation: y2t 3600s linear 0s 1 both; }
+    @keyframes y2v { 0%, 1.0219% { visibility: hidden; } 1.0220%, 1.0294% { visibility: visible; } 1.0295%, 100% { visibility: hidden; } } .y2v { animation: y2v 3600s linear 0s 1 both; }
+    @keyframes y3t { 0%, 1.0289% { transform: translateX(0); animation-timing-function: steps(11, end); } 1.0323%, 100% { transform: translateX(78.2px); visibility: hidden; } } .y3c { animation: y3t 3600s linear 0s 1 both; }
+    @keyframes y4t { 0%, 1.0331% { transform: translateX(0); animation-timing-function: steps(65, end); } 1.0439%, 100% { transform: translateX(491.1px); visibility: hidden; } } .y4c { animation: y4t 3600s linear 0s 1 both; }
+    @keyframes y4v { 0%, 1.0331% { visibility: hidden; } 1.0332%, 1.0452% { visibility: visible; } 1.0453%, 100% { visibility: hidden; } } .y4v { animation: y4v 3600s linear 0s 1 both; }
+    @keyframes y5t { 0%, 1.0448% { transform: translateX(0); animation-timing-function: steps(17, end); } 1.0481%, 100% { transform: translateX(119.7px); visibility: hidden; } } .y5c { animation: y5t 3600s linear 0s 1 both; }
+    @media (prefers-reduced-motion: reduce) { .scan, .sweep { animation: none !important; opacity: 0; } }
+  </style>
+  <defs></defs>
+  <rect x="0.5" y="0.5" width="839" height="63" rx="4" fill="#ffffff" stroke="#d1d9e0" stroke-dasharray="0"/><text x="20" y="27" fill="#59636e" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" textLength="75.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">-rw-r--r--</text><g class="y1c"><rect x="19" y="14.5" width="80.2" height="16.5" fill="#ffffff"/></g><text x="126" y="27" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800" textLength="75.9" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Preflight</text><g class="y2c"><rect x="125" y="13.0" width="80.9" height="18.5" fill="#ffffff"/><g class="y2v"><rect x="127" y="14.0" width="2" height="15.4" fill="#3b5a7a"/></g></g><text x="213.852" y="27" fill="#3b5a7a" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" textLength="76.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">agent skill</text><g class="y3c"><rect x="212.852" y="15.5" width="81.2" height="15.2" fill="#ffffff"/></g><text x="126" y="48" fill="#30363d" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" textLength="489.1" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Reads the official docs before it builds; saves a lesson per bug.</text><g class="y4c"><rect x="125" y="35.5" width="494.1" height="16.5" fill="#ffffff"/><g class="y4v"><rect x="127" y="36.5" width="2" height="13.8" fill="#30363d"/></g></g><text x="702.309" y="27" fill="#59636e" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" textLength="117.7" lengthAdjust="spacingAndGlyphs" xml:space="preserve">SKILL.md · v1.2.0</text><g class="y5c"><rect x="701.309" y="15.5" width="122.7" height="15.2" fill="#ffffff"/></g>
+  <rect class="tick" x="0" y="0" width="1" height="1" fill="#808080"/>
+</svg>
