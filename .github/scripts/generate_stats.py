@@ -57,28 +57,28 @@ def render_stats_svg(stats: dict, theme: str) -> str:
         accent = "#0284c7"
 
     latest = escape(stats["latest_repo"])
-    if len(latest) > 26:
-        latest = latest[:25] + "…"
+    if len(latest) > 24:
+        latest = latest[:23] + "…"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112" width="960" height="112" role="img" aria-label="GitHub Telemetry">
-  <rect x="0.5" y="0.5" width="959" height="111" rx="10" fill="{bg}" stroke="{border}"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 112" width="800" height="112" role="img" aria-label="GitHub Telemetry">
+  <rect x="0.5" y="0.5" width="799" height="111" rx="10" fill="{bg}" stroke="{border}"/>
 
-  <line x1="200" y1="20" x2="200" y2="92" stroke="{divider}" stroke-width="1"/>
-  <line x1="400" y1="20" x2="400" y2="92" stroke="{divider}" stroke-width="1"/>
-  <line x1="600" y1="20" x2="600" y2="92" stroke="{divider}" stroke-width="1"/>
+  <line x1="160" y1="20" x2="160" y2="92" stroke="{divider}" stroke-width="1"/>
+  <line x1="320" y1="20" x2="320" y2="92" stroke="{divider}" stroke-width="1"/>
+  <line x1="470" y1="20" x2="470" y2="92" stroke="{divider}" stroke-width="1"/>
 
-  <text x="28" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.2">PUBLIC REPOS</text>
-  <text x="28" y="80" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="700">{stats["public_repos"]}</text>
+  <text x="24" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600">REPOS</text>
+  <text x="24" y="82" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="700">{stats["public_repos"]}</text>
 
-  <text x="228" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.2">TOTAL STARS</text>
-  <text x="228" y="80" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="700">{stats["stars"]}</text>
+  <text x="184" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600">STARS</text>
+  <text x="184" y="82" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="700">{stats["stars"]}</text>
 
-  <text x="428" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.2">FOLLOWERS</text>
-  <text x="428" y="80" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="700">{stats["followers"]}</text>
+  <text x="344" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600">FOLLOWERS</text>
+  <text x="344" y="82" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="700">{stats["followers"]}</text>
 
-  <text x="628" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1">LATEST · {escape(stats["updated"])}</text>
-  <circle cx="635" cy="70" r="4.5" fill="{accent}"/>
-  <text x="650" y="77" fill="{value}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18.5" font-weight="600">{latest}</text>
+  <text x="494" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600">LATEST · {escape(stats["updated"])}</text>
+  <circle cx="501" cy="72" r="4.5" fill="{accent}"/>
+  <text x="515" y="79" fill="{value}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18.5" font-weight="600">{latest}</text>
 </svg>
 """
 

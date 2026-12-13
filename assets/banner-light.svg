@@ -1,95 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-label="Dilipkumar R — AI and Software Developer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" role="img" aria-label="Dilipkumar R — AI and Software Developer">
   <style>
     @keyframes scan {
-      0%, 100% { transform: translateX(0px); opacity: 0.75; }
-      50% { transform: translateX(20px); opacity: 1; }
+      0%, 100% { transform: translateX(0px); opacity: 0.8; }
+      50% { transform: translateX(18px); opacity: 1; }
     }
     @keyframes blink {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
+      50% { opacity: 0.3; }
     }
     .scan-bar { animation: scan 6s ease-in-out infinite; }
     .pulse-node { animation: blink 3s ease-in-out infinite; }
   </style>
   <defs>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#09090b" fill-opacity="0.035"/>
     </pattern>
-    <radialGradient id="halo" cx="82%" cy="50%" r="44%">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.11"/>
-      <stop offset="55%" stop-color="#db2777" stop-opacity="0.045"/>
+    <radialGradient id="halo" cx="82%" cy="50%" r="46%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#db2777" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#fcfcfd" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
-  <rect width="960" height="280" rx="12" fill="#fcfcfd"/>
-  <rect width="960" height="280" rx="12" fill="url(#dots)"/>
-  <rect width="960" height="280" rx="12" fill="url(#halo)"/>
-  <rect x="0.5" y="0.5" width="959" height="279" rx="11.5" fill="none" stroke="#d4d4d8"/>
+  <rect width="800" height="220" rx="12" fill="#fcfcfd"/>
+  <rect width="800" height="220" rx="12" fill="url(#dots)"/>
+  <rect width="800" height="220" rx="12" fill="url(#halo)"/>
+  <rect x="0.5" y="0.5" width="799" height="219" rx="11.5" fill="none" stroke="#d4d4d8"/>
 
-  <!-- Left architectural index & metadata -->
-  <text x="42" y="48" fill="#52525b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.4">TAMIL NADU, INDIA · ON-DEVICE SYSTEMS</text>
-  <rect class="scan-bar" x="42" y="64" width="48" height="2.5" fill="#0284c7"/>
-  <rect x="98" y="64" width="18" height="2.5" fill="#db2777"/>
-  <rect x="124" y="64" width="8" height="2.5" fill="#d97706"/>
+  <!-- Accent bar -->
+  <rect class="scan-bar" x="34" y="34" width="46" height="3" fill="#0284c7"/>
+  <rect x="88" y="34" width="18" height="3" fill="#db2777"/>
+  <rect x="114" y="34" width="8" height="3" fill="#d97706"/>
 
-  <!-- Editorial Display Name -->
-  <text x="40" y="132" fill="#09090b" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="800" letter-spacing="-1.4">
+  <!-- Display Name -->
+  <text x="32" y="96" fill="#09090b" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.2">
     DILIPKUMAR R
   </text>
 
-  <!-- Crisp Subtitle -->
-  <text x="42" y="172" fill="#27272a" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400">
-    AI &amp; Software Developer · offline Android AI &amp; local tools
+  <!-- Subtitle -->
+  <text x="34" y="134" fill="#27272a" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400">
+    AI &amp; Software Developer · Offline Android AI
   </text>
 
-  <!-- Hairline chips -->
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">
-    <rect x="42" y="204" width="144" height="34" rx="5" fill="#f4f4f5" stroke="#d4d4d8"/>
-    <circle cx="59" cy="221" r="3.5" fill="#0284c7"/>
-    <text x="72" y="226" fill="#18181b">ON-DEVICE AI</text>
+  <!-- Large readable tags -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600">
+    <rect x="34" y="162" width="150" height="34" rx="5" fill="#f4f4f5" stroke="#d4d4d8"/>
+    <circle cx="51" cy="179" r="4" fill="#0284c7"/>
+    <text x="64" y="184" fill="#18181b">ON-DEVICE AI</text>
 
-    <rect x="198" y="204" width="174" height="34" rx="5" fill="#f4f4f5" stroke="#d4d4d8"/>
-    <circle cx="215" cy="221" r="3.5" fill="#db2777"/>
-    <text x="228" y="226" fill="#18181b">ANDROID INTERNALS</text>
+    <rect x="196" y="162" width="136" height="34" rx="5" fill="#f4f4f5" stroke="#d4d4d8"/>
+    <circle cx="213" cy="179" r="4" fill="#db2777"/>
+    <text x="226" y="184" fill="#18181b">ANDROID</text>
 
-    <rect x="384" y="204" width="150" height="34" rx="5" fill="#f4f4f5" stroke="#d4d4d8"/>
-    <circle cx="401" cy="221" r="3.5" fill="#d97706"/>
-    <text x="414" y="226" fill="#18181b">AGENT HARNESS</text>
+    <rect x="344" y="162" width="166" height="34" rx="5" fill="#f4f4f5" stroke="#d4d4d8"/>
+    <circle cx="361" cy="179" r="4" fill="#d97706"/>
+    <text x="374" y="184" fill="#18181b">AGENT HARNESS</text>
   </g>
 
   <!-- Right side: Bespoke architectural node schematic -->
-  <g transform="translate(636, 32)">
-    <rect x="0" y="0" width="290" height="216" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
-    <line x1="0" y1="34" x2="290" y2="34" stroke="#d4d4d8"/>
-    <circle cx="16" cy="17" r="3.5" fill="#db2777"/>
-    <circle cx="29" cy="17" r="3.5" fill="#d97706"/>
-    <circle cx="42" cy="17" r="3.5" fill="#0284c7"/>
-    <text x="274" y="21" text-anchor="end" fill="#52525b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.8">LOCAL · ZERO CLOUD</text>
+  <g transform="translate(534, 22)">
+    <rect x="0" y="0" width="242" height="176" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+    <line x1="0" y1="30" x2="242" y2="30" stroke="#d4d4d8"/>
+    <circle cx="14" cy="15" r="3.5" fill="#db2777"/>
+    <circle cx="26" cy="15" r="3.5" fill="#d97706"/>
+    <circle cx="38" cy="15" r="3.5" fill="#0284c7"/>
+    <text x="228" y="19" text-anchor="end" fill="#52525b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">LOCAL · OFFLINE</text>
 
-    <circle cx="145" cy="126" r="60" fill="none" stroke="#e4e4e7" stroke-dasharray="3 4"/>
-    <circle cx="145" cy="126" r="34" fill="none" stroke="#e4e4e7"/>
-    <line x1="56" y1="126" x2="234" y2="126" stroke="#e4e4e7"/>
-    <line x1="145" y1="52" x2="145" y2="200" stroke="#e4e4e7"/>
+    <circle cx="121" cy="103" r="48" fill="none" stroke="#e4e4e7" stroke-dasharray="3 4"/>
+    <circle cx="121" cy="103" r="26" fill="none" stroke="#e4e4e7"/>
+    <line x1="42" y1="103" x2="200" y2="103" stroke="#e4e4e7"/>
+    <line x1="121" y1="42" x2="121" y2="164" stroke="#e4e4e7"/>
 
-    <line x1="68" y1="84" x2="145" y2="126" stroke="#0284c7" stroke-opacity="0.75" stroke-width="1.5"/>
-    <line x1="222" y1="84" x2="145" y2="126" stroke="#db2777" stroke-opacity="0.75" stroke-width="1.5"/>
-    <line x1="80" y1="176" x2="145" y2="126" stroke="#d97706" stroke-opacity="0.75" stroke-width="1.5"/>
-    <line x1="210" y1="176" x2="145" y2="126" stroke="#0284c7" stroke-opacity="0.55" stroke-width="1.5"/>
+    <line x1="56" y1="68" x2="121" y2="103" stroke="#0284c7" stroke-opacity="0.75" stroke-width="1.5"/>
+    <line x1="186" y1="68" x2="121" y2="103" stroke="#db2777" stroke-opacity="0.75" stroke-width="1.5"/>
+    <line x1="66" y1="142" x2="121" y2="103" stroke="#d97706" stroke-opacity="0.75" stroke-width="1.5"/>
+    <line x1="178" y1="142" x2="121" y2="103" stroke="#0284c7" stroke-opacity="0.55" stroke-width="1.5"/>
 
-    <circle cx="145" cy="126" r="14" fill="#fcfcfd" stroke="#0284c7" stroke-width="2"/>
-    <circle class="pulse-node" cx="145" cy="126" r="5" fill="#0284c7"/>
+    <circle cx="121" cy="103" r="12" fill="#fcfcfd" stroke="#0284c7" stroke-width="2"/>
+    <circle class="pulse-node" cx="121" cy="103" r="4.5" fill="#0284c7"/>
 
-    <rect x="28" y="68" width="68" height="28" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
-    <text x="62" y="87" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">GGUF</text>
+    <rect x="18" y="50" width="66" height="28" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
+    <text x="51" y="69" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">GGUF</text>
 
-    <rect x="194" y="68" width="68" height="28" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
-    <text x="228" y="87" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">ONNX</text>
+    <rect x="158" y="50" width="66" height="28" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
+    <text x="191" y="69" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">ONNX</text>
 
-    <rect x="30" y="162" width="80" height="28" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
-    <text x="70" y="181" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">OPENGL</text>
+    <rect x="18" y="130" width="76" height="28" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
+    <text x="56" y="149" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">OPENGL</text>
 
-    <rect x="180" y="162" width="82" height="28" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
-    <text x="221" y="181" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">SHIZUKU</text>
+    <rect x="144" y="130" width="80" height="28" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
+    <text x="184" y="149" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">SHIZUKU</text>
   </g>
 </svg>
