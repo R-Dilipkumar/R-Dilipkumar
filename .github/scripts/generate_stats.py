@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from html import escape
 
 USERNAME = "R-Dilipkumar"
-OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "run")
+OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "tty")
 
 
 def gh_get(url: str, token: str | None) -> dict | list:
@@ -48,11 +48,13 @@ def fetch_stats() -> dict:
 def render_stats_svg(stats: dict, theme: str) -> str:
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from build_assets import THEMES, Typer, corners, svg_doc, mw, LOOP, STATS_PHASE
+    from build_assets import THEMES, Typer, corners, svg_doc, mw
+    tl_path = os.path.join(OUT_DIR, "timeline.json")
+    start = json.load(open(tl_path))["stats_start"] if os.path.exists(tl_path) else 0.3
 
     c = THEMES[theme]
     bg = c["panel"]
-    ty = Typer(0.3, LOOP, STATS_PHASE)
+    ty = Typer(start)
     latest = stats["latest_repo"]
     if len(latest) > 24:
         latest = latest[:23] + "…"
@@ -71,7 +73,7 @@ def render_stats_svg(stats: dict, theme: str) -> str:
             f'<circle class="pulse" cx="22" cy="19" r="4" fill="{c["green"]}"/>{head}{right}'
             f'<path d="M170 56V116M320 56V116M500 56V116" stroke="{c["border"]}"/>'
             f'<circle class="pulse" cx="530" cy="98" r="4.5" fill="{c["cyan"]}"/>{"".join(cells)}'
-            f'{corners(6, 6, 828, 124, c["cyan"], n=12, sw=1.6)}')
+            '')
     label = f"{stats['public_repos']} public repos, {stats['stars']} stars, mostly {stats['top_language']}, latest project: {latest}"
     return svg_doc(840, 136, label, ty.style(), body)
 
