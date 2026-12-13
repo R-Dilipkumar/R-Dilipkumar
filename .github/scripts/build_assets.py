@@ -66,7 +66,7 @@ PROJECTS = [
             "Tamil, Tanglish, Telugu, Kannada, Malayalam,",
             "Hindi and English. No upload, no account.",
         ],
-        "tags": ["Sherpa-ONNX", "Media3", "Kotlin"],
+        "tags": ["Whisper", "IndicTrans2", "Sherpa-ONNX"],
     },
     {
         "slug": "artisan",
