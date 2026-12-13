@@ -5,14 +5,14 @@ Edit the data below, then run:
     python .github/scripts/build_assets.py
 
 Motion is plain CSS inside each SVG, which GitHub plays in <img> tags.
-Visitors whose system asks for reduced motion get the finished, still frame.
+Visitors whose system asks for reduced motion lose only the sweeping scanlines.
 """
 
 import os
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "term")
+OUT = os.path.join(ROOT, "assets", "live")
 
 SANS = "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -81,7 +81,9 @@ HEADERS = [
     ("stack", "neofetch --stack", "SYSTEM STATUS", "pink"),
 ]
 
-REDUCED = "@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }"
+# Reduced motion stops only things that travel across the screen (scanline,
+# sweeps). Blinking cursors, pulsing LEDs and typing stay on for everyone.
+REDUCED = "@media (prefers-reduced-motion: reduce) { .scan, .sweep { animation: none !important; opacity: 0; } }"
 
 
 def mono_w(text, size):
@@ -119,16 +121,16 @@ def typed(cid, text, x, y, size, fill, start, dur, c, weight="400", cursor=False
     top = y - size * 1.05
     cur = ""
     if cursor:
-        cur = (f'<g class="{cid}-blink"><rect x="{x + 4:.1f}" y="{top + 2:.1f}" width="{size * 0.55:.1f}" '
+        cur = (f'<g class="{cid}-blink"><rect x="{x + size * 0.12:.1f}" y="{top + 2:.1f}" width="{size * 0.5:.1f}" '
                f'height="{size * 1.05:.1f}" fill="{cursor_color or c["cyan"]}"/></g>')
     css = (
         f"@keyframes {cid}-type {{ from {{ transform: translateX(0); }} to {{ transform: translateX({w:.1f}px); }} }}\n"
         f"    .{cid}-cover {{ transform: translateX({w:.1f}px); animation: {cid}-type {dur}s steps({n}, end) {start}s both; }}\n"
-        f"    .{cid}-blink {{ animation: blink 1.05s steps(1) infinite {start + dur}s; }}"
+        f"    .{cid}-blink {{ animation: blink 1s step-end infinite; }}"
     )
     svg = (
         f'<text x="{x}" y="{y}" fill="{fill}" font-family="{MONO}" font-size="{size}" font-weight="{weight}" '
-        f'xml:space="preserve">{escape(text)}</text>\n'
+        f'textLength="{w:.1f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{escape(text)}</text>\n'
         f'  <g class="{cid}-cover"><rect x="{x - 1}" y="{top:.1f}" width="{w + 4:.1f}" height="{h:.1f}" fill="{c["_cover"]}"/>{cur}</g>'
     )
     return svg, css
@@ -165,7 +167,8 @@ def banner(c):
         css.append(f".f{i} {{ animation: fadein 0.3s ease {2.9 + i * 0.15:.2f}s both; }}")
         fx += w + 10
 
-    # Rodeai trace panel: lines print one by one, hold, clear, repeat.
+    # Rodeai trace panel: each line types itself out, then the screen holds,
+    # clears and runs again.
     trace = [
         ("muted", '$ rodeai "text dad I\'m on my way"'),
         ("body", "↳ read_data  contacts → number"),
@@ -174,32 +177,68 @@ def banner(c):
         ("cyan", "+ save_tool  text_contact"),
         ("muted", "# next time: 1 step · 0 B sent"),
     ]
-    loop, first, gap = 14.0, 3.4, 0.7
-    tl = []
-    for i, (col, t) in enumerate(trace):
-        on = (first + i * gap) / loop * 100
-        tl.append(f'<text class="tr{i}" x="20" y="{78 + i * 24}" fill="{c[col]}" font-family="{MONO}" font-size="12.5" xml:space="preserve">{escape(t)}</text>')
-        css.append(f"@keyframes tr{i} {{ 0%, {on:.1f}% {{ opacity: 0; }} {on + 1.5:.1f}%, 94% {{ opacity: 1; }} 98%, 100% {{ opacity: 0; }} }}")
-        css.append(f".tr{i} {{ animation: tr{i} {loop}s linear infinite; }}")
-    tcur_on = (first + len(trace) * gap) / loop * 100
+    loop, first, size = 16.0, 3.2, 12.5
+    pct = lambda t: t / loop * 100
+    tl, t = [], first
+    for i, (col, line) in enumerate(trace):
+        w = mono_w(line, size)
+        y = 78 + i * 24
+        dur = 0.035 * len(line)
+        on, done = pct(t), pct(t + dur)
+        tl.append(
+            f'<text x="20" y="{y}" fill="{c[col]}" font-family="{MONO}" font-size="{size}" textLength="{w:.1f}" '
+            f'lengthAdjust="spacingAndGlyphs" xml:space="preserve">{escape(line)}</text>'
+            f'<g class="tc{i}"><rect x="19" y="{y - 14}" width="{w + 14:.1f}" height="19" fill="{c["raise"]}"/>'
+            f'<rect x="20" y="{y - 11}" width="7" height="14" fill="{c["text"]}"/></g>'
+        )
+        css.append(
+            f"@keyframes tc{i} {{ 0%, {on:.2f}% {{ transform: translateX(0); animation-timing-function: steps({len(line)}, end); }} "
+            f"{done:.2f}%, 93% {{ transform: translateX({w + 2:.1f}px); }} 93.01%, 100% {{ transform: translateX(0); }} }}"
+        )
+        css.append(f".tc{i} {{ animation: tc{i} {loop}s linear infinite; }}")
+        t += dur + 0.35
+    end = pct(t)
+    tcur_y = 78 + len(trace) * 24
+    css.append(f"@keyframes tcur {{ 0%, {end:.2f}% {{ visibility: hidden; }} {end + 0.01:.2f}%, 93% {{ visibility: visible; }} 93.01%, 100% {{ visibility: hidden; }} }}")
+    css.append(f".tcur {{ animation: tcur {loop}s linear infinite; }} .tcur rect {{ animation: blink 1s step-end infinite; }}")
+
+    # Activity meter: five bars that bounce like a CPU graph.
+    bars = []
+    for i, (dur, delay) in enumerate(((0.9, 0), (1.3, 0.2), (0.7, 0.1), (1.1, 0.35), (0.8, 0.15))):
+        bars.append(f'<rect class="bar" x="{230 + i * 6}" y="9" width="4" height="16" fill="{c["green"]}" '
+                    f'style="animation-duration:{dur}s;animation-delay:-{delay}s"/>')
+    css.append("@keyframes bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }")
+    css.append(".bar { transform-box: fill-box; transform-origin: bottom; animation: bar 1s ease-in-out infinite; }")
 
     panel = f"""<g transform="translate(486, 64)">
     <rect width="320" height="208" rx="6" fill="{c["raise"]}" stroke="{c["border"]}"/>
     <path d="M0 34H320" stroke="{c["border"]}"/>
-    <text x="16" y="22" fill="{c["cyan"]}" font-family="{MONO}" font-size="11.5" font-weight="700">TTY1 · RODEAI TRACE</text>
-    <text x="304" y="22" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">21:42</text>
-    {chr(10).join("    " + t for t in tl)}
-    <rect class="tcur" x="20" y="{78 + len(trace) * 24 - 13}" width="8" height="15" fill="{c["text"]}"/>
+    <circle class="rec" cx="20" cy="17" r="4" fill="{c["pink"]}"/>
+    <text x="30" y="21.5" fill="{c["cyan"]}" font-family="{MONO}" font-size="11.5" font-weight="700">TTY1 · RODEAI TRACE</text>
+    {"".join(bars)}
+    <text x="304" y="21.5" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">LIVE</text>
+    {"".join(tl)}
+    <g class="tcur"><rect x="20" y="{tcur_y - 11}" width="7" height="14" fill="{c["text"]}"/></g>
   </g>"""
-    css.append(f"@keyframes tcur {{ 0%, {tcur_on:.1f}% {{ opacity: 0; }} {tcur_on + 0.5:.1f}%, 94% {{ opacity: 1; }} 95%, 100% {{ opacity: 0; }} }}")
-    css.append(f".tcur {{ animation: tcur {loop}s linear infinite; }}")
+    css.append("@keyframes rec { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }")
+    css.append(".rec { animation: rec 1.2s ease-in-out infinite; }")
+
+    leds = "".join(
+        f'<circle class="led" cx="{W - 186 + i * 12}" cy="19" r="3" fill="{c[col]}" style="animation-duration:{d}s;animation-delay:-{dl}s"/>'
+        for i, (col, d, dl) in enumerate((("green", 0.7, 0), ("amber", 1.9, 0.4), ("cyan", 1.1, 0.8)))
+    )
+    css.append("@keyframes led { 0%, 100% { opacity: 1; } 45% { opacity: 1; } 50% { opacity: 0.12; } 70% { opacity: 0.12; } 75% { opacity: 1; } }")
+    css.append(".led { animation: led 1s step-end infinite; }")
+    css.append("@keyframes warn { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }")
+    css.append(".warn { animation: warn 2.4s ease-in-out infinite; }")
 
     titlebar = f"""<rect x="1" y="1" width="{W - 2}" height="36" rx="7" fill="{c["raise"]}"/>
   <path d="M1 37H{W - 1}" stroke="{c["border"]}"/>
   <circle class="pulse" cx="22" cy="19" r="4" fill="{c["green"]}"/>
   <text x="34" y="23.5" fill="{c["text"]}" font-family="{MONO}" font-size="12.5" font-weight="700">dilip@android:~</text>
   <text x="170" y="23.5" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">│  SESSION: LOCAL_OFFLINE  │  CLOUD: 0 B</text>
-  <text x="{W - 20}" y="23.5" text-anchor="end" fill="{c["amber"]}" font-family="{MONO}" font-size="11.5" font-weight="700">[AIRPLANE_MODE=ON]</text>"""
+  {leds}
+  <text class="warn" x="{W - 20}" y="23.5" text-anchor="end" fill="{c["amber"]}" font-family="{MONO}" font-size="11.5" font-weight="700">[AIRPLANE_MODE=ON]</text>"""
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Dilipkumar R. Android apps and AI tools that keep working with the internet off.">
   <style>
@@ -242,10 +281,14 @@ def header(c, cmd, meta, accent):
   <style>
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
     {k}
+    @keyframes sweep {{ from {{ transform: translateX(-140px); }} to {{ transform: translateX({W + 140}px); }} }}
+    .sweep {{ animation: sweep 5s linear infinite; }}
     {REDUCED}
   </style>
+  <defs><linearGradient id="hs" x1="0" x2="1"><stop offset="0" stop-color="{c[accent]}" stop-opacity="0"/><stop offset="0.5" stop-color="{c[accent]}"/><stop offset="1" stop-color="{c[accent]}" stop-opacity="0"/></linearGradient></defs>
   <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{c["panel"]}" stroke="{c["border"]}"/>
   <rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{c[accent]}"/>
+  <rect class="sweep" x="0" y="{H - 2}" width="140" height="2" fill="url(#hs)"/>
   <text x="18" y="27.5" fill="{c[accent]}" font-family="{MONO}" font-size="14" font-weight="700">$</text>
   {s}
   <text x="{W - 18}" y="26.5" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5" letter-spacing="0.5">{escape(meta)}</text>
@@ -264,20 +307,31 @@ def card(p, c, W, H, title_size):
     title_w = len(p["title"]) * title_size * 0.58
     path = f"~/{p['repo']}"
     show_path = 28 + title_w + 16 + mono_w(path, 12) < W - 24
-    path_svg = (f'<text x="{28 + title_w + 16:.1f}" y="83" fill="{a}" font-family="{MONO}" font-size="12">{escape(path)}</text>'
-                if show_path else "")
+    px = 28 + title_w + 16
+    pw = mono_w(path, 12)
+    path_svg = (f'<text x="{px:.1f}" y="83" fill="{a}" font-family="{MONO}" font-size="12" textLength="{pw:.1f}" '
+                f'lengthAdjust="spacingAndGlyphs">{escape(path)}</text>'
+                f'<rect class="blink" x="{px + pw + 3:.1f}" y="72" width="7" height="13" fill="{a}"/>'
+                if show_path else
+                f'<rect class="blink" x="{28 + title_w + 6:.1f}" y="66" width="10" height="21" fill="{a}"/>')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{escape(p['title'])}: {escape(' '.join(p['lines']))}">
   <style>
     @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    .pulse {{ animation: pulse 2.4s ease-in-out infinite; }}
+    .pulse {{ animation: pulse 1.6s ease-in-out infinite; }}
+    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    .blink {{ animation: blink 1s step-end infinite; }}
+    @keyframes sweep {{ from {{ transform: translateX(-160px); }} to {{ transform: translateX({W + 160}px); }} }}
+    .sweep {{ animation: sweep 4.5s linear infinite; }}
     {REDUCED}
   </style>
+  <defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset="0.5" stop-color="{a}"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></linearGradient></defs>
   <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{c["panel"]}" stroke="{c["border"]}"/>
   <path d="M1 44H{W - 1}" stroke="{c["border"]}"/>
+  <rect class="sweep" x="0" y="43" width="160" height="2" fill="url(#sw)"/>
   <circle class="pulse" cx="22" cy="23" r="3.5" fill="{a}"/>
   <text x="34" y="27" fill="{a}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.6">[{p["num"]}] {escape(p["label"])}</text>
   <text x="{W - 20}" y="27" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11">OPEN ↗</text>
-  <text x="28" y="85" fill="{c["text"]}" font-family="{MONO}" font-size="{title_size}" font-weight="800">{escape(p["title"])}</text>
+  <text x="28" y="85" fill="{c["text"]}" font-family="{MONO}" font-size="{title_size}" font-weight="800" textLength="{title_w:.1f}" lengthAdjust="spacingAndGlyphs">{escape(p["title"])}</text>
   {path_svg}
   {chr(10).join("  " + b for b in body).strip()}
   {chips(p["tags"], 28, H - 44, c, max_x=W - 20)}
