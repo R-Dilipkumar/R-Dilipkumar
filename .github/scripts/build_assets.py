@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "run")
+OUT = os.path.join(ROOT, "assets", "tty")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -28,12 +28,12 @@ THEMES = {
     "dark": {
         "panel": "#0d1117", "raise": "#111722", "border": "#1f2937", "grid": "#141b26",
         "text": "#e6edf3", "body": "#c9d1d9", "muted": "#7d8590",
-        "cyan": "#22d3ee", "pink": "#f472b6", "amber": "#fbbf24", "green": "#4ade80", "violet": "#a78bfa",
+        "cyan": "#7ee787", "pink": "#f85149", "amber": "#d29922", "green": "#56d364", "violet": "#8b949e",
     },
     "light": {
         "panel": "#ffffff", "raise": "#f6f8fa", "border": "#d1d9e0", "grid": "#e8ecf0",
         "text": "#1f2328", "body": "#30363d", "muted": "#59636e",
-        "cyan": "#0e7490", "pink": "#be185d", "amber": "#b45309", "green": "#15803d", "violet": "#6d28d9",
+        "cyan": "#1a7f37", "pink": "#cf222e", "amber": "#9a6700", "green": "#1a7f37", "violet": "#59636e",
     },
 }
 
@@ -54,31 +54,31 @@ ABOUT = [
 PROJECTS = [
     dict(repo="offline-android-harness", name="Rodeai", accent="cyan",
          desc=["Offline AI agent for Android that", "makes and saves its own tools."], stack="llama.cpp · Gemma 4 · Kotlin"),
-    dict(repo="LiveSub-Offline-Translator", name="LiveSub", accent="pink",
+    dict(repo="LiveSub-Offline-Translator", name="LiveSub", accent="cyan",
          desc=["Live subtitles and translation over", "any Android app, fully offline."], stack="Sherpa-ONNX · ML Kit"),
-    dict(repo="offline-reel-captions", name="Offline Reel Captions", accent="amber",
+    dict(repo="offline-reel-captions", name="Offline Reel Captions", accent="cyan",
          desc=["Burns captions into Reels and Shorts:", "Tamil, Tanglish, Hindi and 4 more."], stack="Whisper · IndicTrans2"),
-    dict(repo="photo-art-filters-android", name="Artisan NPR Studio", accent="green",
+    dict(repo="photo-art-filters-android", name="Artisan NPR Studio", accent="cyan",
          desc=["1,011 film looks and 134 shader art", "styles. No AI, no internet."], stack="OpenGL ES 3.0 · GLSL"),
-    dict(repo="live-wallpaper-maker-android", name="Live Wallpaper Maker", accent="violet",
+    dict(repo="live-wallpaper-maker-android", name="Live Wallpaper Maker", accent="cyan",
          desc=["Layered live wallpapers with tilt", "parallax and 3D scene transitions."], stack="OpenGL ES · MediaCodec"),
     dict(repo="shizuku-app-control", name="App Control", accent="cyan",
          desc=["Shows which app uses your RAM and", "keeps self-restarting apps closed."], stack="Shizuku · Compose"),
-    dict(repo="one-tap-network-reset", name="Net One Tap", accent="pink",
+    dict(repo="one-tap-network-reset", name="Net One Tap", accent="cyan",
          desc=["Fixes stuck mobile data in one tap,", "no airplane mode. 5G status per SIM."], stack="Shizuku · root · Kotlin"),
-    dict(repo="universal-mouse-config", name="Mouse Config", accent="amber",
+    dict(repo="universal-mouse-config", name="Mouse Config", accent="cyan",
          desc=["Tests buttons and report rate, sets", "DPI and lighting stored on the mouse."], stack="C# · .NET 10 · USB HID"),
-    dict(repo="job-form-autofill", name="Job Form Autofill", accent="green",
+    dict(repo="job-form-autofill", name="Job Form Autofill", accent="cyan",
          desc=["Fills job forms from answers saved", "on your computer. Never submits."], stack="JavaScript · Chrome MV3"),
-    dict(repo="drivemate-modbus", name="DriveMate Modbus", accent="violet",
+    dict(repo="drivemate-modbus", name="DriveMate Modbus", accent="cyan",
          desc=["Simulated factory devices over", "Modbus TCP. A learning project."], stack="C# · WPF · Modbus TCP"),
     dict(repo="insta-search", name="Insta Search", accent="cyan",
          desc=["Lets Claude read Instagram reels and", "write cited research notes."], stack="Python · MCP · Whisper"),
-    dict(repo="preflight-agent-skill", name="Preflight", accent="pink",
+    dict(repo="preflight-agent-skill", name="Preflight", accent="cyan",
          desc=["Agent skill: read the docs first,", "save a lesson after every bug."], stack="SKILL.md"),
-    dict(repo="agent-house-rules", name="Agent House Rules", accent="amber",
+    dict(repo="agent-house-rules", name="Agent House Rules", accent="cyan",
          desc=["Lean, portable rules and a session.md", "handoff for AI coding agents."], stack="Markdown · AGENTS.md"),
-    dict(repo="code-unslop", name="Code Unslop", accent="green",
+    dict(repo="code-unslop", name="Code Unslop", accent="cyan",
          desc=["Cleans up an AI-written codebase", "without changing what it does."], stack="SKILL.md"),
 ]
 
@@ -110,58 +110,57 @@ FLAGSHIP = dict(
 )
 
 APP_CARDS = [
-    dict(slug="livesub", repo="LiveSub-Offline-Translator", num="02", label="LIVE SUBTITLES", title="LiveSub", accent="pink",
+    dict(slug="livesub", repo="LiveSub-Offline-Translator", num="02", label="LIVE SUBTITLES", title="LiveSub", accent="cyan",
          lines=["Live subtitles and translation over", "any Android app, in a floating", "overlay. Nothing leaves the phone."],
          tags=["Sherpa-ONNX", "ML Kit", "Compose"]),
     dict(slug="reel-captions", repo="offline-reel-captions", num="03", label="AUTO CAPTIONS", title="Offline Reel Captions",
-         accent="amber", lines=["Burns captions into Reels and Shorts", "in Tamil, Tanglish, Telugu, Kannada,", "Malayalam, Hindi and English."],
+         accent="cyan", lines=["Burns captions into Reels and Shorts", "in Tamil, Tanglish, Telugu, Kannada,", "Malayalam, Hindi and English."],
          tags=["Whisper", "IndicTrans2", "Sherpa-ONNX"]),
     dict(slug="artisan", repo="photo-art-filters-android", num="04", label="PHOTO EDITOR", title="Artisan NPR Studio",
-         accent="green", lines=["1,011 film and digicam looks plus", "134 art styles written as OpenGL", "shaders. Fully offline."],
+         accent="cyan", lines=["1,011 film and digicam looks plus", "134 art styles written as OpenGL", "shaders. Fully offline."],
          tags=["OpenGL ES 3.0", "GLSL", "Kotlin"]),
     dict(slug="wallpaper", repo="live-wallpaper-maker-android", num="05", label="LIVE WALLPAPER", title="Live Wallpaper Maker",
-         accent="violet", lines=["Layer videos, GIFs, photos and", "particles, add tilt parallax and", "3D scene transitions."],
+         accent="cyan", lines=["Layer videos, GIFs, photos and", "particles, add tilt parallax and", "3D scene transitions."],
          tags=["OpenGL ES", "MediaCodec", "Compose"]),
     dict(slug="app-control", repo="shizuku-app-control", num="06", label="RAM MONITOR", title="App Control", accent="cyan",
          lines=["See which app is using your RAM,", "close paused apps and keep self-", "restarting apps closed. No root."],
          tags=["Shizuku", "Compose", "Kotlin"]),
-    dict(slug="net-one-tap", repo="one-tap-network-reset", num="07", label="MOBILE NETWORK", title="Net One Tap", accent="pink",
+    dict(slug="net-one-tap", repo="one-tap-network-reset", num="07", label="MOBILE NETWORK", title="Net One Tap", accent="cyan",
          lines=["Fixes stuck mobile data by restarting", "only the radio, no airplane mode.", "Shows a 5G status per SIM."],
          tags=["Shizuku", "Root", "Kotlin"]),
 ]
 
 SKILL_CARDS = [
-    dict(slug="preflight", repo="preflight-agent-skill", num="S1", label="AGENT SKILL", title="Preflight", accent="green",
+    dict(slug="preflight", repo="preflight-agent-skill", num="S1", label="AGENT SKILL", title="Preflight", accent="cyan",
          lines=["Reads the official docs before it", "builds; saves a lesson per bug."], tags=["SKILL.md"]),
-    dict(slug="house-rules", repo="agent-house-rules", num="S2", label="AGENT SETUP", title="Agent House Rules", accent="green",
+    dict(slug="house-rules", repo="agent-house-rules", num="S2", label="AGENT SETUP", title="Agent House Rules", accent="cyan",
          lines=["One short rules file, one AGENTS.md", "and a session.md handoff."], tags=["Markdown"]),
-    dict(slug="code-unslop", repo="code-unslop", num="S3", label="AGENT SKILL", title="Code Unslop", accent="green",
+    dict(slug="code-unslop", repo="code-unslop", num="S3", label="AGENT SKILL", title="Code Unslop", accent="cyan",
          lines=["Cleans an AI-written codebase", "without changing what it does."], tags=["SKILL.md"]),
-    dict(slug="insta-search", repo="insta-search", num="S4", label="MCP SERVER", title="Insta Search", accent="green",
+    dict(slug="insta-search", repo="insta-search", num="S4", label="MCP SERVER", title="Insta Search", accent="cyan",
          lines=["Lets Claude read Instagram reels", "and write cited research notes."], tags=["Python", "MCP"]),
 ]
 
 TOOL_CARDS = [
-    dict(slug="mouse-config", repo="universal-mouse-config", num="T1", label="WINDOWS", title="Mouse Config", accent="amber",
+    dict(slug="mouse-config", repo="universal-mouse-config", num="T1", label="WINDOWS", title="Mouse Config", accent="cyan",
          lines=["Buttons, report rate, DPI", "and lighting for any mouse."], tags=[".NET 10"]),
-    dict(slug="job-autofill", repo="job-form-autofill", num="T2", label="CHROME", title="Job Form Autofill", accent="amber",
+    dict(slug="job-autofill", repo="job-form-autofill", num="T2", label="CHROME", title="Job Form Autofill", accent="cyan",
          lines=["Fills job forms from your", "saved answers. Never submits."], tags=["MV3"]),
-    dict(slug="drivemate", repo="drivemate-modbus", num="T3", label="WINDOWS", title="DriveMate Modbus", accent="amber",
+    dict(slug="drivemate", repo="drivemate-modbus", num="T3", label="WINDOWS", title="DriveMate Modbus", accent="cyan",
          lines=["Simulated factory devices", "over Modbus TCP."], tags=["WPF"]),
 ]
 
 HEADERS = [
     ("apps", "ls -la ./projects", "01 – 07", "cyan"),
-    ("skills", "cat ./agent-skills/INDEX.md", "CLAUDE / CODEX / OPENCODE", "green"),
-    ("tools", "ls ./more-tools", "WINDOWS / CHROME", "amber"),
-    ("stack", "neofetch", "SYSTEM INFO", "pink"),
+    ("skills", "cat ./agent-skills/INDEX.md", "CLAUDE / CODEX / OPENCODE", "cyan"),
+    ("tools", "ls ./more-tools", "WINDOWS / CHROME", "cyan"),
 ]
 
 NEOFETCH = [
     ("Role", "software engineer · orchestrator"),
     ("Focus", "on-device AI, AI agents, offline-first tools"),
-    ("Languages", "Kotlin · Python · C# · JavaScript · TypeScript · C · SQL"),
-    ("On-device", "llama.cpp · Sherpa-ONNX · Whisper · ONNX Runtime · ML Kit"),
+    ("Languages", "Kotlin · Python · C# · TypeScript · C · SQL"),
+    ("On-device", "llama.cpp · Sherpa-ONNX · Whisper · ONNX Runtime"),
     ("Robotics", "FANUC · Allen-Bradley PLCs · ESP32 · Arduino · LabVIEW"),
     ("Mobile", "Kotlin · Jetpack Compose · Media3 · Shizuku · JNI / NDK"),
     ("Graphics", "OpenGL ES 3.0 · GLSL · MediaCodec"),
@@ -209,6 +208,18 @@ def fetch_live():
             tag = None
         data[repo] = (tag, pushed)
     return data
+
+
+CLK = {"t": 0.3}   # one clock for the whole page: each panel types after the one above it
+PAUSE = 0.25
+
+
+def begin():
+    return Typer(CLK["t"])
+
+
+def finish(ty):
+    CLK["t"] = ty.t + PAUSE
 
 
 LOOP = 24.0        # seconds before a panel clears and retypes
@@ -398,21 +409,22 @@ def showcase(c, live, x0, y0, PW, PH):
 
 def banner(c, live):
     W, H = 840, 320
-    ty = Typer(0.3)
+    ty = begin()
     bg = c["panel"]
     left = [
-        ty.text(40, 96, "$ whoami", 15, c["green"], bg, speed=0.07, gap=0.2),
-        ty.text(38, 150, "DILIPKUMAR R", 40, c["text"], bg, weight="800", speed=0.07, cursor_color=c["cyan"], gap=0.25),
+        ty.text(40, 96, "$ whoami", 15, c["cyan"], bg, speed=0.05, gap=0.15),
+        ty.text(38, 150, "DILIPKUMAR R", 40, c["text"], bg, weight="800", speed=0.05, cursor_color=c["cyan"], gap=0.25),
         ty.text(40, 194, "> software engineer · orchestrator", 14.5, c["body"], bg, speed=0.025),
         ty.text(40, 218, "> robots → on-device AI → agents.", 14.5, c["body"], bg, speed=0.025, cursor="stay",
                 cursor_color=c["cyan"], gap=0.2),
     ]
     flags, fx = [], 40
-    for t, col in (("--ai-agents", "cyan"), ("--on-device-ai", "pink"), ("--mechatronics", "amber")):
+    for t, col in (("--ai-agents", "body"), ("--on-device-ai", "body"), ("--mechatronics", "body")):
         w = mw(t, 12.5) + 24
         flags.append(f'<rect x="{fx:.1f}" y="244" width="{w:.1f}" height="28" rx="3" fill="{c["raise"]}" stroke="{c["border"]}"/>'
                      + ty.text(fx + 12, 262.5, t, 12.5, c[col], c["raise"], weight="600", speed=0.03, cursor=None, gap=0.05))
         fx += w + 10
+    finish(ty)
     panel, pcss = showcase(c, live, 468, 60, 348, 236)
     leds = "".join(
         f'<circle class="led" cx="{W - 186 + i * 12}" cy="19" r="3" fill="{c[col]}" style="animation-duration:{d}s;animation-delay:-{dl}s"/>'
@@ -444,13 +456,14 @@ def banner(c, live):
 def about(c):
     W = 840
     H = 64 + len(ABOUT) * 22 + 10
-    ty = Typer(0.4)
+    ty = begin()
     bg = c["panel"]
-    lines = [ty.text(44, 30, "cat about.txt", 13, c["cyan"], bg, weight="700", speed=0.04, gap=0.15)]
+    lines = [ty.text(44, 30, "cat about.txt", 13, c["cyan"], bg, weight="700", speed=0.03, gap=0.1)]
     for i, l in enumerate(ABOUT):
         last = i == len(ABOUT) - 1
-        lines.append(ty.text(24, 62 + i * 22, l, 13, c["body"], bg, speed=0.012,
+        lines.append(ty.text(24, 62 + i * 22, l, 13, c["body"], bg, speed=0.008,
                              cursor="stay" if last else "hide", cursor_color=c["cyan"], gap=0.05))
+    finish(ty)
     body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
             f'<rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{c["cyan"]}"/>'
             f'<text x="24" y="30" fill="{c["cyan"]}" font-family="{MONO}" font-size="13" font-weight="700">$</text>'
@@ -461,94 +474,157 @@ def about(c):
 def header(c, cmd, meta, accent, phase=0.0):
     W, H = 840, 44
     a = c[accent]
-    ty = Typer(0.2, LOOP, phase)
-    s = ty.text(40, 27.5, cmd, 14, a, c["panel"], weight="700", speed=0.045)
-    m = ty.text(W - 30 - mw(meta, 11.5), 26.5, meta, 11.5, c["muted"], c["panel"], speed=0.02, cursor=None)
+    ty = begin()
+    s = ty.text(40, 27.5, cmd, 14, a, c["panel"], weight="700", speed=0.03)
+    m = ty.text(W - 30 - mw(meta, 11.5), 26.5, meta, 11.5, c["muted"], c["panel"], speed=0.01, cursor=None)
+    finish(ty)
     body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{c["panel"]}" stroke="{c["border"]}"/>'
             f'<rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{a}"/>'
-            f'<rect class="sweep" x="0" y="{H - 2}" width="140" height="2" fill="url(#hs)"/>'
             f'<text x="18" y="27.5" fill="{a}" font-family="{MONO}" font-size="14" font-weight="700">$</text>{s}{m}'
             f'<circle class="pulse" cx="{W - 18}" cy="22" r="3" fill="{a}"/>')
     return svg_doc(W, H, f"$ {cmd}", ty.style() + "\n    " + sweep_css(W, 140, 5), body, sweep_defs("hs", a))
 
 
-def card(p, c, live, W, H, title_size, body_size=13, body_y=116, line_h=21, phase=0.0):
-    a = c[p["accent"]]
-    bg = c["panel"]
+def card_body(p, c, live, ty, W, H, title_size, body_size, body_y, line_h, x0=24, title_dy=33):
+    a, bg = c["cyan"], c["panel"]
     tag, _ = live.get(p["repo"], (None, None))
-    ty = Typer(0.3, LOOP, phase)
-    right = f"{tag} ↗" if tag else "OPEN ↗"
-    head = ty.text(32, 25, f"[{p['num']}] {p['label']}", 11, a, bg, weight="700", speed=0.02, cursor=None, gap=0.05)
-    title = ty.text(24, body_y - 33, p["title"], title_size, c["text"], bg, weight="800", speed=0.04, cursor_color=a, gap=0.05)
+    out = []
+    out.append(ty.text(x0, body_y - title_dy, p["title"], title_size, c["text"], bg, weight="800", speed=0.03, cursor_color=a, gap=0.04))
     path = f"~/{p['repo']}"
     tw = mw(p["title"], title_size)
-    pth = ""
-    if 24 + tw + 14 + mw(path, 11) < W - 20:
-        pth = ty.text(24 + tw + 14, body_y - 35, path, 11, a, bg, speed=0.012, cursor=None, gap=0.05)
-    lines = [ty.text(24, body_y + i * line_h, l, body_size, c["body"], bg, speed=0.012, gap=0.03)
-             for i, l in enumerate(p["lines"])]
+    if x0 + tw + 14 + mw(path, 11) < W - 20:
+        out.append(ty.text(x0 + tw + 14, body_y - title_dy - 2, path, 11, a, bg, speed=0.006, cursor=None, gap=0.04))
+    for i, l in enumerate(p["lines"]):
+        out.append(ty.text(x0, body_y + i * line_h, l, body_size, c["body"], bg, speed=0.008, gap=0.03))
     if p.get("kicker"):
-        lines.append(ty.text(24, body_y + len(p["lines"]) * line_h, p["kicker"], body_size, a, bg, weight="700", speed=0.015))
-    tags = ty.chips(p["tags"], 24, H - 38, c, max_x=W - 16)
-    rt = ty.text(W - 18 - mw(right, 11), 25, right, 11, c["muted"], bg, speed=0.03, cursor=None)
-    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
-            f'<path d="M1 40H{W - 1}" stroke="{c["border"]}"/>'
-            f'<rect class="sweep" x="0" y="39" width="160" height="2" fill="url(#sw)"/>'
-            f'<circle class="pulse" cx="20" cy="21" r="3.5" fill="{a}"/>'
-            f'{head}{rt}{title}{pth}{"".join(lines)}{tags}{corners(5, 5, W - 10, H - 10, a, n=10, sw=1.6)}')
-    return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style() + "\n    " + sweep_css(W), body, sweep_defs("sw", a))
+        out.append(ty.text(x0, body_y + len(p["lines"]) * line_h, p["kicker"], body_size, a, bg, weight="700", speed=0.012))
+    out.append(ty.chips(p["tags"], x0, H - 38, c, max_x=W - 16))
+    return "".join(out), tag
 
 
-def neofetch(c, phase=0.0):
+def window_card(p, c, live):
+    """The flagship: a full terminal window with a title bar."""
+    W, H = 840, 250
+    bg = c["panel"]
+    ty = begin()
+    title = f"{p['repo']} — {p['label'].lower()}"
+    bar = ty.text(W / 2 - mw(title, 11.5) / 2, 24, title, 11.5, c["muted"], c["raise"], speed=0.006, cursor=None)
+    inner, tag = card_body(p, c, live, ty, W, H, 26, 13.5, 132, 21)
+    finish(ty)
+    dots = "".join(f'<circle cx="{20 + i * 16}" cy="19" r="5" fill="{c["border"]}"/>' for i in range(3))
+    right = f"{tag}" if tag else ""
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="{bg}" stroke="{c["border"]}"/>'
+            f'<path d="M1 37H{W - 1}" stroke="{c["border"]}"/><rect x="1" y="1" width="{W - 2}" height="36" rx="7" fill="{c["raise"]}"/>'
+            f'<path d="M1 37H{W - 1}" stroke="{c["border"]}"/>{dots}{bar}'
+            f'<text x="{W - 18}" y="24" text-anchor="end" fill="{c["cyan"]}" font-family="{MONO}" font-size="11.5" font-weight="700">{right}</text>'
+            f'{inner}')
+    return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style(), body)
+
+
+def app_card(p, c, live):
+    """Project cards: quiet panels, a big faint index number, no brackets."""
+    W, H = 414, 216
+    bg = c["panel"]
+    ty = begin()
+    head = ty.text(24, 30, p["label"], 11, c["muted"], bg, weight="700", speed=0.008, cursor=None, gap=0.04)
+    inner, tag = card_body(p, c, live, ty, W, H, 19, 13, 104, 21, title_dy=26)
+    finish(ty)
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="6" fill="{bg}" stroke="{c["border"]}"/>'
+            f'<text x="{W - 20}" y="52" text-anchor="end" fill="{c["border"]}" font-family="{MONO}" font-size="44" font-weight="800">{p["num"]}</text>'
+            f'<text x="{W - 20}" y="{H - 21}" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11">{tag or ""}</text>'
+            f'{head}{inner}')
+    return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style(), body)
+
+
+def skill_row(p, c, live):
+    """Agent skills as rows of a file listing."""
+    W, H = 840, 64
+    bg = c["panel"]
+    tag, _ = live.get(p["repo"], (None, None))
+    ty = begin()
+    perms = ty.text(20, 27, "-rw-r--r--", 12.5, c["muted"], bg, speed=0.004, cursor=None, gap=0.02)
+    name = ty.text(126, 27, p["title"], 14, c["text"], bg, weight="800", speed=0.025, cursor_color=c["cyan"], gap=0.03)
+    kind = ty.text(126 + mw(p["title"], 14) + 12, 27, p["label"].lower(), 11.5, c["cyan"], bg, speed=0.006, cursor=None, gap=0.03)
+    desc = ty.text(126, 48, " ".join(p["lines"]), 12.5, c["body"], bg, speed=0.006, gap=0.03)
+    right = " · ".join(p["tags"] + ([tag] if tag else []))
+    rt = ty.text(W - 20 - mw(right, 11.5), 27, right, 11.5, c["muted"], bg, speed=0.006, cursor=None)
+    finish(ty)
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}" stroke-dasharray="0"/>'
+            f'{perms}{name}{kind}{desc}{rt}')
+    return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style(), body)
+
+
+def tool_tile(p, c, live):
+    """Small tools: dashed tiles, title and one line."""
+    W, H = 272, 128
+    bg = c["panel"]
+    ty = begin()
+    head = ty.text(18, 28, f"{p['label'].lower()} · {p['tags'][0]}", 11, c["muted"], bg, speed=0.008, cursor=None, gap=0.03)
+    title = ty.text(18, 60, p["title"], 15, c["text"], bg, weight="800", speed=0.03, cursor_color=c["cyan"], gap=0.03)
+    lines = [ty.text(18, 86 + i * 19, l, 12, c["body"], bg, speed=0.008, gap=0.03) for i, l in enumerate(p["lines"])]
+    finish(ty)
+    body = (f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="6" fill="{bg}" stroke="{c["muted"]}" stroke-dasharray="4 4" stroke-opacity="0.6"/>'
+            f'<text x="{W - 18}" y="28" text-anchor="end" fill="{c["cyan"]}" font-family="{MONO}" font-size="13" font-weight="700">↗</text>'
+            f'{head}{title}{"".join(lines)}')
+    return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style(), body)
+
+
+def neofetch(c):
     W = 840
     rows = len(NEOFETCH)
-    H = 92 + rows * 22 + 40
+    H = 112 + rows * 22 + 36
     bg = c["panel"]
-    ty = Typer(0.3, LOOP, phase)
-    art = "".join(f'<text x="34" y="{70 + i * 20}" fill="{c["green"]}" font-family="{MONO}" font-size="15" font-weight="700" '
+    ty = begin()
+    cmd = ty.text(40, 30, "neofetch", 13, c["cyan"], bg, weight="700", speed=0.03, gap=0.1)
+    oy = 26
+    art = "".join(f'<text x="34" y="{oy + 70 + i * 20}" fill="{c["cyan"]}" font-family="{MONO}" font-size="15" font-weight="700" '
                   f'{tl(l, 15)} xml:space="preserve">{escape(l)}</text>' for i, l in enumerate(ART))
     prompt_x = 34 + mw(" | >_", 15) + 2
-    info = [ty.text(300, 62, "dilip@devbox", 15, c["cyan"], bg, weight="800", speed=0.035, cursor=None, gap=0.05),
-            ty.text(300, 80, "------------", 13, c["muted"], bg, speed=0.02, cursor=None, gap=0.05)]
+    info = [ty.text(300, oy + 62, "dilip@devbox", 15, c["text"], bg, weight="800", speed=0.02, cursor=None, gap=0.04),
+            ty.text(300, oy + 80, "------------", 13, c["muted"], bg, speed=0.01, cursor=None, gap=0.04)]
     for i, (k, v) in enumerate(NEOFETCH):
-        y = 106 + i * 22
-        last = i == rows - 1
-        info.append(ty.text(300, y, k, 13, c["pink"], bg, weight="700", speed=0.015, cursor=None, gap=0.02))
-        info.append(ty.text(400, y, v, 13, c["body"], bg, speed=0.012, cursor="hide", gap=0.05))
-    yb = 106 + rows * 22 + 2
-    cols = ["muted", "pink", "green", "amber", "cyan", "violet", "text"]
-    blocks = "".join(f'<rect class="blk" x="{300 + i * 26}" y="{yb}" width="22" height="14" fill="{c[k]}"/>'
+        y = oy + 106 + i * 22
+        info.append(ty.text(300, y, k, 13, c["cyan"], bg, weight="700", speed=0.008, cursor=None, gap=0.01))
+        info.append(ty.text(400, y, v, 13, c["body"], bg, speed=0.006, cursor="hide", gap=0.03))
+    yb = oy + 106 + rows * 22 + 2
+    cols = ["border", "muted", "violet", "body", "text", "green", "cyan"]
+    t_blk = ty.t
+    finish(ty)
+    blocks = "".join(f'<rect class="blk" x="{300 + i * 26}" y="{yb}" width="22" height="14" fill="{c[k]}" style="animation-delay:{t_blk + i * 0.08:.2f}s"/>'
                      for i, k in enumerate(cols))
-    eyes = f'<rect class="slowblink" x="{prompt_x:.1f}" y="{70 + 20 - 13}" width="9" height="15" fill="{c["green"]}"/>'
+    eyes = f'<rect class="slowblink" x="{prompt_x:.1f}" y="{oy + 70 + 20 - 13}" width="9" height="15" fill="{c["cyan"]}"/>'
     css = "\n    ".join([
         ty.style(),
-        f"@keyframes blk {{ 0%, {ty._pct(ty.t):.2f}% {{ opacity: 0; }} {ty._pct(ty.t + 0.8):.2f}%, 99.4% {{ opacity: 1; }} 100% {{ opacity: 0; }} }} .blk {{ animation: blk {LOOP}s linear {ty.delay:.2f}s infinite both; }}",
+        "@keyframes blk { from { opacity: 0; } to { opacity: 1; } } .blk { animation: blk 0.25s ease both; }",
+        f"@keyframes boot {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }} .boot {{ animation: boot 0.4s ease {t_blk - 1:.2f}s both; }}",
     ])
     body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
-            f'{art}{eyes}{"".join(info)}{blocks}{corners(5, 5, W - 10, H - 10, c["pink"], n=10, sw=1.6)}')
+            f'<rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{c["cyan"]}"/>'
+            f'<text x="24" y="30" fill="{c["cyan"]}" font-family="{MONO}" font-size="13" font-weight="700">$</text>{cmd}'
+            f'<path d="M1 42H{W - 1}" stroke="{c["border"]}"/>'
+            f'{art}{eyes}{"".join(info)}{blocks}')
     return svg_doc(W, H, "Stack. " + "; ".join(f"{k}: {v}" for k, v in NEOFETCH), css, body)
 
 
 LINKS = [
-    ("portfolio", "open portfolio", "r-dilipkumar.github.io", "cyan"),
-    ("linkedin", "open linkedin", "in/r-dilipkumar", "violet"),
-    ("email", "send an email", "gmail · opens your mail app", "pink"),
+    ("portfolio", "open portfolio", "r-dilipkumar.github.io"),
+    ("linkedin", "open linkedin", "in/r-dilipkumar"),
+    ("email", "send an email", "gmail · opens your mail app"),
 ]
 
 
-def link_button(c, cmd, hint, accent, phase=0.0):
+def link_button(c, cmd, hint):
     W, H = 272, 56
-    a = c[accent]
+    a = c["cyan"]
     bg = c["panel"]
-    ty = Typer(0.2, LOOP, phase)
-    t1 = ty.text(38, 24, cmd, 13.5, c["text"], bg, weight="700", speed=0.04, cursor_color=a, gap=0.05)
-    t2 = ty.text(38, 43, hint, 11, c["muted"], bg, speed=0.02, cursor=None)
-    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
-            f'<rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{a}"/>'
-            f'<text x="18" y="24" fill="{a}" font-family="{MONO}" font-size="13.5" font-weight="700">$</text>'
-            f'<text x="{W - 30}" y="25" fill="{a}" font-family="{MONO}" font-size="15" font-weight="700">↗</text>'
-            f'<circle class="pulse" cx="{W - 14}" cy="{H - 12}" r="2.5" fill="{a}"/>'
-            f'{t1}{t2}{corners(4, 4, W - 8, H - 8, a, n=7, sw=1.4)}')
+    ty = begin()
+    t1 = ty.text(38, 24, cmd, 13.5, c["text"], bg, weight="700", speed=0.02, cursor_color=a, gap=0.03)
+    t2 = ty.text(38, 43, hint, 11, c["muted"], bg, speed=0.008, cursor=None)
+    finish(ty)
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="28" fill="{c["raise"]}" stroke="{c["border"]}"/>'
+            f'<text x="20" y="24" fill="{a}" font-family="{MONO}" font-size="13.5" font-weight="700">$</text>'
+            f'<text x="{W - 26}" y="34" fill="{a}" font-family="{MONO}" font-size="16" font-weight="700">↗</text>'
+            f'{t1}{t2}')
     return svg_doc(W, H, f"{cmd}: {hint}", ty.style(), body)
 
 
@@ -561,34 +637,31 @@ def write(name, svg):
 
 def main():
     live = fetch_live()
+    hdr = {h[0]: h for h in HEADERS}
     for theme, c in THEMES.items():
+        CLK["t"] = 0.3
         write(f"banner-{theme}.svg", banner(c, live))
         write(f"about-{theme}.svg", about(c))
-        # Panels retype in a wave down the page, one every STEP seconds, so
-        # whatever part of the README someone scrolls to is typing soon.
-        k = iter(range(100))
-        ph = lambda: next(k) * STEP
-        for slug, cmd, hint, accent in LINKS:
-            write(f"links/{slug}-{theme}.svg", link_button(c, cmd, hint, accent, ph()))
-        hdr = {h[0]: h for h in HEADERS}
+        for slug, cmd, hint in LINKS:
+            write(f"links/{slug}-{theme}.svg", link_button(c, cmd, hint))
+        write(f"neofetch-{theme}.svg", neofetch(c))
 
         def head(slug):
             _, cmd, meta, accent = hdr[slug]
-            write(f"headers/{slug}-{theme}.svg", header(c, cmd, meta, accent, ph()))
+            write(f"headers/{slug}-{theme}.svg", header(c, cmd, meta, accent))
         head("apps")
-        write(f"cards/{FLAGSHIP['slug']}-{theme}.svg", card(FLAGSHIP, c, live, 840, 236, 26, body_size=13.5, body_y=118, phase=ph()))
-        for j, p in enumerate(APP_CARDS):
-            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 414, 216, 19, phase=ph()))
+        write(f"cards/{FLAGSHIP['slug']}-{theme}.svg", window_card(FLAGSHIP, c, live))
+        for p in APP_CARDS:
+            write(f"cards/{p['slug']}-{theme}.svg", app_card(p, c, live))
         head("skills")
         for p in SKILL_CARDS:
-            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 414, 170, 18, body_y=104, phase=ph()))
+            write(f"cards/{p['slug']}-{theme}.svg", skill_row(p, c, live))
         head("tools")
         for p in TOOL_CARDS:
-            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 272, 170, 15, body_size=12, body_y=104, phase=ph()))
-        head("stack")
-        write(f"neofetch-{theme}.svg", neofetch(c, ph()))
-        assert ph() == STATS_PHASE / STEP, "update STATS_PHASE"
-    print("Built assets in", OUT)
+            write(f"cards/{p['slug']}-{theme}.svg", tool_tile(p, c, live))
+        with open(os.path.join(OUT, "timeline.json"), "w") as f:
+            json.dump({"stats_start": round(CLK["t"], 2)}, f)
+    print("Built assets in", OUT, "- page finishes typing at", round(CLK["t"], 1), "s")
 
 
 if __name__ == "__main__":
