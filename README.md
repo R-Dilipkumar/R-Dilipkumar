@@ -1,4 +1,6 @@
-# Hi, I'm Dilipkumar R
+<p align="center">
+  <img src="assets/banner.svg" alt="Dilipkumar R — AI and Software Developer" width="100%" />
+</p>
 
 **AI & Software Developer** · On-device AI, Android internals, desktop tools, and agentic workflows · Tamil Nadu, India
 
