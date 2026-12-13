@@ -1,4 +1,4 @@
-"""Builds every SVG on the profile README (dark + light) into assets/live/.
+"""Builds every SVG on the profile README (dark + light) into assets/run/.
 
     python .github/scripts/build_assets.py
 
@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "live")
+OUT = os.path.join(ROOT, "assets", "run")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -211,6 +211,11 @@ def fetch_live():
     return data
 
 
+LOOP = 24.0        # seconds before a panel clears and retypes
+STEP = 1.0         # gap between neighbouring panels in the retype wave
+STATS_PHASE = 22.0
+
+
 def mw(text, size):
     return len(text) * size * CW
 
@@ -228,10 +233,17 @@ def corners(x, y, w, h, color, n=12, sw=2):
 class Typer:
     """Types text out one character at a time, one element after another."""
 
-    def __init__(self, start=0.2):
+    def __init__(self, start=0.2, loop=None, phase=0.0):
+        """loop: seconds per cycle; the panel clears and retypes itself every cycle.
+        phase: when, after page load, this panel's first retype happens."""
         self.t = start
         self.css = []
         self.n = 0
+        self.loop = loop
+        self.delay = (phase % loop) - loop if loop else 0
+
+    def _pct(self, t):
+        return t / self.loop * 100
 
     def text(self, x, y, s, size, fill, bg, weight="400", speed=0.02, cursor="hide",
              cursor_color=None, gap=0.06, extra=""):
@@ -243,11 +255,25 @@ class Typer:
         st, dur = self.t, max(len(s) * speed, 0.12)
         end = st + dur
         top = y - size * 1.0
-        self.css.append(
-            f"@keyframes {i}t {{ from {{ transform: translateX(0); }} to {{ transform: translateX({w + 2:.1f}px); }} }}"
-            f" .{i}c {{ animation: {i}t {dur:.2f}s steps({len(s)}, end) {st:.2f}s both; }}")
+        if self.loop:
+            a, b = self._pct(st), self._pct(end)
+            self.css.append(
+                f"@keyframes {i}t {{ 0%, {a:.3f}% {{ transform: translateX(0); animation-timing-function: steps({len(s)}, end); }}"
+                f" {b:.3f}%, 99.4% {{ transform: translateX({w + 2:.1f}px); visibility: hidden; }} 100% {{ transform: translateX(0); visibility: visible; }} }}"
+                f" .{i}c {{ animation: {i}t {self.loop:.1f}s linear {self.delay:.2f}s infinite both; }}")
+        else:
+            self.css.append(
+                f"@keyframes {i}t {{ from {{ transform: translateX(0); }} to {{ transform: translateX({w + 2:.1f}px); visibility: hidden; }} }}"
+                f" .{i}c {{ animation: {i}t {dur:.2f}s steps({len(s)}, end) {st:.2f}s both; }}")
         cur = ""
-        if cursor:
+        if cursor and self.loop:
+            a, b = self._pct(st), self._pct(end + 0.05)
+            self.css.append(
+                f"@keyframes {i}v {{ 0%, {max(a - 0.01, 0):.3f}% {{ visibility: hidden; }} {a:.3f}%, {b - 0.01:.3f}% {{ visibility: visible; }}"
+                f" {b:.3f}%, 100% {{ visibility: hidden; }} }} .{i}v {{ animation: {i}v {self.loop:.1f}s linear {self.delay:.2f}s infinite both; }}")
+            cur = (f'<g class="{i}v"><rect x="{x + 1}" y="{top + 1:.1f}" width="2" height="{size * 1.1:.1f}" '
+                   f'fill="{cursor_color or fill}"/></g>')
+        elif cursor:
             after = "visible" if cursor == "stay" else "hidden"
             self.css.append(
                 f"@keyframes {i}v {{ 0% {{ visibility: hidden; }} 0.1% {{ visibility: visible; }} 99.9% {{ visibility: visible; }} 100% {{ visibility: {after}; }} }}"
@@ -300,7 +326,7 @@ def loop_cover(i, x, y, s, size, bg, start, loop, speed=0.02):
     a = start / loop * 100
     b = (start + max(len(s) * speed, 0.1)) / loop * 100
     css = (f"@keyframes {i} {{ 0%, {a:.3f}% {{ transform: translateX(0); animation-timing-function: steps({len(s)}, end); }} "
-           f"{b:.3f}%, 100% {{ transform: translateX({w + 2:.1f}px); }} }} .{i} {{ animation: {i} {loop:.1f}s linear infinite; }}")
+           f"{b:.3f}%, 100% {{ transform: translateX({w + 2:.1f}px); visibility: hidden; }} }} .{i} {{ animation: {i} {loop:.1f}s linear infinite; }}")
     svg = f'<rect class="{i}" x="{x - 1}" y="{y - size:.1f}" width="{w + 5:.1f}" height="{size * 1.32:.1f}" fill="{bg}"/>'
     return svg, css, start + max(len(s) * speed, 0.1)
 
@@ -432,10 +458,10 @@ def about(c):
     return svg_doc(W, H, " ".join(ABOUT), ty.style(), body)
 
 
-def header(c, cmd, meta, accent):
+def header(c, cmd, meta, accent, phase=0.0):
     W, H = 840, 44
     a = c[accent]
-    ty = Typer(0.2)
+    ty = Typer(0.2, LOOP, phase)
     s = ty.text(40, 27.5, cmd, 14, a, c["panel"], weight="700", speed=0.045)
     m = ty.text(W - 30 - mw(meta, 11.5), 26.5, meta, 11.5, c["muted"], c["panel"], speed=0.02, cursor=None)
     body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{c["panel"]}" stroke="{c["border"]}"/>'
@@ -446,11 +472,11 @@ def header(c, cmd, meta, accent):
     return svg_doc(W, H, f"$ {cmd}", ty.style() + "\n    " + sweep_css(W, 140, 5), body, sweep_defs("hs", a))
 
 
-def card(p, c, live, W, H, title_size, body_size=13, body_y=116, line_h=21):
+def card(p, c, live, W, H, title_size, body_size=13, body_y=116, line_h=21, phase=0.0):
     a = c[p["accent"]]
     bg = c["panel"]
     tag, _ = live.get(p["repo"], (None, None))
-    ty = Typer(0.3)
+    ty = Typer(0.3, LOOP, phase)
     right = f"{tag} ↗" if tag else "OPEN ↗"
     head = ty.text(32, 25, f"[{p['num']}] {p['label']}", 11, a, bg, weight="700", speed=0.02, cursor=None, gap=0.05)
     title = ty.text(24, body_y - 33, p["title"], title_size, c["text"], bg, weight="800", speed=0.04, cursor_color=a, gap=0.05)
@@ -473,12 +499,12 @@ def card(p, c, live, W, H, title_size, body_size=13, body_y=116, line_h=21):
     return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style() + "\n    " + sweep_css(W), body, sweep_defs("sw", a))
 
 
-def neofetch(c):
+def neofetch(c, phase=0.0):
     W = 840
     rows = len(NEOFETCH)
     H = 92 + rows * 22 + 40
     bg = c["panel"]
-    ty = Typer(0.3)
+    ty = Typer(0.3, LOOP, phase)
     art = "".join(f'<text x="34" y="{70 + i * 20}" fill="{c["green"]}" font-family="{MONO}" font-size="15" font-weight="700" '
                   f'{tl(l, 15)} xml:space="preserve">{escape(l)}</text>' for i, l in enumerate(ART))
     prompt_x = 34 + mw(" | >_", 15) + 2
@@ -491,16 +517,39 @@ def neofetch(c):
         info.append(ty.text(400, y, v, 13, c["body"], bg, speed=0.012, cursor="hide", gap=0.05))
     yb = 106 + rows * 22 + 2
     cols = ["muted", "pink", "green", "amber", "cyan", "violet", "text"]
-    blocks = "".join(f'<rect class="blk" x="{300 + i * 26}" y="{yb}" width="22" height="14" fill="{c[k]}" style="animation-delay:{ty.t + i * 0.1:.2f}s"/>'
+    blocks = "".join(f'<rect class="blk" x="{300 + i * 26}" y="{yb}" width="22" height="14" fill="{c[k]}"/>'
                      for i, k in enumerate(cols))
     eyes = f'<rect class="slowblink" x="{prompt_x:.1f}" y="{70 + 20 - 13}" width="9" height="15" fill="{c["green"]}"/>'
     css = "\n    ".join([
         ty.style(),
-        f"@keyframes blk {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: none; }} }} .blk {{ animation: blk 0.3s ease both; }}",
+        f"@keyframes blk {{ 0%, {ty._pct(ty.t):.2f}% {{ opacity: 0; }} {ty._pct(ty.t + 0.8):.2f}%, 99.4% {{ opacity: 1; }} 100% {{ opacity: 0; }} }} .blk {{ animation: blk {LOOP}s linear {ty.delay:.2f}s infinite both; }}",
     ])
     body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
             f'{art}{eyes}{"".join(info)}{blocks}{corners(5, 5, W - 10, H - 10, c["pink"], n=10, sw=1.6)}')
     return svg_doc(W, H, "Stack. " + "; ".join(f"{k}: {v}" for k, v in NEOFETCH), css, body)
+
+
+LINKS = [
+    ("portfolio", "open portfolio", "r-dilipkumar.github.io", "cyan"),
+    ("linkedin", "open linkedin", "in/r-dilipkumar", "violet"),
+    ("email", "send an email", "gmail · opens your mail app", "pink"),
+]
+
+
+def link_button(c, cmd, hint, accent, phase=0.0):
+    W, H = 272, 56
+    a = c[accent]
+    bg = c["panel"]
+    ty = Typer(0.2, LOOP, phase)
+    t1 = ty.text(38, 24, cmd, 13.5, c["text"], bg, weight="700", speed=0.04, cursor_color=a, gap=0.05)
+    t2 = ty.text(38, 43, hint, 11, c["muted"], bg, speed=0.02, cursor=None)
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
+            f'<rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{a}"/>'
+            f'<text x="18" y="24" fill="{a}" font-family="{MONO}" font-size="13.5" font-weight="700">$</text>'
+            f'<text x="{W - 30}" y="25" fill="{a}" font-family="{MONO}" font-size="15" font-weight="700">↗</text>'
+            f'<circle class="pulse" cx="{W - 14}" cy="{H - 12}" r="2.5" fill="{a}"/>'
+            f'{t1}{t2}{corners(4, 4, W - 8, H - 8, a, n=7, sw=1.4)}')
+    return svg_doc(W, H, f"{cmd}: {hint}", ty.style(), body)
 
 
 def write(name, svg):
@@ -515,16 +564,30 @@ def main():
     for theme, c in THEMES.items():
         write(f"banner-{theme}.svg", banner(c, live))
         write(f"about-{theme}.svg", about(c))
-        for slug, cmd, meta, accent in HEADERS:
-            write(f"headers/{slug}-{theme}.svg", header(c, cmd, meta, accent))
-        write(f"cards/{FLAGSHIP['slug']}-{theme}.svg", card(FLAGSHIP, c, live, 840, 236, 26, body_size=13.5, body_y=118))
-        for p in APP_CARDS:
-            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 414, 216, 19))
+        # Panels retype in a wave down the page, one every STEP seconds, so
+        # whatever part of the README someone scrolls to is typing soon.
+        k = iter(range(100))
+        ph = lambda: next(k) * STEP
+        for slug, cmd, hint, accent in LINKS:
+            write(f"links/{slug}-{theme}.svg", link_button(c, cmd, hint, accent, ph()))
+        hdr = {h[0]: h for h in HEADERS}
+
+        def head(slug):
+            _, cmd, meta, accent = hdr[slug]
+            write(f"headers/{slug}-{theme}.svg", header(c, cmd, meta, accent, ph()))
+        head("apps")
+        write(f"cards/{FLAGSHIP['slug']}-{theme}.svg", card(FLAGSHIP, c, live, 840, 236, 26, body_size=13.5, body_y=118, phase=ph()))
+        for j, p in enumerate(APP_CARDS):
+            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 414, 216, 19, phase=ph()))
+        head("skills")
         for p in SKILL_CARDS:
-            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 414, 170, 18, body_y=104))
+            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 414, 170, 18, body_y=104, phase=ph()))
+        head("tools")
         for p in TOOL_CARDS:
-            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 272, 170, 15, body_size=12, body_y=104))
-        write(f"neofetch-{theme}.svg", neofetch(c))
+            write(f"cards/{p['slug']}-{theme}.svg", card(p, c, live, 272, 170, 15, body_size=12, body_y=104, phase=ph()))
+        head("stack")
+        write(f"neofetch-{theme}.svg", neofetch(c, ph()))
+        assert ph() == STATS_PHASE / STEP, "update STATS_PHASE"
     print("Built assets in", OUT)
 
 
