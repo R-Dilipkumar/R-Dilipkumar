@@ -1,78 +1,59 @@
-<p align="center">
+<a href="https://r-dilipkumar.github.io/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
-    <img src="assets/banner-dark.svg" alt="Dilipkumar R — AI and Software Developer" width="100%" />
+    <img src="assets/banner-dark.svg" alt="Dilipkumar R. I build Android apps and AI tools that keep working with the internet off." width="100%" />
   </picture>
-</p>
+</a>
 
-Mechatronics graduate turned AI &amp; software developer. I learn by building and shipping offline-first Android apps, local LLM harnesses, and developer tools. Previously Associate Developer (NetSuite / Coupa) at Zenardy.
+I studied mechatronics and used to program robots. Now I build Android apps and AI tools that run on the device: no account, no server, and they still work in airplane mode. Before this I was an Associate Developer at Zenardy, working on NetSuite and Coupa.
 
-<p>
-  <a href="https://r-dilipkumar.github.io/"><img src="https://img.shields.io/badge/Portfolio-r--dilipkumar.github.io-0d1117?style=flat-square&logo=googlechrome&logoColor=00f3ff&labelColor=06080c" alt="Portfolio" /></a>
-  <a href="https://linkedin.com/in/r-dilipkumar"><img src="https://img.shields.io/badge/LinkedIn-r--dilipkumar-0d1117?style=flat-square&logo=linkedin&logoColor=00f3ff&labelColor=06080c" alt="LinkedIn" /></a>
-  <a href="mailto:rdilipkumar2203@gmail.com"><img src="https://img.shields.io/badge/Email-rdilipkumar2203%40gmail.com-0d1117?style=flat-square&logo=gmail&logoColor=ff007f&labelColor=06080c" alt="Email" /></a>
-</p>
+**[Portfolio](https://r-dilipkumar.github.io/)** · **[LinkedIn](https://linkedin.com/in/r-dilipkumar)** · **[Email](mailto:rdilipkumar2203@gmail.com)**
 
-<p align="center">
+### Offline Android apps
+
+<a href="https://github.com/R-Dilipkumar/offline-android-harness">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
-    <img src="assets/divider-dark.svg" alt="" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/rodeai-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/cards/rodeai-light.svg" />
+    <img src="assets/cards/rodeai-dark.svg" alt="Rodeai: an offline AI agent for Android that makes its own tools" width="100%" />
   </picture>
-</p>
+</a>
 
-### Selected Work
+<a href="https://github.com/R-Dilipkumar/LiveSub-Offline-Translator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/livesub-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/cards/livesub-light.svg" /><img src="assets/cards/livesub-dark.svg" alt="LiveSub: offline live subtitles and translation over any Android app" width="49%" /></picture></a>
+<a href="https://github.com/R-Dilipkumar/offline-reel-captions"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/reel-captions-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/cards/reel-captions-light.svg" /><img src="assets/cards/reel-captions-dark.svg" alt="Offline Reel Captions: automatic captions for Reels and Shorts in Indian languages" width="49%" /></picture></a>
+<a href="https://github.com/R-Dilipkumar/photo-art-filters-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/artisan-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/cards/artisan-light.svg" /><img src="assets/cards/artisan-dark.svg" alt="Artisan NPR Studio: offline photo editor with film looks and shader art styles" width="49%" /></picture></a>
+<a href="https://github.com/R-Dilipkumar/live-wallpaper-maker-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/wallpaper-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/cards/wallpaper-light.svg" /><img src="assets/cards/wallpaper-dark.svg" alt="Live Wallpaper Maker: layered Android live wallpapers with parallax" width="49%" /></picture></a>
 
-> **`01 · FLAGSHIP`** · **[Rodeai (Offline Android Harness)](https://github.com/R-Dilipkumar/offline-android-harness)** `v0.2.1`
->
-> Open, offline AI harness for Android where a local Gemma 4 E4B model operates the phone through 10 built-in tools plus custom tools the chat writes itself. Zero cloud, full tool trace.
->
-> `Kotlin` · `Jetpack Compose` · `llama.cpp` · `212 tests`
+### Skills for AI coding agents
 
-| # | Project | What it does | Stack |
-|---|---|---|---|
-| `02` | **[LiveSub](https://github.com/R-Dilipkumar/LiveSub-Offline-Translator)** `v1.3.3` | Real-time, 100% offline live subtitles and translation overlay over any Android app | `Kotlin` · `Sherpa-ONNX` · `ML Kit` |
-| `03` | **[Artisan NPR Studio](https://github.com/R-Dilipkumar/photo-art-filters-android)** `v2.0.0` | Offline photo editor with 1,011 film &amp; digicam looks and 134 custom OpenGL shader art styles | `Kotlin` · `OpenGL ES 3.0` · `GLSL` |
-| `04` | **[Offline Reel Captions](https://github.com/R-Dilipkumar/offline-reel-captions)** `v0.3.0` | Automatic offline captions and transliteration for Tamil, Tanglish, and Indian reels | `Kotlin` · `Sherpa-ONNX` · `Media3` |
-| `05` | **[Mouse Config](https://github.com/R-Dilipkumar/universal-mouse-config)** `v0.1.0` | Windows utility to test and configure mouse buttons, DPI, and onboard lighting | `C#` · `.NET 10` · `WPF` |
+Plain Markdown that works in Claude Code, Codex, OpenCode and similar tools.
 
-<details>
-<summary>More shipped tools &amp; agent skills (06–13)</summary>
+- **[Preflight](https://github.com/R-Dilipkumar/preflight-agent-skill)**: the agent reads the official docs before it builds, and writes down a lesson after every bug so it doesn't repeat it.
+- **[Agent House Rules](https://github.com/R-Dilipkumar/agent-house-rules)**: one short global rules file, one `AGENTS.md`, skills that load on demand, and a `session.md` handoff between sessions.
+- **[Code Unslop](https://github.com/R-Dilipkumar/code-unslop)**: cleans up an AI-written codebase without changing behaviour. Behaviour contract first, small reversible commits.
+- **[Insta Search](https://github.com/R-Dilipkumar/insta-search)**: a local MCP server that lets Claude read Instagram reels (caption, speech, key frames) and write cited research notes.
 
-| # | Project | What it does | Stack |
-|---|---|---|---|
-| `06` | **[Job Form Autofill](https://github.com/R-Dilipkumar/job-form-autofill)** | Chrome extension that fills job forms locally from saved answers | `JavaScript` · `MV3` |
-| `07` | **[Live Wallpaper Maker](https://github.com/R-Dilipkumar/live-wallpaper-maker-android)** | Layered Android live wallpapers with parallax &amp; transitions | `Kotlin` · `OpenGL ES` · `MediaCodec` |
-| `08` | **[App Control](https://github.com/R-Dilipkumar/shizuku-app-control)** | Per-app RAM monitor, process stopper, and game mode via Shizuku | `Kotlin` · `Jetpack Compose` |
-| `09` | **[Net One Tap](https://github.com/R-Dilipkumar/one-tap-network-reset)** | One-tap mobile radio reset without toggling airplane mode | `Kotlin` · `Shizuku` · `Root` |
-| `10` | **[Insta Search](https://github.com/R-Dilipkumar/insta-search)** | Reads Instagram reels and writes cited research notes | `Python` · `MCP` |
-| `11` | **[Preflight](https://github.com/R-Dilipkumar/preflight-agent-skill)** | Agent Skill that checks official docs first and logs snag lessons | `Markdown` · `SKILL.md` |
-| `12` | **[Agent House Rules](https://github.com/R-Dilipkumar/agent-house-rules)** | Lean, portable rules &amp; `session.md` handoff for coding agents | `Markdown` |
-| `13` | **[Code Unslop](https://github.com/R-Dilipkumar/code-unslop)** | Agent Skill for cleaning codebases without changing behavior | `Markdown` · `SKILL.md` |
+### Small tools
 
-</details>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
-    <img src="assets/divider-dark.svg" alt="" width="100%" />
-  </picture>
-</p>
-
-### Stack &amp; Telemetry
-
-| Area | Tools |
+| Tool | What it does |
 |---|---|
-| **Languages** | `Kotlin` · `Python` · `C#` · `JavaScript` · `C` · `SQL` |
-| **On-Device & Android** | `Jetpack Compose` · `llama.cpp` · `Sherpa-ONNX` · `ONNX Runtime` · `OpenGL ES 3.0` · `Shizuku` |
-| **Desktop, Web & Ops** | `.NET 10 / WPF` · `Chrome MV3` · `SuiteScript 2.1` · `MCP` · `GitHub Actions` |
+| **[App Control](https://github.com/R-Dilipkumar/shizuku-app-control)** | See which app is using your RAM and keep self-restarting apps closed. Android, Shizuku, no root. |
+| **[One Tap Network Reset](https://github.com/R-Dilipkumar/one-tap-network-reset)** | Reset mobile data without airplane mode, plus a 5G status per SIM. Android, Shizuku or root. |
+| **[Mouse Config](https://github.com/R-Dilipkumar/universal-mouse-config)** | Test buttons and report rate, change DPI and lighting stored on the mouse. Windows, .NET 10. |
+| **[Job Form Autofill](https://github.com/R-Dilipkumar/job-form-autofill)** | Fills job application forms from answers saved on your own computer. Never submits. Chrome MV3. |
+| **[DriveMate Modbus](https://github.com/R-Dilipkumar/drivemate-modbus)** | Sets up simulated factory devices over Modbus TCP. A learning project from my automation background. Windows, WPF. |
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
-    <img src="assets/stats-dark.svg" alt="GitHub Telemetry" width="100%" />
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
+  <img src="assets/divider-dark.svg" alt="" width="100%" />
+</picture>
+
+**I work with** Kotlin, Jetpack Compose, llama.cpp, Sherpa-ONNX, ONNX Runtime, OpenGL ES / GLSL and Shizuku on Android; Python and MCP for agent tooling; C# / WPF on Windows; SuiteScript 2.1 from my NetSuite work.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
+  <img src="assets/stats-dark.svg" alt="GitHub stats: public repos, stars, main language and latest project" width="100%" />
+</picture>

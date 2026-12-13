@@ -27,6 +27,11 @@ def fetch_stats() -> dict:
     )
     own_public = [r for r in repos if not r.get("private") and not r.get("fork")]
     stars = sum(r.get("stargazers_count", 0) for r in own_public)
+    langs: dict[str, int] = {}
+    for r in own_public:
+        if r.get("language"):
+            langs[r["language"]] = langs.get(r["language"], 0) + 1
+    top_language = max(langs, key=langs.get) if langs else "n/a"
     latest_repo = next(
         (r["name"] for r in own_public if r["name"].lower() != USERNAME.lower()),
         USERNAME,
@@ -34,7 +39,7 @@ def fetch_stats() -> dict:
     return {
         "public_repos": user.get("public_repos", len(own_public)),
         "stars": stars,
-        "followers": user.get("followers", 0),
+        "top_language": top_language,
         "latest_repo": latest_repo,
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
@@ -42,43 +47,33 @@ def fetch_stats() -> dict:
 
 def render_stats_svg(stats: dict, theme: str) -> str:
     if theme == "dark":
-        bg = "#07090d"
-        border = "#1e2430"
-        divider = "#1c222e"
-        label = "#94a3b8"
-        value = "#f8fafc"
-        accent = "#00f3ff"
+        surface, border, divider, label, value, accent = "#161b22", "#30363d", "#21262d", "#9198a1", "#e6edf3", "#22d3ee"
     else:
-        bg = "#fafafa"
-        border = "#d4d4d8"
-        divider = "#e4e4e7"
-        label = "#52525b"
-        value = "#09090b"
-        accent = "#0284c7"
+        surface, border, divider, label, value, accent = "#f6f8fa", "#d1d9e0", "#e6eaef", "#59636e", "#1f2328", "#0e7490"
 
+    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    sans = "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
     latest = escape(stats["latest_repo"])
-    if len(latest) > 24:
-        latest = latest[:23] + "…"
+    if len(latest) > 26:
+        latest = latest[:25] + "…"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 112" width="800" height="112" role="img" aria-label="GitHub Telemetry">
-  <rect x="0.5" y="0.5" width="799" height="111" rx="10" fill="{bg}" stroke="{border}"/>
+    def cell(x: int, name: str, val: str, size: int = 32) -> str:
+        return (
+            f'<text x="{x}" y="42" fill="{label}" font-family="{mono}" font-size="12" letter-spacing="1.2">{name}</text>\n'
+            f'  <text x="{x}" y="84" fill="{value}" font-family="{sans}" font-size="{size}" font-weight="700">{escape(str(val))}</text>'
+        )
 
-  <line x1="160" y1="20" x2="160" y2="92" stroke="{divider}" stroke-width="1"/>
-  <line x1="320" y1="20" x2="320" y2="92" stroke="{divider}" stroke-width="1"/>
-  <line x1="470" y1="20" x2="470" y2="92" stroke="{divider}" stroke-width="1"/>
-
-  <text x="24" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600">REPOS</text>
-  <text x="24" y="82" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="700">{stats["public_repos"]}</text>
-
-  <text x="184" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600">STARS</text>
-  <text x="184" y="82" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="700">{stats["stars"]}</text>
-
-  <text x="344" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600">FOLLOWERS</text>
-  <text x="344" y="82" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="700">{stats["followers"]}</text>
-
-  <text x="494" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600">LATEST · {escape(stats["updated"])}</text>
-  <circle cx="501" cy="72" r="4.5" fill="{accent}"/>
-  <text x="515" y="79" fill="{value}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18.5" font-weight="600">{latest}</text>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 112" width="840" height="112" role="img" aria-label="{stats['public_repos']} public repos, {stats['stars']} stars, mostly {escape(stats['top_language'])}, latest: {latest}">
+  <rect x="0.5" y="0.5" width="839" height="111" rx="12" fill="{surface}" stroke="{border}"/>
+  <line x1="150" y1="24" x2="150" y2="88" stroke="{divider}"/>
+  <line x1="290" y1="24" x2="290" y2="88" stroke="{divider}"/>
+  <line x1="470" y1="24" x2="470" y2="88" stroke="{divider}"/>
+  {cell(28, "PUBLIC REPOS", stats["public_repos"])}
+  {cell(174, "STARS", stats["stars"])}
+  {cell(314, "MOSTLY", stats["top_language"])}
+  <text x="494" y="42" fill="{label}" font-family="{mono}" font-size="12" letter-spacing="1.2">LATEST PUSH · {escape(stats["updated"])}</text>
+  <circle cx="500" cy="73" r="4.5" fill="{accent}"/>
+  <text x="514" y="79" fill="{value}" font-family="{mono}" font-size="18" font-weight="600">{latest}</text>
 </svg>
 """
 
