@@ -1,4 +1,4 @@
-"""Builds every SVG on the profile README (dark + light) into assets/term/.
+"""Builds every SVG on the profile README (dark + light) into assets/sec/.
 
     python .github/scripts/build_assets.py
 
@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "term")
+OUT = os.path.join(ROOT, "assets", "sec")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -53,19 +53,19 @@ TICK = '<rect class="tick" x="0" y="0" width="1" height="1" fill="#808080"/>'
 ABOUT = [
     "Software engineer and orchestrator. I started in mechatronics, programming robots and PLCs,",
     "and now I build whatever I want to exist: on-device AI, agent tooling, desktop tools, apps.",
-    "Before this: Associate Developer at Zenardy (NetSuite, Coupa). Most of what I ship runs offline.",
+    "Before: Associate Developer at Zenardy (NetSuite, Coupa). I build privacy-first: zero data egress.",
 ]
 
 # The showcase on the banner cycles through all of these.
 PROJECTS = [
     dict(repo="offline-android-harness", name="Rodeai", accent="cyan",
-         desc=["Offline AI agent for Android that", "makes and saves its own tools."], stack="llama.cpp · Gemma 4 · Kotlin"),
+         desc=["Privacy-first AI agent for Android:", "builds and saves its own tools."], stack="llama.cpp · Gemma 4 · Kotlin"),
     dict(repo="LiveSub-Offline-Translator", name="LiveSub", accent="cyan",
-         desc=["Live subtitles and translation over", "any Android app, fully offline."], stack="Sherpa-ONNX · ML Kit"),
+         desc=["Live subtitles and translation over", "any app. Zero data egress."], stack="Sherpa-ONNX · ML Kit"),
     dict(repo="offline-reel-captions", name="Offline Reel Captions", accent="cyan",
          desc=["Burns captions into Reels and Shorts:", "Tamil, Tanglish, Hindi and 4 more."], stack="Whisper · IndicTrans2"),
     dict(repo="photo-art-filters-android", name="Artisan NPR Studio", accent="cyan",
-         desc=["1,011 film looks and 134 shader art", "styles. No AI, no internet."], stack="OpenGL ES 3.0 · GLSL"),
+         desc=["1,011 film looks and 134 shader art", "styles. Air-gapped by design."], stack="OpenGL ES 3.0 · GLSL"),
     dict(repo="live-wallpaper-maker-android", name="Live Wallpaper Maker", accent="cyan",
          desc=["Layered live wallpapers with tilt", "parallax and 3D scene transitions."], stack="OpenGL ES · MediaCodec"),
     dict(repo="shizuku-app-control", name="App Control", accent="cyan",
@@ -106,24 +106,24 @@ FALLBACK = {
 }
 
 FLAGSHIP = dict(
-    slug="rodeai", repo="offline-android-harness", num="01", label="FLAGSHIP // ON-DEVICE AGENT",
+    slug="rodeai", repo="offline-android-harness", num="01", label="FLAGSHIP // SOVEREIGN AI AGENT",
     title="Rodeai", accent="cyan",
-    lines=["An offline AI agent for Android that makes its own tools. Ask for",
+    lines=["A privacy-first AI agent for Android that makes its own tools. Ask for",
            "something none of its 10 building blocks covers and it works the",
            "steps out on your phone, then saves what worked as a new tool."],
-    kicker="No cloud, no API keys, no root.",
+    kicker="Zero data egress: no cloud, no API keys, no root. Total user control.",
     tags=["Kotlin", "Jetpack Compose", "llama.cpp", "Gemma 4", "any GGUF", "Shizuku"],
 )
 
 APP_CARDS = [
     dict(slug="livesub", repo="LiveSub-Offline-Translator", num="02", label="LIVE SUBTITLES", title="LiveSub", accent="cyan",
-         lines=["Live subtitles and translation over", "any Android app, in a floating", "overlay. Nothing leaves the phone."],
+         lines=["Live subtitles and translation over", "any Android app, in a floating", "overlay. Zero data egress."],
          tags=["Sherpa-ONNX", "ML Kit", "Compose"]),
     dict(slug="reel-captions", repo="offline-reel-captions", num="03", label="AUTO CAPTIONS", title="Offline Reel Captions",
          accent="cyan", lines=["Burns captions into Reels and Shorts", "in Tamil, Tanglish, Telugu, Kannada,", "Malayalam, Hindi and English."],
          tags=["Whisper", "IndicTrans2", "Sherpa-ONNX"]),
     dict(slug="artisan", repo="photo-art-filters-android", num="04", label="PHOTO EDITOR", title="Artisan NPR Studio",
-         accent="cyan", lines=["1,011 film and digicam looks plus", "134 art styles written as OpenGL", "shaders. Fully offline."],
+         accent="cyan", lines=["1,011 film and digicam looks plus", "134 art styles written as OpenGL", "shaders. Air-gapped by design."],
          tags=["OpenGL ES 3.0", "GLSL", "Kotlin"]),
     dict(slug="wallpaper", repo="live-wallpaper-maker-android", num="05", label="LIVE WALLPAPER", title="Live Wallpaper Maker",
          accent="cyan", lines=["Layer videos, GIFs, photos and", "particles, add tilt parallax and", "3D scene transitions."],
@@ -164,7 +164,7 @@ HEADERS = [
 
 NEOFETCH = [
     ("Role", "software engineer · orchestrator"),
-    ("Focus", "on-device AI, AI agents, offline-first tools"),
+    ("Focus", "privacy-first AI, AI agents, sovereign tooling"),
     ("Languages", "Kotlin · Python · C# · TypeScript · C · SQL"),
     ("On-device", "llama.cpp · Sherpa-ONNX · Whisper · ONNX Runtime"),
     ("Robotics", "FANUC · Allen-Bradley PLCs · ESP32 · Arduino · LabVIEW"),
@@ -427,11 +427,11 @@ def banner(c, live):
         ty.text(40, 96, "$ whoami", 15, c["cyan"], bg, speed=0.05, gap=0.15),
         ty.text(38, 150, "DILIPKUMAR R", 40, c["text"], bg, weight="800", speed=0.05, cursor_color=c["cyan"], gap=0.25),
         ty.text(40, 194, "> software engineer · orchestrator", 14.5, c["body"], bg, speed=0.025),
-        ty.text(40, 218, "> robots → on-device AI → agents.", 14.5, c["body"], bg, speed=0.025, cursor="stay",
+        ty.text(40, 218, "> robots → private AI → agents.", 14.5, c["body"], bg, speed=0.025, cursor="stay",
                 cursor_color=c["cyan"], gap=0.2),
     ]
     flags, fx = [], 40
-    for t, col in (("--ai-agents", "body"), ("--on-device-ai", "body"), ("--mechatronics", "body")):
+    for t, col in (("--ai-agents", "body"), ("--privacy-first", "body"), ("--mechatronics", "body")):
         w = mw(t, 12.5) + 24
         flags.append(f'<rect x="{fx:.1f}" y="244" width="{w:.1f}" height="28" rx="3" fill="{c["raise"]}" stroke="{c["border"]}"/>'
                      + ty.text(fx + 12, 262.5, t, 12.5, c[col], c["raise"], weight="600", speed=0.03, cursor=None, gap=0.05))
@@ -456,13 +456,13 @@ def banner(c, live):
             f'<rect x="1" y="1" width="{W - 2}" height="36" rx="7" fill="{c["raise"]}"/><path d="M1 37H{W - 1}" stroke="{c["border"]}"/>'
             f'<circle class="pulse" cx="22" cy="19" r="4" fill="{c["green"]}"/>'
             f'<text x="34" y="23.5" fill="{c["text"]}" font-family="{MONO}" font-size="12.5" font-weight="700">dilip@devbox:~</text>'
-            f'<text x="170" y="23.5" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">│  SESSION: LOCAL  │  ROLE: ENGINEER + ORCHESTRATOR</text>'
+            f'<text x="170" y="23.5" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">│  SESSION: SECURE  │  ROLE: ENGINEER + ORCHESTRATOR</text>'
             f'{leds}<text class="warn" x="{W - 20}" y="23.5" text-anchor="end" fill="{c["amber"]}" font-family="{MONO}" font-size="11.5" font-weight="700">[BUILD=RUNNING]</text>'
             f'{"".join(left)}{"".join(flags)}{panel}'
             f'<rect class="scan" x="0" y="0" width="{W}" height="60" fill="url(#beam)"/></g>'
             f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="none" stroke="{c["border"]}"/>'
             f'{corners(6, 6, W - 12, H - 12, c["cyan"], n=14)}')
-    return svg_doc(W, H, "Dilipkumar R. Software engineer and orchestrator: robots, on-device AI and agents.", css, body, defs)
+    return svg_doc(W, H, "Dilipkumar R. Software engineer and orchestrator: robots, private AI and agents.", css, body, defs)
 
 
 def about(c):
