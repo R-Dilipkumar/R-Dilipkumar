@@ -44,44 +44,41 @@ def render_stats_svg(stats: dict, theme: str) -> str:
     if theme == "dark":
         bg = "#07090d"
         border = "#1e2430"
-        divider = "#181d27"
-        label = "#64748b"
-        value = "#f1f5f9"
+        divider = "#1c222e"
+        label = "#94a3b8"
+        value = "#f8fafc"
         accent = "#00f3ff"
-        muted = "#475569"
     else:
         bg = "#fafafa"
         border = "#d4d4d8"
         divider = "#e4e4e7"
-        label = "#71717a"
+        label = "#52525b"
         value = "#09090b"
         accent = "#0284c7"
-        muted = "#71717a"
 
     latest = escape(stats["latest_repo"])
-    if len(latest) > 24:
-        latest = latest[:23] + "…"
+    if len(latest) > 26:
+        latest = latest[:25] + "…"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 104" width="1200" height="104" role="img" aria-label="GitHub Telemetry">
-  <rect x="0.5" y="0.5" width="1199" height="103" rx="10" fill="{bg}" stroke="{border}"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112" width="960" height="112" role="img" aria-label="GitHub Telemetry">
+  <rect x="0.5" y="0.5" width="959" height="111" rx="10" fill="{bg}" stroke="{border}"/>
 
-  <!-- Column dividers -->
-  <line x1="250" y1="20" x2="250" y2="84" stroke="{divider}" stroke-width="1"/>
-  <line x1="500" y1="20" x2="500" y2="84" stroke="{divider}" stroke-width="1"/>
-  <line x1="750" y1="20" x2="750" y2="84" stroke="{divider}" stroke-width="1"/>
+  <line x1="200" y1="20" x2="200" y2="92" stroke="{divider}" stroke-width="1"/>
+  <line x1="400" y1="20" x2="400" y2="92" stroke="{divider}" stroke-width="1"/>
+  <line x1="600" y1="20" x2="600" y2="92" stroke="{divider}" stroke-width="1"/>
 
-  <text x="36" y="38" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">PUBLIC REPOS</text>
-  <text x="36" y="72" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700">{stats["public_repos"]}</text>
+  <text x="28" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.2">PUBLIC REPOS</text>
+  <text x="28" y="80" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="700">{stats["public_repos"]}</text>
 
-  <text x="286" y="38" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">TOTAL STARS</text>
-  <text x="286" y="72" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700">{stats["stars"]}</text>
+  <text x="228" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.2">TOTAL STARS</text>
+  <text x="228" y="80" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="700">{stats["stars"]}</text>
 
-  <text x="536" y="38" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">FOLLOWERS</text>
-  <text x="536" y="72" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700">{stats["followers"]}</text>
+  <text x="428" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.2">FOLLOWERS</text>
+  <text x="428" y="80" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="700">{stats["followers"]}</text>
 
-  <text x="786" y="38" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">LATEST PUSH · {escape(stats["updated"])}</text>
-  <circle cx="792" cy="64" r="3.5" fill="{accent}"/>
-  <text x="806" y="70" fill="{value}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">{latest}</text>
+  <text x="628" y="40" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1">LATEST · {escape(stats["updated"])}</text>
+  <circle cx="635" cy="70" r="4.5" fill="{accent}"/>
+  <text x="650" y="77" fill="{value}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18.5" font-weight="600">{latest}</text>
 </svg>
 """
 
