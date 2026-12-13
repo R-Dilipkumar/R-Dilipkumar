@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Dilipkumar R — AI and Software Developer">
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.92); } }
+    @keyframes barGlow { 0%, 100% { opacity: 0.9; } 50% { opacity: 1; } }
+    .status-dot { animation: pulse 2.2s ease-in-out infinite; transform-origin: 966px 60px; }
+    .accent-bar { animation: barGlow 3s ease-in-out infinite; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="86%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="14%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="260" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="260" rx="16" fill="url(#grid)"/>
+  <rect width="1200" height="260" rx="16" fill="url(#glow1)"/>
+  <rect width="1200" height="260" rx="16" fill="url(#glow2)"/>
+  <rect x="0.5" y="0.5" width="1199" height="259" rx="15.5" fill="none" stroke="#334155" stroke-opacity="0.7"/>
+
+  <rect class="accent-bar" x="56" y="48" width="84" height="4" rx="2" fill="url(#accent)"/>
+
+  <rect x="946" y="44" width="198" height="32" rx="16" fill="#064e3b" stroke="#059669"/>
+  <circle class="status-dot" cx="966" cy="60" r="5" fill="#34d399"/>
+  <text x="980" y="65" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Building Offline AI</text>
+
+  <text x="56" y="108" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">
+    Dilipkumar R
+  </text>
+
+  <text x="56" y="148" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400">
+    AI &amp; Software Developer · On-Device AI · Android Internals · Agent Workflows
+  </text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
+    <rect x="56" y="178" width="132" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+    <text x="122" y="196" text-anchor="middle" fill="#38bdf8">Offline-First AI</text>
+
+    <rect x="200" y="178" width="144" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+    <text x="272" y="196" text-anchor="middle" fill="#a5b4fc">Kotlin &amp; Compose</text>
+
+    <rect x="356" y="178" width="118" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+    <text x="415" y="196" text-anchor="middle" fill="#f472b6">C# / Python</text>
+
+    <rect x="486" y="178" width="144" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+    <text x="558" y="196" text-anchor="middle" fill="#cbd5e1">Tamil Nadu, India</text>
+  </g>
+</svg>
