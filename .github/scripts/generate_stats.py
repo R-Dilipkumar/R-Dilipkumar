@@ -66,7 +66,7 @@ def render_stats_svg(stats: dict, theme: str) -> str:
   <style>
     @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
     .pulse {{ animation: pulse 2s ease-in-out infinite; }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    
   </style>
   <rect x="0.5" y="0.5" width="839" height="135" rx="4" fill="{panel}" stroke="{border}"/>
   <rect x="1" y="1" width="838" height="36" rx="3" fill="{raise_}"/>
