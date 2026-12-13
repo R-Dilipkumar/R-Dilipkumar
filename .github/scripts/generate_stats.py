@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from html import escape
 
 USERNAME = "R-Dilipkumar"
-OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "live")
+OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "run")
 
 
 def gh_get(url: str, token: str | None) -> dict | list:
@@ -48,11 +48,11 @@ def fetch_stats() -> dict:
 def render_stats_svg(stats: dict, theme: str) -> str:
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from build_assets import THEMES, Typer, corners, svg_doc, mw
+    from build_assets import THEMES, Typer, corners, svg_doc, mw, LOOP, STATS_PHASE
 
     c = THEMES[theme]
     bg = c["panel"]
-    ty = Typer(0.3)
+    ty = Typer(0.3, LOOP, STATS_PHASE)
     latest = stats["latest_repo"]
     if len(latest) > 24:
         latest = latest[:23] + "…"
