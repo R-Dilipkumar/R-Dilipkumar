@@ -36,75 +36,52 @@ def fetch_stats() -> dict:
         "stars": stars,
         "followers": user.get("followers", 0),
         "latest_repo": latest_repo,
-        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d UTC"),
+        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
 
 
 def render_stats_svg(stats: dict, theme: str) -> str:
     if theme == "dark":
-        bg = "#0f172a"
-        card = "#1e293b"
-        border = "#334155"
-        title = "#94a3b8"
-        value = "#f8fafc"
-        accent1 = "#22d3ee"
-        accent2 = "#818cf8"
-        accent3 = "#f472b6"
-        accent4 = "#34d399"
-        muted = "#64748b"
+        bg = "#07090d"
+        border = "#1e2430"
+        divider = "#181d27"
+        label = "#64748b"
+        value = "#f1f5f9"
+        accent = "#00f3ff"
+        muted = "#475569"
     else:
-        bg = "#f8fafc"
-        card = "#ffffff"
-        border = "#e2e8f0"
-        title = "#475569"
-        value = "#0f172a"
-        accent1 = "#0891b2"
-        accent2 = "#4f46e5"
-        accent3 = "#db2777"
-        accent4 = "#059669"
-        muted = "#94a3b8"
+        bg = "#fafafa"
+        border = "#d4d4d8"
+        divider = "#e4e4e7"
+        label = "#71717a"
+        value = "#09090b"
+        accent = "#0284c7"
+        muted = "#71717a"
 
     latest = escape(stats["latest_repo"])
-    if len(latest) > 22:
-        latest = latest[:21] + "…"
+    if len(latest) > 24:
+        latest = latest[:23] + "…"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="1200" height="132" role="img" aria-label="GitHub Activity Snapshot">
-  <style>
-    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.4; }} }}
-    .dot {{ animation: pulse 2.4s ease-in-out infinite; }}
-  </style>
-  <rect width="1200" height="132" rx="14" fill="{bg}" stroke="{border}"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 104" width="1200" height="104" role="img" aria-label="GitHub Telemetry">
+  <rect x="0.5" y="0.5" width="1199" height="103" rx="10" fill="{bg}" stroke="{border}"/>
 
-  <g transform="translate(24, 20)">
-    <rect width="268" height="76" rx="10" fill="{card}" stroke="{border}"/>
-    <rect x="0" y="16" width="4" height="44" rx="2" fill="{accent1}"/>
-    <text x="20" y="32" fill="{title}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">PUBLIC REPOS</text>
-    <text x="20" y="60" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700">{stats["public_repos"]}</text>
-  </g>
+  <!-- Column dividers -->
+  <line x1="250" y1="20" x2="250" y2="84" stroke="{divider}" stroke-width="1"/>
+  <line x1="500" y1="20" x2="500" y2="84" stroke="{divider}" stroke-width="1"/>
+  <line x1="750" y1="20" x2="750" y2="84" stroke="{divider}" stroke-width="1"/>
 
-  <g transform="translate(314, 20)">
-    <rect width="268" height="76" rx="10" fill="{card}" stroke="{border}"/>
-    <rect x="0" y="16" width="4" height="44" rx="2" fill="{accent2}"/>
-    <text x="20" y="32" fill="{title}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">TOTAL STARS</text>
-    <text x="20" y="60" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700">{stats["stars"]}</text>
-  </g>
+  <text x="36" y="38" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">PUBLIC REPOS</text>
+  <text x="36" y="72" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700">{stats["public_repos"]}</text>
 
-  <g transform="translate(604, 20)">
-    <rect width="268" height="76" rx="10" fill="{card}" stroke="{border}"/>
-    <rect x="0" y="16" width="4" height="44" rx="2" fill="{accent3}"/>
-    <text x="20" y="32" fill="{title}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">FOLLOWERS</text>
-    <text x="20" y="60" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700">{stats["followers"]}</text>
-  </g>
+  <text x="286" y="38" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">TOTAL STARS</text>
+  <text x="286" y="72" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700">{stats["stars"]}</text>
 
-  <g transform="translate(894, 20)">
-    <rect width="282" height="76" rx="10" fill="{card}" stroke="{border}"/>
-    <rect x="0" y="16" width="4" height="44" rx="2" fill="{accent4}"/>
-    <text x="20" y="32" fill="{title}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">LATEST PUSH</text>
-    <text x="20" y="58" fill="{value}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600">{latest}</text>
-  </g>
+  <text x="536" y="38" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">FOLLOWERS</text>
+  <text x="536" y="72" fill="{value}" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700">{stats["followers"]}</text>
 
-  <circle class="dot" cx="30" cy="114" r="4" fill="{accent4}"/>
-  <text x="42" y="118" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Auto-updated via GitHub Actions · {escape(stats["updated"])}</text>
+  <text x="786" y="38" fill="{label}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">LATEST PUSH · {escape(stats["updated"])}</text>
+  <circle cx="792" cy="64" r="3.5" fill="{accent}"/>
+  <text x="806" y="70" fill="{value}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">{latest}</text>
 </svg>
 """
 

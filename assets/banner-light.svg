@@ -1,65 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Dilipkumar R — AI and Software Developer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Dilipkumar R — AI and Software Developer">
   <style>
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.92); } }
-    @keyframes barGlow { 0%, 100% { opacity: 0.9; } 50% { opacity: 1; } }
-    .status-dot { animation: pulse 2.2s ease-in-out infinite; transform-origin: 966px 60px; }
-    .accent-bar { animation: barGlow 3s ease-in-out infinite; }
+    @keyframes scan {
+      0%, 100% { transform: translateX(0px); opacity: 0.7; }
+      50% { transform: translateX(24px); opacity: 1; }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .scan-bar { animation: scan 6s ease-in-out infinite; }
+    .pulse-node { animation: blink 3s ease-in-out infinite; }
   </style>
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="55%" stop-color="#f1f5f9"/>
-      <stop offset="100%" stop-color="#e2e8f0"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="50%" stop-color="#818cf8"/>
-      <stop offset="100%" stop-color="#f472b6"/>
-    </linearGradient>
-    <radialGradient id="glow1" cx="86%" cy="22%" r="45%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="14%" cy="85%" r="40%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#64748b" stroke-opacity="0.07" stroke-width="1"/>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#09090b" fill-opacity="0.035"/>
     </pattern>
+    <radialGradient id="halo" cx="82%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.10"/>
+      <stop offset="55%" stop-color="#db2777" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#fcfcfd" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <rect width="1200" height="260" rx="16" fill="url(#bg)"/>
-  <rect width="1200" height="260" rx="16" fill="url(#grid)"/>
-  <rect width="1200" height="260" rx="16" fill="url(#glow1)"/>
-  <rect width="1200" height="260" rx="16" fill="url(#glow2)"/>
-  <rect x="0.5" y="0.5" width="1199" height="259" rx="15.5" fill="none" stroke="#cbd5e1" stroke-opacity="0.7"/>
+  <rect width="1200" height="300" rx="12" fill="#fcfcfd"/>
+  <rect width="1200" height="300" rx="12" fill="url(#dots)"/>
+  <rect width="1200" height="300" rx="12" fill="url(#halo)"/>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="11.5" fill="none" stroke="#d4d4d8"/>
 
-  <rect class="accent-bar" x="56" y="48" width="84" height="4" rx="2" fill="url(#accent)"/>
+  <!-- Left architectural index & metadata -->
+  <text x="56" y="54" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2">TAMIL NADU, INDIA · 11.44°N · ON-DEVICE SYSTEMS</text>
+  <rect class="scan-bar" x="56" y="68" width="44" height="2" fill="#0284c7"/>
+  <rect x="108" y="68" width="16" height="2" fill="#db2777"/>
+  <rect x="132" y="68" width="8" height="2" fill="#d97706"/>
 
-  <rect x="946" y="44" width="198" height="32" rx="16" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <circle class="status-dot" cx="966" cy="60" r="5" fill="#10b981"/>
-  <text x="980" y="65" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Building Offline AI</text>
-
-  <text x="56" y="108" fill="#0f172a" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">
-    Dilipkumar R
+  <!-- Editorial Display Name -->
+  <text x="54" y="138" fill="#09090b" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.6">
+    DILIPKUMAR R
   </text>
 
-  <text x="56" y="148" fill="#334155" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400">
-    AI &amp; Software Developer · On-Device AI · Android Internals · Agent Workflows
+  <!-- Crisp Subtitle -->
+  <text x="56" y="178" fill="#3f3f46" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400">
+    AI &amp; Software Developer · shipping offline Android AI &amp; local tools
   </text>
 
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
-    <rect x="56" y="178" width="132" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="122" y="196" text-anchor="middle" fill="#0284c7">Offline-First AI</text>
+  <!-- Minimal hairline chips -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+    <rect x="56" y="216" width="142" height="30" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/>
+    <circle cx="72" cy="231" r="3" fill="#0284c7"/>
+    <text x="84" y="235" fill="#27272a">ON-DEVICE AI</text>
 
-    <rect x="200" y="178" width="144" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="272" y="196" text-anchor="middle" fill="#4f46e5">Kotlin &amp; Compose</text>
+    <rect x="210" y="216" width="168" height="30" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/>
+    <circle cx="226" cy="231" r="3" fill="#db2777"/>
+    <text x="238" y="235" fill="#27272a">ANDROID INTERNALS</text>
 
-    <rect x="356" y="178" width="118" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="415" y="196" text-anchor="middle" fill="#db2777">C# / Python</text>
+    <rect x="390" y="216" width="144" height="30" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/>
+    <circle cx="406" cy="231" r="3" fill="#d97706"/>
+    <text x="418" y="235" fill="#27272a">AGENT HARNESS</text>
+  </g>
 
-    <rect x="486" y="178" width="144" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="558" y="196" text-anchor="middle" fill="#334155">Tamil Nadu, India</text>
+  <!-- Right side: Bespoke architectural node / inference schematic -->
+  <g transform="translate(830, 36)">
+    <rect x="0" y="0" width="318" height="228" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+    <line x1="0" y1="32" x2="318" y2="32" stroke="#d4d4d8"/>
+    <circle cx="16" cy="16" r="3.5" fill="#db2777"/>
+    <circle cx="29" cy="16" r="3.5" fill="#d97706"/>
+    <circle cx="42" cy="16" r="3.5" fill="#0284c7"/>
+    <text x="302" y="20" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1">LOCAL · ZERO CLOUD</text>
+
+    <!-- Coordinate crosshair rings -->
+    <circle cx="159" cy="130" r="66" fill="none" stroke="#e4e4e7" stroke-dasharray="3 4"/>
+    <circle cx="159" cy="130" r="38" fill="none" stroke="#e4e4e7"/>
+    <line x1="70" y1="130" x2="248" y2="130" stroke="#e4e4e7"/>
+    <line x1="159" y1="54" x2="159" y2="206" stroke="#e4e4e7"/>
+
+    <!-- Signal connections -->
+    <line x1="78" y1="86" x2="159" y2="130" stroke="#0284c7" stroke-opacity="0.7" stroke-width="1.5"/>
+    <line x1="240" y1="86" x2="159" y2="130" stroke="#db2777" stroke-opacity="0.7" stroke-width="1.5"/>
+    <line x1="94" y1="184" x2="159" y2="130" stroke="#d97706" stroke-opacity="0.7" stroke-width="1.5"/>
+    <line x1="226" y1="184" x2="159" y2="130" stroke="#0284c7" stroke-opacity="0.5" stroke-width="1.5"/>
+
+    <!-- Core node -->
+    <circle cx="159" cy="130" r="14" fill="#fcfcfd" stroke="#0284c7" stroke-width="2"/>
+    <circle class="pulse-node" cx="159" cy="130" r="5" fill="#0284c7"/>
+
+    <!-- Peripheral nodes -->
+    <rect x="44" y="72" width="68" height="24" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
+    <text x="78" y="88" text-anchor="middle" fill="#27272a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">GGUF</text>
+
+    <rect x="206" y="72" width="68" height="24" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
+    <text x="240" y="88" text-anchor="middle" fill="#27272a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">ONNX</text>
+
+    <rect x="54" y="172" width="76" height="24" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
+    <text x="92" y="188" text-anchor="middle" fill="#27272a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">OPENGL</text>
+
+    <rect x="192" y="172" width="76" height="24" rx="4" fill="#fcfcfd" stroke="#d4d4d8"/>
+    <text x="230" y="188" text-anchor="middle" fill="#27272a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">SHIZUKU</text>
   </g>
 </svg>

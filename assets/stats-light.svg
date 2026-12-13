@@ -1,38 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="1200" height="132" role="img" aria-label="GitHub Activity Snapshot">
-  <style>
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .dot { animation: pulse 2.4s ease-in-out infinite; }
-  </style>
-  <rect width="1200" height="132" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 104" width="1200" height="104" role="img" aria-label="GitHub Telemetry">
+  <rect x="0.5" y="0.5" width="1199" height="103" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
 
-  <g transform="translate(24, 20)">
-    <rect width="268" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
-    <rect x="0" y="16" width="4" height="44" rx="2" fill="#0891b2"/>
-    <text x="20" y="32" fill="#475569" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">PUBLIC REPOS</text>
-    <text x="20" y="60" fill="#0f172a" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700">16</text>
-  </g>
+  <!-- Column dividers -->
+  <line x1="250" y1="20" x2="250" y2="84" stroke="#e4e4e7" stroke-width="1"/>
+  <line x1="500" y1="20" x2="500" y2="84" stroke="#e4e4e7" stroke-width="1"/>
+  <line x1="750" y1="20" x2="750" y2="84" stroke="#e4e4e7" stroke-width="1"/>
 
-  <g transform="translate(314, 20)">
-    <rect width="268" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
-    <rect x="0" y="16" width="4" height="44" rx="2" fill="#4f46e5"/>
-    <text x="20" y="32" fill="#475569" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">TOTAL STARS</text>
-    <text x="20" y="60" fill="#0f172a" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700">30</text>
-  </g>
+  <text x="36" y="38" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">PUBLIC REPOS</text>
+  <text x="36" y="72" fill="#09090b" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700">16</text>
 
-  <g transform="translate(604, 20)">
-    <rect width="268" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
-    <rect x="0" y="16" width="4" height="44" rx="2" fill="#db2777"/>
-    <text x="20" y="32" fill="#475569" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">FOLLOWERS</text>
-    <text x="20" y="60" fill="#0f172a" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700">2</text>
-  </g>
+  <text x="286" y="38" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">TOTAL STARS</text>
+  <text x="286" y="72" fill="#09090b" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700">30</text>
 
-  <g transform="translate(894, 20)">
-    <rect width="282" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
-    <rect x="0" y="16" width="4" height="44" rx="2" fill="#059669"/>
-    <text x="20" y="32" fill="#475569" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">LATEST PUSH</text>
-    <text x="20" y="58" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600">offline-android-harne…</text>
-  </g>
+  <text x="536" y="38" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">FOLLOWERS</text>
+  <text x="536" y="72" fill="#09090b" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700">2</text>
 
-  <circle class="dot" cx="30" cy="114" r="4" fill="#059669"/>
-  <text x="42" y="118" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Auto-updated via GitHub Actions · 2026-12-13 UTC</text>
+  <text x="786" y="38" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">LATEST PUSH · 2026-12-13</text>
+  <circle cx="792" cy="64" r="3.5" fill="#0284c7"/>
+  <text x="806" y="70" fill="#09090b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">offline-android-harness</text>
 </svg>
