@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 232" width="414" height="232" role="img" aria-label="Artisan NPR Studio: 1,011 film and digicam looks plus 134 art styles (sketch, oil, watercolor, comic) written as OpenGL shaders. Fully offline.">
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect x="0.5" y="0.5" width="413" height="231" rx="4" fill="#0d1117" stroke="#1f2937"/>
+  <path d="M1 44H413" stroke="#1f2937"/>
+  <circle class="pulse" cx="22" cy="23" r="3.5" fill="#4ade80"/>
+  <text x="34" y="27" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.6">[04] PHOTO EDITOR</text>
+  <text x="394" y="27" text-anchor="end" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11">OPEN ↗</text>
+  <text x="28" y="85" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="19" font-weight="800">Artisan NPR Studio</text>
+  
+  <text x="28" y="118" fill="#c9d1d9" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">1,011 film and digicam looks plus 134</text>
+  <text x="28" y="141" fill="#c9d1d9" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">art styles (sketch, oil, watercolor, comic)</text>
+  <text x="28" y="164" fill="#c9d1d9" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">written as OpenGL shaders. Fully offline.</text>
+  <rect x="28.0" y="188" width="113.9" height="24" rx="3" fill="#111722" stroke="#1f2937"/><text x="85.0" y="204.5" text-anchor="middle" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12">OpenGL ES 3.0</text>
+  <rect x="149.9" y="188" width="48.9" height="24" rx="3" fill="#111722" stroke="#1f2937"/><text x="174.4" y="204.5" text-anchor="middle" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12">GLSL</text>
+  <rect x="206.8" y="188" width="63.3" height="24" rx="3" fill="#111722" stroke="#1f2937"/><text x="238.5" y="204.5" text-anchor="middle" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12">Kotlin</text>
+  <path d="M5 15V5H15 M409 15V5H399 M5 217V227H15 M409 217V227H399" fill="none" stroke="#4ade80" stroke-width="1.6"/>
+</svg>

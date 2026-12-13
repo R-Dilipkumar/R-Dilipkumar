@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 232" width="414" height="232" role="img" aria-label="Live Wallpaper Maker: Layer videos, GIFs, photos, particles and text, add tilt and swipe parallax and 3D scene transitions.">
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect x="0.5" y="0.5" width="413" height="231" rx="4" fill="#ffffff" stroke="#d1d9e0"/>
+  <path d="M1 44H413" stroke="#d1d9e0"/>
+  <circle class="pulse" cx="22" cy="23" r="3.5" fill="#0e7490"/>
+  <text x="34" y="27" fill="#0e7490" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.6">[05] LIVE WALLPAPER</text>
+  <text x="394" y="27" text-anchor="end" fill="#59636e" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11">OPEN ↗</text>
+  <text x="28" y="85" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="19" font-weight="800">Live Wallpaper Maker</text>
+  
+  <text x="28" y="118" fill="#30363d" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">Layer videos, GIFs, photos, particles</text>
+  <text x="28" y="141" fill="#30363d" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">and text, add tilt and swipe parallax</text>
+  <text x="28" y="164" fill="#30363d" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">and 3D scene transitions.</text>
+  <rect x="28.0" y="188" width="85.0" height="24" rx="3" fill="#f6f8fa" stroke="#d1d9e0"/><text x="70.5" y="204.5" text-anchor="middle" fill="#59636e" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12">OpenGL ES</text>
+  <rect x="121.0" y="188" width="92.2" height="24" rx="3" fill="#f6f8fa" stroke="#d1d9e0"/><text x="167.1" y="204.5" text-anchor="middle" fill="#59636e" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12">MediaCodec</text>
+  <rect x="221.3" y="188" width="70.6" height="24" rx="3" fill="#f6f8fa" stroke="#d1d9e0"/><text x="256.5" y="204.5" text-anchor="middle" fill="#59636e" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12">Compose</text>
+  <path d="M5 15V5H15 M409 15V5H399 M5 217V227H15 M409 217V227H399" fill="none" stroke="#0e7490" stroke-width="1.6"/>
+</svg>
