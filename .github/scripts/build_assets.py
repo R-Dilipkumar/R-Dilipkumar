@@ -1,4 +1,4 @@
-"""Builds every SVG on the profile README (dark + light) into assets/run/.
+"""Builds every SVG on the profile README (dark + light) into assets/shell/.
 
     python .github/scripts/build_assets.py
 
@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "tty")
+OUT = os.path.join(ROOT, "assets", "shell")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -42,7 +42,13 @@ BASE_CSS = """@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; }
     @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
     @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
     .pulse { animation: pulse 1.8s ease-in-out infinite; }
-    .slowblink { animation: blink 1.3s step-end infinite; }"""
+    .slowblink { animation: blink 1.3s step-end infinite; }
+    @keyframes tick { from { opacity: 0.01; } to { opacity: 0.02; } }
+    .tick { animation: tick 1s linear infinite alternate; }"""
+# Chrome stops repainting an SVG image once its last animation ends, which can
+# freeze the final typing frame one character short. A near-invisible pixel
+# that animates forever keeps the image painting.
+TICK = '<rect class="tick" x="0" y="0" width="1" height="1" fill="#808080"/>'
 
 ABOUT = [
     "Software engineer and orchestrator. I started in mechatronics, programming robots and PLCs,",
@@ -317,7 +323,7 @@ class Typer:
 def svg_doc(W, H, label, css, body, defs=""):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
             f'aria-label="{escape(label)}">\n  <style>\n    {BASE_CSS}\n    {css}\n    {REDUCED}\n  </style>\n'
-            f'  <defs>{defs}</defs>\n  {body}\n</svg>\n')
+            f'  <defs>{defs}</defs>\n  {body}\n  {TICK}\n</svg>\n')
 
 
 def sweep_defs(gid, color):
