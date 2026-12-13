@@ -33,7 +33,7 @@ def fetch_stats() -> dict:
             langs[r["language"]] = langs.get(r["language"], 0) + 1
     top_language = max(langs, key=langs.get) if langs else "n/a"
     latest_repo = next(
-        (r["name"] for r in own_public if r["name"].lower() != USERNAME.lower()),
+        (r["name"] for r in own_public if r["name"].lower() != USERNAME.lower() and not r["name"].lower().endswith(".github.io")),
         USERNAME,
     )
     return {
@@ -47,33 +47,41 @@ def fetch_stats() -> dict:
 
 def render_stats_svg(stats: dict, theme: str) -> str:
     if theme == "dark":
-        surface, border, divider, label, value, accent = "#161b22", "#30363d", "#21262d", "#9198a1", "#e6edf3", "#22d3ee"
+        panel, raise_, border, label, value, cyan, green = "#0d1117", "#111722", "#1f2937", "#7d8590", "#e6edf3", "#22d3ee", "#4ade80"
     else:
-        surface, border, divider, label, value, accent = "#f6f8fa", "#d1d9e0", "#e6eaef", "#59636e", "#1f2328", "#0e7490"
+        panel, raise_, border, label, value, cyan, green = "#ffffff", "#f6f8fa", "#d1d9e0", "#59636e", "#1f2328", "#0e7490", "#15803d"
 
-    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    sans = "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    mono = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
     latest = escape(stats["latest_repo"])
-    if len(latest) > 26:
-        latest = latest[:25] + "…"
+    if len(latest) > 24:
+        latest = latest[:23] + "…"
 
-    def cell(x: int, name: str, val: str, size: int = 32) -> str:
+    def cell(x: int, name: str, val: str, size: int = 30) -> str:
         return (
-            f'<text x="{x}" y="42" fill="{label}" font-family="{mono}" font-size="12" letter-spacing="1.2">{name}</text>\n'
-            f'  <text x="{x}" y="84" fill="{value}" font-family="{sans}" font-size="{size}" font-weight="700">{escape(str(val))}</text>'
+            f'<text x="{x}" y="72" fill="{label}" font-family="{mono}" font-size="11.5">[{name}]</text>\n'
+            f'  <text x="{x}" y="110" fill="{value}" font-family="{mono}" font-size="{size}" font-weight="800">{escape(str(val))}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 112" width="840" height="112" role="img" aria-label="{stats['public_repos']} public repos, {stats['stars']} stars, mostly {escape(stats['top_language'])}, latest: {latest}">
-  <rect x="0.5" y="0.5" width="839" height="111" rx="12" fill="{surface}" stroke="{border}"/>
-  <line x1="150" y1="24" x2="150" y2="88" stroke="{divider}"/>
-  <line x1="290" y1="24" x2="290" y2="88" stroke="{divider}"/>
-  <line x1="470" y1="24" x2="470" y2="88" stroke="{divider}"/>
-  {cell(28, "PUBLIC REPOS", stats["public_repos"])}
-  {cell(174, "STARS", stats["stars"])}
-  {cell(314, "MOSTLY", stats["top_language"])}
-  <text x="494" y="42" fill="{label}" font-family="{mono}" font-size="12" letter-spacing="1.2">LATEST PUSH · {escape(stats["updated"])}</text>
-  <circle cx="500" cy="73" r="4.5" fill="{accent}"/>
-  <text x="514" y="79" fill="{value}" font-family="{mono}" font-size="18" font-weight="600">{latest}</text>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 136" width="840" height="136" role="img" aria-label="{stats['public_repos']} public repos, {stats['stars']} stars, mostly {escape(stats['top_language'])}, latest project: {latest}">
+  <style>
+    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
+    .pulse {{ animation: pulse 2s ease-in-out infinite; }}
+    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+  </style>
+  <rect x="0.5" y="0.5" width="839" height="135" rx="4" fill="{panel}" stroke="{border}"/>
+  <rect x="1" y="1" width="838" height="36" rx="3" fill="{raise_}"/>
+  <path d="M1 37H839" stroke="{border}"/>
+  <circle class="pulse" cx="22" cy="19" r="4" fill="{green}"/>
+  <text x="34" y="23.5" fill="{green}" font-family="{mono}" font-size="11.5" font-weight="700">SYS.TELEMETRY // GITHUB_ACTIONS</text>
+  <text x="820" y="23.5" text-anchor="end" fill="{label}" font-family="{mono}" font-size="11.5">SYNC {escape(stats["updated"])} UTC</text>
+  <path d="M170 56V116M320 56V116M500 56V116" stroke="{border}"/>
+  {cell(28, "REPOS", stats["public_repos"])}
+  {cell(194, "STARS", stats["stars"])}
+  {cell(344, "PRIMARY", stats["top_language"])}
+  <text x="524" y="72" fill="{label}" font-family="{mono}" font-size="11.5">[LATEST_PROJECT]</text>
+  <circle class="pulse" cx="530" cy="98" r="4.5" fill="{cyan}"/>
+  <text x="544" y="104" fill="{value}" font-family="{mono}" font-size="17" font-weight="700">{latest}</text>
+  <path d="M6 18V6H18M822 6H834V18M6 118V130H18M822 130H834V118" fill="none" stroke="{cyan}" stroke-width="1.6"/>
 </svg>
 """
 
