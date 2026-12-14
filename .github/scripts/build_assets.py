@@ -1,4 +1,4 @@
-"""Builds every SVG on the profile README (dark + light) into assets/loc/.
+"""Builds every SVG on the profile README (dark + light) into assets/fast/.
 
     python .github/scripts/build_assets.py
 
@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "loc")
+OUT = os.path.join(ROOT, "assets", "fast")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -218,7 +218,8 @@ def fetch_live():
 
 HOLD = 3600       # seconds a one-shot animation stays in its active interval
 CLK = {"t": 0.3}   # one clock for the whole page: each panel types after the one above it
-PAUSE = 0.25
+PAUSE = 0.12
+TEMPO = 0.5        # scales every typing speed and gap; lower is faster
 
 
 def begin():
@@ -269,6 +270,7 @@ class Typer:
             return ""
         self.n += 1
         i = f"y{self.n}"
+        speed, gap = speed * TEMPO, gap * TEMPO
         w = mw(s, size)
         st, dur = self.t, max(len(s) * speed, 0.12)
         end = st + dur
