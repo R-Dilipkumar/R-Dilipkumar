@@ -58,7 +58,7 @@ ABOUT = [
 
 # The showcase on the banner cycles through all of these.
 PROJECTS = [
-    dict(repo="offline-android-harness", name="Rodeai", accent="cyan",
+    dict(repo="rodeai", name="Rodeai", accent="cyan",
          desc=["Local, privacy-first AI agent:", "builds and saves its own tools."], stack="llama.cpp · Gemma 4 · Kotlin"),
     dict(repo="LiveSub-Offline-Translator", name="LiveSub", accent="cyan",
          desc=["Live subtitles over any app. Runs", "locally, zero data egress."], stack="Sherpa-ONNX · ML Kit"),
@@ -89,7 +89,7 @@ PROJECTS = [
 ]
 
 FALLBACK = {
-    "offline-android-harness": ("v0.2.2", "2026-12-13"),
+    "rodeai": ("v0.2.2", "2026-12-13"),
     "LiveSub-Offline-Translator": ("v1.3.3", "2026-12-13"),
     "offline-reel-captions": ("v0.3.0", "2026-10-20"),
     "photo-art-filters-android": ("v2.0.0", "2026-12-06"),
@@ -106,7 +106,7 @@ FALLBACK = {
 }
 
 FLAGSHIP = dict(
-    slug="rodeai", repo="offline-android-harness", num="01", label="FLAGSHIP // LOCAL PRIVATE AI AGENT",
+    slug="rodeai", repo="rodeai", num="01", label="FLAGSHIP // LOCAL PRIVATE AI AGENT",
     title="Rodeai", accent="cyan",
     lines=["A local, privacy-first AI agent for Android that makes its own tools. Ask for",
            "something none of its 10 building blocks covers and it works the",
@@ -170,7 +170,7 @@ NEOFETCH = [
     ("Robotics", "FANUC · Allen-Bradley PLCs · ESP32 · Arduino · LabVIEW"),
     ("Mobile", "Kotlin · Jetpack Compose · Media3 · Shizuku · JNI / NDK"),
     ("Graphics", "OpenGL ES 3.0 · GLSL · MediaCodec"),
-    ("Agents", "MCP servers · SKILL.md · Claude Code · Codex"),
+    ("Agents", "MCP servers · Agent Skills (SKILL.md) · AGENTS.md"),
     ("Desktop", ".NET 10 · WPF · Raw Input / USB HID"),
     ("ERP", "SuiteScript 2.1 · NetSuite · Coupa"),
 ]
