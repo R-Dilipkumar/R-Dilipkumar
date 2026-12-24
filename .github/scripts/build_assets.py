@@ -84,8 +84,6 @@ PROJECTS = [
          desc=["Agent skill: read the docs first,", "save a lesson after every bug."], stack="SKILL.md"),
     dict(repo="agent-house-rules", name="Agent House Rules", accent="cyan",
          desc=["Lean, portable rules and a session.md", "handoff for AI coding agents."], stack="Markdown · AGENTS.md"),
-    dict(repo="code-unslop", name="Code Unslop", accent="cyan",
-         desc=["Cleans up an AI-written codebase", "without changing what it does."], stack="SKILL.md"),
 ]
 
 FALLBACK = {
@@ -102,7 +100,6 @@ FALLBACK = {
     "insta-search": ("v0.3.0", "2026-12-13"),
     "preflight-agent-skill": ("v1.2.0", "2026-12-09"),
     "agent-house-rules": (None, "2026-12-09"),
-    "code-unslop": (None, "2026-12-09"),
 }
 
 FLAGSHIP = dict(
@@ -141,9 +138,7 @@ SKILL_CARDS = [
          lines=["Reads the official docs before it", "builds; saves a lesson per bug."], tags=["SKILL.md"]),
     dict(slug="house-rules", repo="agent-house-rules", num="S2", label="AGENT SETUP", title="Agent House Rules", accent="cyan",
          lines=["One short rules file, one AGENTS.md", "and a session.md handoff."], tags=["Markdown"]),
-    dict(slug="code-unslop", repo="code-unslop", num="S3", label="AGENT SKILL", title="Code Unslop", accent="cyan",
-         lines=["Cleans an AI-written codebase", "without changing what it does."], tags=["SKILL.md"]),
-    dict(slug="insta-search", repo="insta-search", num="S4", label="MCP SERVER", title="Insta Search", accent="cyan",
+    dict(slug="insta-search", repo="insta-search", num="S3", label="MCP SERVER", title="Insta Search", accent="cyan",
          lines=["Lets Claude read Instagram reels", "and write cited research notes."], tags=["Python", "MCP"]),
 ]
 
