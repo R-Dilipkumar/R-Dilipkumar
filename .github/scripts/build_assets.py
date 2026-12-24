@@ -61,7 +61,7 @@ PROJECTS = [
     dict(repo="rodeai", name="Rodeai", accent="cyan",
          desc=["Local, privacy-first AI agent:", "builds and saves its own tools."], stack="llama.cpp · Gemma 4 · Kotlin"),
     dict(repo="LiveSub-Offline-Translator", name="LiveSub", accent="cyan",
-         desc=["Live subtitles over any app. Runs", "locally, zero data egress."], stack="Sherpa-ONNX · ML Kit"),
+         desc=["Live subtitles over any app. Local:", "what is said stays on your phone."], stack="Sherpa-ONNX · ML Kit"),
     dict(repo="offline-reel-captions", name="Offline Reel Captions", accent="cyan",
          desc=["Burns captions into Reels and Shorts:", "Tamil, Tanglish, Hindi and 4 more."], stack="Whisper · IndicTrans2"),
     dict(repo="photo-art-filters-android", name="Artisan NPR Studio", accent="cyan",
@@ -114,7 +114,7 @@ FLAGSHIP = dict(
 
 APP_CARDS = [
     dict(slug="livesub", repo="LiveSub-Offline-Translator", num="02", label="LIVE SUBTITLES", title="LiveSub", accent="cyan",
-         lines=["Live subtitles and translation over", "any Android app, in a floating", "overlay. Local, zero data egress."],
+         lines=["Live subtitles and translation over", "any Android app. Local: what is", "said stays on your phone."],
          tags=["Sherpa-ONNX", "ML Kit", "Compose"]),
     dict(slug="reel-captions", repo="offline-reel-captions", num="03", label="AUTO CAPTIONS", title="Offline Reel Captions",
          accent="cyan", lines=["Burns captions into Reels and Shorts", "in Tamil, Tanglish, Telugu, Kannada,", "Malayalam, Hindi and English."],
