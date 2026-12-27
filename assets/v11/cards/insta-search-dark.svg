@@ -7,13 +7,13 @@
     .slowblink { animation: blink 1.3s step-end infinite; }
     @keyframes tick { from { opacity: 0.01; } to { opacity: 0.02; } }
     .tick { animation: tick 1s linear infinite alternate; }
-    @keyframes y1t { 0%, 0.3417% { transform: translateX(0); animation-timing-function: steps(10, end); } 0.3431%, 100% { transform: translateX(77.2px); visibility: hidden; } } .y1c { animation: y1t 3600s linear 0s 1 both; }
-    @keyframes y2t { 0%, 0.3433% { transform: translateX(0); animation-timing-function: steps(12, end); } 0.3471%, 100% { transform: translateX(103.1px); visibility: hidden; } } .y2c { animation: y2t 3600s linear 0s 1 both; }
-    @keyframes y2v { 0%, 0.3433% { visibility: hidden; } 0.3434%, 0.3483% { visibility: visible; } 0.3484%, 100% { visibility: hidden; } } .y2v { animation: y2v 3600s linear 0s 1 both; }
-    @keyframes y3t { 0%, 0.3474% { transform: translateX(0); animation-timing-function: steps(10, end); } 0.3488%, 100% { transform: translateX(71.2px); visibility: hidden; } } .y3c { animation: y3t 3600s linear 0s 1 both; }
-    @keyframes y4t { 0%, 0.3492% { transform: translateX(0); animation-timing-function: steps(64, end); } 0.3540%, 100% { transform: translateX(483.6px); visibility: hidden; } } .y4c { animation: y4t 3600s linear 0s 1 both; }
-    @keyframes y4v { 0%, 0.3492% { visibility: hidden; } 0.3493%, 0.3553% { visibility: visible; } 0.3554%, 100% { visibility: hidden; } } .y4v { animation: y4v 3600s linear 0s 1 both; }
-    @keyframes y5t { 0%, 0.3544% { transform: translateX(0); animation-timing-function: steps(21, end); } 0.3559%, 100% { transform: translateX(147.4px); visibility: hidden; } } .y5c { animation: y5t 3600s linear 0s 1 both; }
+    @keyframes y1t { 0%, 0.3139% { transform: translateX(0); animation-timing-function: steps(10, end); } 0.3153%, 100% { transform: translateX(77.2px); visibility: hidden; } } .y1c { animation: y1t 3600s linear 0s 1 both; }
+    @keyframes y2t { 0%, 0.3155% { transform: translateX(0); animation-timing-function: steps(12, end); } 0.3193%, 100% { transform: translateX(103.1px); visibility: hidden; } } .y2c { animation: y2t 3600s linear 0s 1 both; }
+    @keyframes y2v { 0%, 0.3155% { visibility: hidden; } 0.3156%, 0.3206% { visibility: visible; } 0.3207%, 100% { visibility: hidden; } } .y2v { animation: y2v 3600s linear 0s 1 both; }
+    @keyframes y3t { 0%, 0.3197% { transform: translateX(0); animation-timing-function: steps(10, end); } 0.3210%, 100% { transform: translateX(71.2px); visibility: hidden; } } .y3c { animation: y3t 3600s linear 0s 1 both; }
+    @keyframes y4t { 0%, 0.3214% { transform: translateX(0); animation-timing-function: steps(64, end); } 0.3262%, 100% { transform: translateX(483.6px); visibility: hidden; } } .y4c { animation: y4t 3600s linear 0s 1 both; }
+    @keyframes y4v { 0%, 0.3214% { visibility: hidden; } 0.3215%, 0.3275% { visibility: visible; } 0.3276%, 100% { visibility: hidden; } } .y4v { animation: y4v 3600s linear 0s 1 both; }
+    @keyframes y5t { 0%, 0.3266% { transform: translateX(0); animation-timing-function: steps(21, end); } 0.3282%, 100% { transform: translateX(147.4px); visibility: hidden; } } .y5c { animation: y5t 3600s linear 0s 1 both; }
     @media (prefers-reduced-motion: reduce) { .scan, .sweep { animation: none !important; opacity: 0; } }
   </style>
   <defs></defs>
