@@ -159,7 +159,7 @@ HEADERS = [
 ]
 
 NEOFETCH = [
-    ("Role", "software engineer · orchestrator"),
+    ("Role", "software engineer · solution architect"),
     ("Focus", "local-first private AI, AI agents, sovereign tools"),
     ("Languages", "Kotlin · Python · C# · TypeScript · C · SQL"),
     ("On-device", "llama.cpp · Sherpa-ONNX · Whisper · ONNX Runtime"),
@@ -177,15 +177,15 @@ FIG_NAME = ['░█▀▄░▀█▀░█░░░▀█▀░█▀█░█�
 FIG_NUM = {'01': ['  __  _ ', ' /  \\/ |', '| () | |', ' \\__/|_|'], '02': ['  __ ___ ', ' /  \\_  )', '| () / / ', ' \\__/___|'], '03': ['  __ ____', ' /  \\__ /', '| () |_ \\', ' \\__/___/'], '04': ['  __  _ _  ', ' /  \\| | | ', '| () |_  _|', ' \\__/  |_| '], '05': ['  __  ___ ', ' /  \\| __|', '| () |__ \\', ' \\__/|___/'], '06': ['  __   __ ', ' /  \\ / / ', '| () / _ \\', ' \\__/\\___/'], '07': ['  __ ____ ', ' /  \\__  |', '| () |/ / ', ' \\__//_/  ']}
 
 ART = [
-    " .------------------. ",
-    " | >_               | ",
-    " |                  | ",
-    " |  dilip@devbox    | ",
-    " |  engineer        | ",
-    " |  orchestrator    | ",
-    " '------------------' ",
-    "        _|  |_        ",
-    "    [____________]    ",
+    " .----------------------. ",
+    " | >_                   | ",
+    " |                      | ",
+    " |  dilip@devbox        | ",
+    " |  engineer            | ",
+    " |  solution architect  | ",
+    " '----------------------' ",
+    "          _|  |_          ",
+    "      [____________]      ",
 ]
 
 
@@ -533,7 +533,7 @@ def banner(c, live):
         ty.text(40, 96, "$ whoami", 15, c["cyan"], bg, speed=0.05, gap=0.15),
         block_name(40, 112, 404 / 86, 9.2, c["text"], c["cyan"]),
         ty.cover(40, 110, 406, 6 * 9.2 + 4, 86, 0.9, bg, gap=0.15),
-        ty.text(40, 194, "> software engineer · orchestrator", 14.5, c["body"], bg, speed=0.025),
+        ty.text(40, 194, "> software engineer · solution architect", 14.5, c["body"], bg, speed=0.025),
         ty.text(40, 218, "> robots → local private AI → agents.", 14.5, c["body"], bg, speed=0.025, cursor="stay",
                 cursor_color=c["cyan"], gap=0.2),
     ]
@@ -560,13 +560,13 @@ def banner(c, live):
             f'<rect x="1" y="1" width="{W - 2}" height="36" rx="7" fill="{c["raise"]}"/><path d="M1 37H{W - 1}" stroke="{c["border"]}"/>'
             f'<circle cx="22" cy="19" r="4" fill="{c["green"]}"/>'
             f'<text x="34" y="23.5" fill="{c["text"]}" font-family="{MONO}" font-size="12.5" font-weight="700">dilip@devbox:~</text>'
-            f'<text x="170" y="23.5" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">│  SESSION: LOCAL + SECURE  │  ROLE: ENGINEER + ORCHESTRATOR</text>'
+            f'<text x="170" y="23.5" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">│  SESSION: LOCAL + SECURE  │  ROLE: ENGINEER + SOLUTION ARCHITECT</text>'
             f'{leds}<text x="{W - 20}" y="23.5" text-anchor="end" fill="{c["amber"]}" font-family="{MONO}" font-size="11.5" font-weight="700">[BUILD=RUNNING]</text>'
             f'{"".join(left)}{"".join(flags)}{panel}'
             f'<rect class="scan" x="0" y="0" width="{W}" height="60" fill="url(#beam)"/></g>'
             f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="none" stroke="{c["border"]}"/>'
             f'{corners(6, 6, W - 12, H - 12, c["cyan"], n=14)}')
-    return svg_doc(W, H, "Dilipkumar R. Software engineer and orchestrator: robots, local private AI and agents.", css, body, defs)
+    return svg_doc(W, H, "Dilipkumar R. Software engineer and solution architect: robots, local private AI and agents.", css, body, defs)
 
 
 def about(c):
@@ -793,7 +793,7 @@ def neofetch(c):
                      for i, k in enumerate(cols))
     eyes = f'<rect class="slowblink" x="{prompt_x:.1f}" y="{oy + 70 + 20 - 13}" width="9" height="15" fill="{c["cyan"]}"/>'
     pat = "_.-~'^'~-." * 4
-    wave, wcss = ascii_frames(34 + mw(" | ", 15), oy + 70 + 2 * 20, [pat[k:k + 16] for k in range(10)], 15, c["muted"], 1.6, weight="700", fit=True)
+    wave, wcss = ascii_frames(34 + mw(" | ", 15), oy + 70 + 2 * 20, [pat[k:k + 20] for k in range(10)], 15, c["muted"], 1.6, weight="700", fit=True)
     css = "\n    ".join([
         ty.style(),
         "@keyframes blk { from { opacity: 0; } to { opacity: 1; } } .blk { animation: blk 0.25s ease both; }",
