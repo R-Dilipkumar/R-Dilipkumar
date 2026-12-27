@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "v7")
+OUT = os.path.join(ROOT, "assets", "v8")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -738,9 +738,13 @@ def main():
             _, cmd, meta, accent = hdr[slug]
             write(f"headers/{slug}-{theme}.svg", header(c, cmd, meta, accent))
         head("apps")
+        # All project cards start typing together, when LiveSub starts.
+        t0 = CLK["t"]
         write(f"cards/{FLAGSHIP['slug']}-{theme}.svg", window_card(FLAGSHIP, c, live))
         for p in APP_CARDS:
+            CLK["t"] = t0
             write(f"cards/{p['slug']}-{theme}.svg", app_card(p, c, live))
+        CLK["t"] = t0 + STAGGER
         head("skills")
         for p in SKILL_CARDS:
             write(f"cards/{p['slug']}-{theme}.svg", skill_row(p, c, live))
