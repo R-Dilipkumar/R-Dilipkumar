@@ -7,11 +7,11 @@
     .slowblink { animation: blink 1.3s step-end infinite; }
     @keyframes tick { from { opacity: 0.01; } to { opacity: 0.02; } }
     .tick { animation: tick 1s linear infinite alternate; }
-    @keyframes y1t { 0%, 0.4528% { transform: translateX(0); animation-timing-function: steps(4, end); } 0.4553%, 100% { transform: translateX(33.3px); visibility: hidden; } } .y1c { animation: y1t 3600s linear 0s 1 both; }
-    @keyframes y1v { 0%, 0.4528% { visibility: hidden; } 0.4529%, 0.4566% { visibility: visible; } 0.4567%, 100% { visibility: hidden; } } .y1v { animation: y1v 3600s linear 0s 1 both; }
-    @keyframes y2t { 0%, 0.4565% { transform: translateX(0); animation-timing-function: steps(73, end); } 0.4748%, 100% { transform: translateX(551.3px); visibility: hidden; } } .y2c { animation: y2t 3600s linear 0s 1 both; }
-    @keyframes y2v { 0%, 0.4565% { visibility: hidden; } 0.4566%, 0.4761% { visibility: visible; } 0.4762%, 100% { visibility: visible; } } .y2v { animation: y2v 3600s linear 0s 1 both; }
-    .y2v .slowblink { animation-delay: 17.39s; }
+    @keyframes y1t { 0%, 0.4806% { transform: translateX(0); animation-timing-function: steps(4, end); } 0.4831%, 100% { transform: translateX(33.3px); visibility: hidden; } } .y1c { animation: y1t 3600s linear 0s 1 both; }
+    @keyframes y1v { 0%, 0.4806% { visibility: hidden; } 0.4807%, 0.4843% { visibility: visible; } 0.4844%, 100% { visibility: hidden; } } .y1v { animation: y1v 3600s linear 0s 1 both; }
+    @keyframes y2t { 0%, 0.4843% { transform: translateX(0); animation-timing-function: steps(73, end); } 0.5026%, 100% { transform: translateX(551.3px); visibility: hidden; } } .y2c { animation: y2t 3600s linear 0s 1 both; }
+    @keyframes y2v { 0%, 0.4843% { visibility: hidden; } 0.4844%, 0.5038% { visibility: visible; } 0.5039%, 100% { visibility: visible; } } .y2v { animation: y2v 3600s linear 0s 1 both; }
+    .y2v .slowblink { animation-delay: 18.39s; }
     @keyframes fr10 { 0% { visibility: visible; } 25.000%, 100% { visibility: hidden; } } .fr10 { visibility: hidden; animation: fr10 2.40s step-end infinite; }
     @keyframes fr11 { 0% { visibility: visible; } 25.000%, 100% { visibility: hidden; } } .fr11 { visibility: hidden; animation: fr11 2.40s step-end infinite; }
     @keyframes fr12 { 0% { visibility: visible; } 25.000%, 100% { visibility: hidden; } } .fr12 { visibility: hidden; animation: fr12 2.40s step-end infinite; }
