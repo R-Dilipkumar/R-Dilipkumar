@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "v6")
+OUT = os.path.join(ROOT, "assets", "v7")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -51,10 +51,10 @@ BASE_CSS = """@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; }
 TICK = '<rect class="tick" x="0" y="0" width="1" height="1" fill="#808080"/>'
 
 ABOUT = [
-    "Hey, I'm Dilip. I started in mechatronics, programming robots and PLCs.",
-    "Then I moved to software. Now I mostly build AI agents, apps and small desktop tools.",
+    "Hey, I'm Dilip. I'm a mechatronics engineer who ended up writing a lot of code.",
+    "Now I mostly build AI agents, apps and small desktop tools.",
     "I like keeping things local, so most of what I make runs on your own device.",
-    "Before this I worked at Zenardy as an Associate Developer, on NetSuite and Coupa.",
+    "Most projects below have a release, so you can install one and try it.",
 ]
 
 # The showcase on the banner cycles through all of these.
