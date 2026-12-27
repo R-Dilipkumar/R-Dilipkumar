@@ -1,4 +1,4 @@
-"""Builds every SVG on the profile README (dark + light) into assets/v5/.
+"""Builds every SVG on the profile README (dark + light) into assets/v6/.
 
     python .github/scripts/build_assets.py
 
@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "v5")
+OUT = os.path.join(ROOT, "assets", "v6")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -51,9 +51,10 @@ BASE_CSS = """@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; }
 TICK = '<rect class="tick" x="0" y="0" width="1" height="1" fill="#808080"/>'
 
 ABOUT = [
-    "Software engineer and orchestrator. I started in mechatronics, programming robots and PLCs,",
-    "and now I build whatever I want to exist: on-device AI, agent tooling, desktop tools, apps.",
-    "Before: Associate Developer at Zenardy (NetSuite, Coupa). I build local-first, privacy-first software.",
+    "Hey, I'm Dilip. I started in mechatronics, programming robots and PLCs.",
+    "Then I moved to software. Now I mostly build AI agents, apps and small desktop tools.",
+    "I like keeping things local, so most of what I make runs on your own device.",
+    "Before this I worked at Zenardy as an Associate Developer, on NetSuite and Coupa.",
 ]
 
 # The showcase on the banner cycles through all of these.
@@ -105,16 +106,16 @@ FALLBACK = {
 FLAGSHIP = dict(
     slug="livesub", repo="LiveSub-Offline-Translator", num="01", label="FLAGSHIP // LOCAL LIVE TRANSLATOR",
     title="LiveSub", accent="cyan",
-    lines=["Live subtitles and translation floating over any app on Android: videos,",
-           "calls, streams, games. Speech recognition (Sherpa-ONNX) and translation",
-           "(ML Kit) run on the phone in real time, so what is said stays there."],
-    kicker="Local and private: no cloud, no account, no API keys.",
+    lines=["Shows live subtitles and translation on top of any app on your Android phone.",
+           "Speech recognition (Sherpa-ONNX) and translation (ML Kit) both run on the",
+           "phone, so what people say never leaves it."],
+    kicker="Local and private. No cloud, no account, no API keys.",
     tags=["Kotlin", "Sherpa-ONNX", "ML Kit", "Jetpack Compose", "Overlay"],
 )
 
 APP_CARDS = [
     dict(slug="rodeai", repo="rodeai", num="02", label="LOCAL AI AGENT", title="Rodeai", accent="cyan",
-         lines=["An AI agent that writes its own tools.", "Ask for anything: it works out the", "steps and keeps what worked. On-device."],
+         lines=["An AI agent that makes its own tools.", "Ask it something new and it works out", "the steps, then saves what worked."],
          tags=["llama.cpp", "Gemma 4", "Kotlin"]),
     dict(slug="reel-captions", repo="offline-reel-captions", num="03", label="AUTO CAPTIONS", title="Offline Reel Captions",
          accent="cyan", lines=["Burns captions into Reels and Shorts", "in Tamil, Tanglish, Telugu, Kannada,", "Malayalam, Hindi and English."],
@@ -170,6 +171,11 @@ NEOFETCH = [
     ("ERP", "SuiteScript 2.1 · NetSuite · Coupa"),
 ]
 
+# ASCII lettering made once with pyfiglet (name: font 'pagga', numbers: 'small') and pasted here,
+# so the daily workflow needs nothing extra installed.
+FIG_NAME = ['░█▀▄░▀█▀░█░░░▀█▀░█▀█░█░█░█░█░█▄█░█▀█░█▀▄░░░█▀▄', '░█░█░░█░░█░░░░█░░█▀▀░█▀▄░█░█░█░█░█▀█░█▀▄░░░█▀▄', '░▀▀░░▀▀▀░▀▀▀░▀▀▀░▀░░░▀░▀░▀▀▀░▀░▀░▀░▀░▀░▀░░░▀░▀']
+FIG_NUM = {'01': ['  __  _ ', ' /  \\/ |', '| () | |', ' \\__/|_|'], '02': ['  __ ___ ', ' /  \\_  )', '| () / / ', ' \\__/___|'], '03': ['  __ ____', ' /  \\__ /', '| () |_ \\', ' \\__/___/'], '04': ['  __  _ _  ', ' /  \\| | | ', '| () |_  _|', ' \\__/  |_| '], '05': ['  __  ___ ', ' /  \\| __|', '| () |__ \\', ' \\__/|___/'], '06': ['  __   __ ', ' /  \\ / / ', '| () / _ \\', ' \\__/\\___/'], '07': ['  __ ____ ', ' /  \\__  |', '| () |/ / ', ' \\__//_/  ']}
+
 ART = [
     " .------------------. ",
     " | >_               | ",
@@ -214,15 +220,20 @@ def fetch_live():
 HOLD = 3600       # seconds a one-shot animation stays in its active interval
 CLK = {"t": 0.3}   # one clock for the whole page: each panel types after the one above it
 PAUSE = 0.06
-TEMPO = 0.28       # scales every typing speed and gap; lower is faster
+TEMPO = 0.45       # scales every typing speed and gap; lower is faster
+
+
+STAGGER = 1.0     # each box starts this long after the one above it starts
 
 
 def begin():
-    return Typer(CLK["t"])
+    ty = Typer(CLK["t"])
+    CLK["t"] += STAGGER
+    return ty
 
 
 def finish(ty):
-    CLK["t"] = ty.t + PAUSE
+    """Boxes overlap now, so a finished box no longer holds the next one back."""
 
 
 LOOP = 24.0        # seconds before a panel clears and retypes
@@ -443,7 +454,8 @@ def banner(c, live):
     bg = c["panel"]
     left = [
         ty.text(40, 96, "$ whoami", 15, c["cyan"], bg, speed=0.05, gap=0.15),
-        ty.text(38, 150, "DILIPKUMAR R", 40, c["text"], bg, weight="800", speed=0.05, cursor_color=c["cyan"], gap=0.25),
+        *[ty.text(38, 124 + i * 15, l, 15, c["text"], bg, weight="400", speed=0.008, cursor=None, gap=0.02)
+          for i, l in enumerate(FIG_NAME)],
         ty.text(40, 194, "> software engineer · orchestrator", 14.5, c["body"], bg, speed=0.025),
         ty.text(40, 218, "> robots → local private AI → agents.", 14.5, c["body"], bg, speed=0.025, cursor="stay",
                 cursor_color=c["cyan"], gap=0.2),
@@ -539,14 +551,59 @@ def window_card(p, c, live):
     bar = ty.text(W / 2 - mw(title, 11.5) / 2, 24, title, 11.5, c["muted"], c["raise"], speed=0.006, cursor=None)
     inner, tag = card_body(p, c, live, ty, W, H, 26, 13.5, 132, 21)
     finish(ty)
+    # a little ASCII "now listening" box: a moving waveform over cycling translations
+    bx, by, fs = 652, 66, 11
+    box = [".--------------------.", "| mic · live         |", "|                    |", "|                    |", "'--------------------'"]
+    frame = "".join(f'<text x="{bx}" y="{by + i * 14}" fill="{c["muted"]}" font-family="{MONO}" font-size="{fs}" '
+                    f'{tl(l, fs)} xml:space="preserve">{escape(l)}</text>' for i, l in enumerate(box))
+    pat = "▁▂▃▅▇▅▃▂▁▂▃▅▃▂" * 3
+    wave, wcss = ascii_frames(bx + mw("| ", fs), by + 2 * 14, [pat[k:k + 18] for k in range(14)], fs, c["green"], 1.4, fit=True)
+    words = ["vanakkam  > hello", "namaste   > hello", "hola      > hello", "bonjour   > hello"]
+    subs, scss = ascii_frames(bx + mw("| ", fs), by + 3 * 14, [w.ljust(18) for w in words], fs, c["text"], 6.0, fit=True)
     dots = "".join(f'<circle cx="{20 + i * 16}" cy="19" r="5" fill="{c["border"]}"/>' for i in range(3))
     right = f"{tag}" if tag else ""
     body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="{bg}" stroke="{c["border"]}"/>'
             f'<path d="M1 37H{W - 1}" stroke="{c["border"]}"/><rect x="1" y="1" width="{W - 2}" height="36" rx="7" fill="{c["raise"]}"/>'
             f'<path d="M1 37H{W - 1}" stroke="{c["border"]}"/>{dots}{bar}'
             f'<text x="{W - 18}" y="24" text-anchor="end" fill="{c["cyan"]}" font-family="{MONO}" font-size="11.5" font-weight="700">{right}</text>'
-            f'{inner}')
-    return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style(), body)
+            f'{inner}{frame}{wave}{subs}')
+    return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style() + "\n    " + wcss + "\n    " + scss, body)
+
+
+ROBOT = [
+    ["  [o_o]  ", "  /|_|\\  ", "   / \\   "],
+    [" \\[o_o]/ ", "   |_|   ", "   / \\   "],
+    ["  [-_-]  ", "  /|_|\\  ", "   / \\   "],
+    [" \\[o_o]/ ", "   |_|   ", "   / \\   "],
+]
+
+
+def footer(c):
+    """Sign-off: a small ASCII robot that waves, and a typed goodbye."""
+    W, H = 840, 92
+    bg = c["panel"]
+    ty = begin()
+    l1 = ty.text(150, 38, "exit", 13, c["cyan"], bg, weight="700", speed=0.05, gap=0.1)
+    l2 = ty.text(130, 62, "That's all for now. If you want to build something together, let me know.", 12.5, c["body"], bg, speed=0.02,
+                 cursor="stay", cursor_color=c["cyan"])
+    finish(ty)
+    css = [ty.style()]
+    bot = []
+    for row in range(3):
+        g, k = ascii_frames(30, 30 + row * 16, [f[row] for f in ROBOT], 14, c["cyan"], 2.4, weight="700", fit=True)
+        bot.append(g)
+        css.append(k)
+    body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}" stroke-dasharray="2 6"/>'
+            f'<text x="130" y="38" fill="{c["cyan"]}" font-family="{MONO}" font-size="13" font-weight="700">$</text>'
+            f'{"".join(bot)}{l1}{l2}')
+    return svg_doc(W, H, "exit. That's all for now. If you want to build something together, let me know.", "\n    ".join(css), body)
+
+
+def fig_num(num, right, top, fill, size=10.5):
+    rows = FIG_NUM[num]
+    x = right - mw(rows[0], size)
+    return "".join(f'<text x="{x:.1f}" y="{top + 11 + i * 11.5:.1f}" fill="{fill}" fill-opacity="0.55" font-family="{MONO}" '
+                   f'font-size="{size}" {tl(r, size)} xml:space="preserve">{escape(r)}</text>' for i, r in enumerate(rows))
 
 
 def app_card(p, c, live):
@@ -558,7 +615,7 @@ def app_card(p, c, live):
     inner, tag = card_body(p, c, live, ty, W, H, 19, 13, 104, 21, title_dy=26)
     finish(ty)
     body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="6" fill="{bg}" stroke="{c["border"]}"/>'
-            f'<text x="{W - 20}" y="52" text-anchor="end" fill="{c["border"]}" font-family="{MONO}" font-size="44" font-weight="800">{p["num"]}</text>'
+            f'{fig_num(p["num"], W - 20, 20, c["muted"])}'
             f'<text x="{W - 20}" y="{H - 21}" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11">{tag or ""}</text>'
             f'{head}{inner}')
     return svg_doc(W, H, f"{p['title']}: {' '.join(p['lines'])}", ty.style(), body)
@@ -690,6 +747,7 @@ def main():
         head("tools")
         for p in TOOL_CARDS:
             write(f"cards/{p['slug']}-{theme}.svg", tool_tile(p, c, live))
+        write(f"footer-{theme}.svg", footer(c))
         with open(os.path.join(OUT, "timeline.json"), "w") as f:
             json.dump({"stats_start": round(CLK["t"], 2)}, f)
     print("Built assets in", OUT, "- page finishes typing at", round(CLK["t"], 1), "s")
