@@ -1,4 +1,4 @@
-"""Builds every SVG on the profile README (dark + light) into assets/fast/.
+"""Builds every SVG on the profile README (dark + light) into assets/v5/.
 
     python .github/scripts/build_assets.py
 
@@ -18,7 +18,7 @@ import urllib.request
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "assets", "fast")
+OUT = os.path.join(ROOT, "assets", "v5")
 USER = "R-Dilipkumar"
 
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
@@ -58,10 +58,10 @@ ABOUT = [
 
 # The showcase on the banner cycles through all of these.
 PROJECTS = [
-    dict(repo="rodeai", name="Rodeai", accent="cyan",
-         desc=["Local, privacy-first AI agent:", "builds and saves its own tools."], stack="llama.cpp · Gemma 4 · Kotlin"),
     dict(repo="LiveSub-Offline-Translator", name="LiveSub", accent="cyan",
          desc=["Live subtitles over any app. Local:", "what is said stays on your phone."], stack="Sherpa-ONNX · ML Kit"),
+    dict(repo="rodeai", name="Rodeai", accent="cyan",
+         desc=["Local, privacy-first AI agent:", "builds and saves its own tools."], stack="llama.cpp · Gemma 4 · Kotlin"),
     dict(repo="offline-reel-captions", name="Offline Reel Captions", accent="cyan",
          desc=["Burns captions into Reels and Shorts:", "Tamil, Tanglish, Hindi and 4 more."], stack="Whisper · IndicTrans2"),
     dict(repo="photo-art-filters-android", name="Artisan NPR Studio", accent="cyan",
@@ -103,19 +103,19 @@ FALLBACK = {
 }
 
 FLAGSHIP = dict(
-    slug="rodeai", repo="rodeai", num="01", label="FLAGSHIP // LOCAL PRIVATE AI AGENT",
-    title="Rodeai", accent="cyan",
-    lines=["A local, privacy-first AI agent for Android that makes its own tools. Ask for",
-           "something none of its 10 building blocks covers and it works the",
-           "steps out on your phone, then saves what worked as a new tool."],
-    kicker="Runs fully on-device: zero data egress, no cloud, no API keys, no root.",
-    tags=["Kotlin", "Jetpack Compose", "llama.cpp", "Gemma 4", "any GGUF", "Shizuku"],
+    slug="livesub", repo="LiveSub-Offline-Translator", num="01", label="FLAGSHIP // LOCAL LIVE TRANSLATOR",
+    title="LiveSub", accent="cyan",
+    lines=["Live subtitles and translation floating over any app on Android: videos,",
+           "calls, streams, games. Speech recognition (Sherpa-ONNX) and translation",
+           "(ML Kit) run on the phone in real time, so what is said stays there."],
+    kicker="Local and private: no cloud, no account, no API keys.",
+    tags=["Kotlin", "Sherpa-ONNX", "ML Kit", "Jetpack Compose", "Overlay"],
 )
 
 APP_CARDS = [
-    dict(slug="livesub", repo="LiveSub-Offline-Translator", num="02", label="LIVE SUBTITLES", title="LiveSub", accent="cyan",
-         lines=["Live subtitles and translation over", "any Android app. Local: what is", "said stays on your phone."],
-         tags=["Sherpa-ONNX", "ML Kit", "Compose"]),
+    dict(slug="rodeai", repo="rodeai", num="02", label="LOCAL AI AGENT", title="Rodeai", accent="cyan",
+         lines=["An AI agent that writes its own tools.", "Ask for anything: it works out the", "steps and keeps what worked. On-device."],
+         tags=["llama.cpp", "Gemma 4", "Kotlin"]),
     dict(slug="reel-captions", repo="offline-reel-captions", num="03", label="AUTO CAPTIONS", title="Offline Reel Captions",
          accent="cyan", lines=["Burns captions into Reels and Shorts", "in Tamil, Tanglish, Telugu, Kannada,", "Malayalam, Hindi and English."],
          tags=["Whisper", "IndicTrans2", "Sherpa-ONNX"]),
@@ -213,8 +213,8 @@ def fetch_live():
 
 HOLD = 3600       # seconds a one-shot animation stays in its active interval
 CLK = {"t": 0.3}   # one clock for the whole page: each panel types after the one above it
-PAUSE = 0.12
-TEMPO = 0.5        # scales every typing speed and gap; lower is faster
+PAUSE = 0.06
+TEMPO = 0.28       # scales every typing speed and gap; lower is faster
 
 
 def begin():
@@ -267,7 +267,7 @@ class Typer:
         i = f"y{self.n}"
         speed, gap = speed * TEMPO, gap * TEMPO
         w = mw(s, size)
-        st, dur = self.t, max(len(s) * speed, 0.12)
+        st, dur = self.t, max(len(s) * speed, 0.05)
         end = st + dur
         top = y - size * 1.0
         if self.loop:
@@ -321,6 +321,29 @@ class Typer:
 
     def style(self):
         return "\n    ".join(self.css)
+
+
+FR = {"n": 0}
+
+
+def ascii_frames(x, y, frames, size, fill, dur, anchor="start", weight="400", fit=False):
+    """Flip-book of text frames: one <text> per frame, each shown for dur/len(frames)."""
+    FR["n"] += 1
+    k = f"fr{FR['n']}"
+    n = len(frames)
+    css = (f"@keyframes {k} {{ 0% {{ visibility: visible; }} {100 / n:.3f}%, 100% {{ visibility: hidden; }} }}"
+           f" .{k} {{ visibility: hidden; animation: {k} {dur:.2f}s step-end infinite; }}")
+    out = []
+    for i, f in enumerate(frames):
+        delay = -((n - i) % n) / n * dur
+        out.append(f'<text class="{k}" style="animation-delay:{delay:.3f}s" x="{x}" y="{y}" text-anchor="{anchor}" fill="{fill}" '
+                   f'font-family="{MONO}" font-size="{size}" font-weight="{weight}" {tl(f, size) if fit else ""} xml:space="preserve">{escape(f)}</text>')
+    return "".join(out), css
+
+
+SPIN = ["|", "/", "-", "\\"]
+METER = ["▁▃▅▇▅▃", "▃▅▇▅▃▁", "▅▇▅▃▁▃", "▇▅▃▁▃▅", "▅▃▁▃▅▇", "▃▁▃▅▇▅"]
+DOTS = ["·  ", "·· ", "···", " ··", "  ·", "   "]
 
 
 def svg_doc(W, H, label, css, body, defs=""):
@@ -399,16 +422,14 @@ def showcase(c, live, x0, y0, PW, PH):
                      f'{labels}{"".join(svg)}</g>')
     css.append(f"@keyframes prog {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}"
                f" .prog {{ transform-box: fill-box; transform-origin: left; animation: prog {slot}s linear infinite; }}")
-    bars = "".join(
-        f'<rect class="bar" x="{PW - 92 + i * 6}" y="11" width="4" height="15" fill="{c["green"]}" style="animation-duration:{d}s;animation-delay:-{dl}s"/>'
-        for i, (d, dl) in enumerate(((0.9, 0), (1.3, 0.2), (0.7, 0.1), (1.1, 0.35), (0.8, 0.15))))
-    css.append("@keyframes bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }"
-               " .bar { transform-box: fill-box; transform-origin: bottom; animation: bar 1s ease-in-out infinite; }")
-    css.append("@keyframes rec { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } } .rec { animation: rec 1.2s ease-in-out infinite; }")
+    bars, bcss = ascii_frames(PW - 48, 23, METER, 12, c["green"], 1.2, anchor="end")
+    css.append(bcss)
+    spin, scss = ascii_frames(12, 22.5, ["[|]", "[/]", "[-]", "[\\]"], 11.5, c["green"], 0.8, weight="700")
+    css.append(scss)
     panel = (f'<g transform="translate({x0}, {y0})">'
              f'<rect width="{PW}" height="{PH}" rx="6" fill="{bg}" stroke="{c["border"]}"/><path d="M0 36H{PW}" stroke="{c["border"]}"/>'
-             f'<circle class="rec" cx="18" cy="18" r="4" fill="{c["pink"]}"/>'
-             f'<text x="30" y="22.5" fill="{c["cyan"]}" font-family="{MONO}" font-size="11.5" font-weight="700">TTY1 · ~/projects</text>'
+             f'{spin}'
+             f'<text x="40" y="22.5" fill="{c["cyan"]}" font-family="{MONO}" font-size="11.5" font-weight="700">TTY1 · ~/projects</text>'
              f'{bars}<text x="{PW - 14}" y="22.5" text-anchor="end" fill="{c["muted"]}" font-family="{MONO}" font-size="11">LIVE</text>'
              f'{"".join(parts)}'
              f'<rect x="16" y="{PH - 16}" width="{PW - 32}" height="3" rx="1.5" fill="{c["border"]}"/>'
@@ -435,14 +456,11 @@ def banner(c, live):
         fx += w + 10
     finish(ty)
     panel, pcss = showcase(c, live, 468, 60, 348, 236)
-    leds = "".join(
-        f'<circle class="led" cx="{W - 186 + i * 12}" cy="19" r="3" fill="{c[col]}" style="animation-duration:{d}s;animation-delay:-{dl}s"/>'
-        for i, (col, d, dl) in enumerate((("green", 0.7, 0), ("amber", 1.9, 0.4), ("cyan", 1.1, 0.8))))
+    leds, lcss = ascii_frames(W - 150, 23.5, ["[|]", "[/]", "[-]", "[\\]"], 11.5, c["green"], 0.8, weight="700")
     css = "\n    ".join([
         ty.style(), pcss,
-        "@keyframes led { 0%, 45% { opacity: 1; } 50%, 70% { opacity: 0.12; } 75%, 100% { opacity: 1; } } .led { animation: led 1s step-end infinite; }",
+        lcss,
         "@keyframes scan { from { transform: translateY(-60px); } to { transform: translateY(340px); } } .scan { animation: scan 7s linear infinite; }",
-        ".warn { animation: pulse 2.6s ease-in-out infinite; }",
     ])
     defs = (f'<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="{c["grid"]}"/></pattern>'
             f'<linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{c["cyan"]}" stop-opacity="0"/>'
@@ -451,10 +469,10 @@ def banner(c, live):
     body = (f'<g clip-path="url(#frame)"><rect width="{W}" height="{H}" fill="{bg}"/>'
             f'<rect x="440" y="38" width="{W - 440}" height="{H - 38}" fill="url(#grid)"/>'
             f'<rect x="1" y="1" width="{W - 2}" height="36" rx="7" fill="{c["raise"]}"/><path d="M1 37H{W - 1}" stroke="{c["border"]}"/>'
-            f'<circle class="pulse" cx="22" cy="19" r="4" fill="{c["green"]}"/>'
+            f'<circle cx="22" cy="19" r="4" fill="{c["green"]}"/>'
             f'<text x="34" y="23.5" fill="{c["text"]}" font-family="{MONO}" font-size="12.5" font-weight="700">dilip@devbox:~</text>'
             f'<text x="170" y="23.5" fill="{c["muted"]}" font-family="{MONO}" font-size="11.5">│  SESSION: LOCAL + SECURE  │  ROLE: ENGINEER + ORCHESTRATOR</text>'
-            f'{leds}<text class="warn" x="{W - 20}" y="23.5" text-anchor="end" fill="{c["amber"]}" font-family="{MONO}" font-size="11.5" font-weight="700">[BUILD=RUNNING]</text>'
+            f'{leds}<text x="{W - 20}" y="23.5" text-anchor="end" fill="{c["amber"]}" font-family="{MONO}" font-size="11.5" font-weight="700">[BUILD=RUNNING]</text>'
             f'{"".join(left)}{"".join(flags)}{panel}'
             f'<rect class="scan" x="0" y="0" width="{W}" height="60" fill="url(#beam)"/></g>'
             f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="none" stroke="{c["border"]}"/>'
@@ -484,14 +502,15 @@ def header(c, cmd, meta, accent, phase=0.0):
     W, H = 840, 44
     a = c[accent]
     ty = begin()
+    dots, dcss = ascii_frames(W - 14, 27, DOTS, 14, a, 1.2, anchor="end", weight="700")
     s = ty.text(40, 27.5, cmd, 14, a, c["panel"], weight="700", speed=0.03)
-    m = ty.text(W - 30 - mw(meta, 11.5), 26.5, meta, 11.5, c["muted"], c["panel"], speed=0.01, cursor=None)
+    m = ty.text(W - 50 - mw(meta, 11.5), 26.5, meta, 11.5, c["muted"], c["panel"], speed=0.01, cursor=None)
     finish(ty)
     body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{c["panel"]}" stroke="{c["border"]}"/>'
             f'<rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{a}"/>'
             f'<text x="18" y="27.5" fill="{a}" font-family="{MONO}" font-size="14" font-weight="700">$</text>{s}{m}'
-            f'<circle class="pulse" cx="{W - 18}" cy="22" r="3" fill="{a}"/>')
-    return svg_doc(W, H, f"$ {cmd}", ty.style() + "\n    " + sweep_css(W, 140, 5), body, sweep_defs("hs", a))
+            f'{dots}')
+    return svg_doc(W, H, f"$ {cmd}", ty.style() + "\n    " + dcss, body)
 
 
 def card_body(p, c, live, ty, W, H, title_size, body_size, body_y, line_h, x0=24, title_dy=33):
@@ -602,16 +621,19 @@ def neofetch(c):
     blocks = "".join(f'<rect class="blk" x="{300 + i * 26}" y="{yb}" width="22" height="14" fill="{c[k]}" style="animation-delay:{t_blk + i * 0.08:.2f}s"/>'
                      for i, k in enumerate(cols))
     eyes = f'<rect class="slowblink" x="{prompt_x:.1f}" y="{oy + 70 + 20 - 13}" width="9" height="15" fill="{c["cyan"]}"/>'
+    pat = "_.-~'^'~-." * 4
+    wave, wcss = ascii_frames(34 + mw(" | ", 15), oy + 70 + 2 * 20, [pat[k:k + 16] for k in range(10)], 15, c["muted"], 1.6, weight="700", fit=True)
     css = "\n    ".join([
         ty.style(),
         "@keyframes blk { from { opacity: 0; } to { opacity: 1; } } .blk { animation: blk 0.25s ease both; }",
+        wcss,
         f"@keyframes boot {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }} .boot {{ animation: boot 0.4s ease {t_blk - 1:.2f}s both; }}",
     ])
     body = (f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="4" fill="{bg}" stroke="{c["border"]}"/>'
             f'<rect x="0" y="0" width="3" height="{H}" rx="1.5" fill="{c["cyan"]}"/>'
             f'<text x="24" y="30" fill="{c["cyan"]}" font-family="{MONO}" font-size="13" font-weight="700">$</text>{cmd}'
             f'<path d="M1 42H{W - 1}" stroke="{c["border"]}"/>'
-            f'{art}{eyes}{"".join(info)}{blocks}')
+            f'{art}{eyes}{wave}{"".join(info)}{blocks}')
     return svg_doc(W, H, "Stack. " + "; ".join(f"{k}: {v}" for k, v in NEOFETCH), css, body)
 
 
